@@ -1,0 +1,4 @@
+PASS elapsed-time animation reached full opacity with 9 sampled frames
+PASS real hover, click, return, interrupted level switch, full plan and tower reset
+
+Exit code 0

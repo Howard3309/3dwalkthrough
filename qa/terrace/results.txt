@@ -1,0 +1,45 @@
+26 December 2026
+npm run typecheck     passed
+npm run preview:offline     passed
+npm run build     passed
+npm test
+ℹ tests 64
+ℹ suites 0
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20116.73251
+
+Offline browser checks
+PASS terrace orbit from pin, full plan, mode switch and return
+PASS all four registered views in both modes
+PASS Ground drag from a courtyard followed by click, Floor 6 orbit from a label
+PASS 390 px touch drag, tap and night switch
+PASS desktop A1 18px lift, 0.60 dim and separate card
+PASS desktop A2 18px lift, 0.60 dim and separate card
+PASS desktop A3 18px lift, 0.60 dim and separate card
+PASS desktop A4 18px lift, 0.60 dim and separate card
+PASS desktop turns, edge retention, 4K zoom, drag and reset
+PASS mobile A1 18px lift, 0.60 dim and separate card
+PASS mobile A2 18px lift, 0.60 dim and separate card
+PASS mobile A3 18px lift, 0.60 dim and separate card
+PASS mobile A4 18px lift, 0.60 dim and separate card
+PASS mobile turns, edge retention, 4K zoom, drag and reset
+PASS desktop Ground orbit, zoom, pan, single image and reset
+PASS mobile Ground orbit, zoom, pan, single image and reset
+PASS all 11 floors, panned flat hits, room photos, shortcuts and Esc
+
+Production browser checks
+PASS terrace orbit from pin, full plan, mode switch and return
+PASS all four registered views in both modes and original 7680 px on zoom
+PASS Ground drag from a courtyard followed by click, Floor 6 orbit from a label
+PASS 390 px touch drag, tap and night switch
+PASS delayed image, independent failure, retry and no 4K at rest
+PASS single-finger rotation, pinch, failed upgrade retains 1440, retry, tap, Esc, Full plan and return
+PASS Ground retry, room tap and return, wheel, no duplicate region
+PASS both basement and tower rotations
+PASS legacy links open the furnished plan, eight pins, ordinary gallery link and return
+PASS Ground starting opacity 0.99725 drag retained after settling
+PASS Floor 1 starting opacity 0.985165 drag retained after settling

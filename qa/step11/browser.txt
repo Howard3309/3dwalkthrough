@@ -1,0 +1,18 @@
+ready { step: 'level', level: 1 }
+captured floor-1
+A3 641.4457959375501 206.73204388200764 true
+captured A3
+gallery { step: 'shot', id: 'A3', level: 1, index: 1, spatial: true }
+captured A3-first-floor-gallery
+A2 381.55420406245 213.09768785501183 true
+captured hover-A2
+captured A2
+gallery { step: 'shot', id: 'A2', level: 1, index: 0, spatial: true }
+A4 641.44579593755 499.47508991464997 true
+captured A4
+captured A4-orbit
+gallery { step: 'shot', id: 'A4', level: 1, index: 0, spatial: true }
+captured floor-11
+captured A3-mobile
+captured plan-mobile
+PASS

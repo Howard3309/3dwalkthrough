@@ -1,0 +1,4 @@
+PASS offline WebGL legacy A3 link → furnished plan with 8 markers
+PASS Esc, drag, fixed 45°, four photos, passage only and selectFlat A4 → furnished plan
+
+Exit code 0

@@ -1,0 +1,8 @@
+> serilingampally-tower@1.0.0 prepreview:offline
+> node scripts/flat-assets.mjs
+
+
+> serilingampally-tower@1.0.0 preview:offline
+> node scripts/standalone.mjs
+
+Exit code 0

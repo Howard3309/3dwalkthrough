@@ -1,0 +1,101 @@
+# Changes since Serilingampally-Step9-Terrace3D.zip
+
+## Modified
+
+- `ASSUMPTIONS.md`
+- `CHANGELOG.md`
+- `README.md`
+- `app/globals.css`
+- `components/Levels.tsx`
+- `components/ResponsiveImage.tsx`
+- `components/Viewer.tsx`
+- `data/flats.ts`
+- `lib/navigation.ts`
+- `lib/viewer.ts`
+- `scene/Camera.tsx`
+- `scene/Selection.tsx`
+- `scene/World.tsx`
+- `scene/dollhouse.ts`
+- `scene/picking.ts`
+- `scene/volumes.ts`
+- `scripts/standalone.mjs`
+- `tests/roof-tour.mjs`
+- `tests/showcase.test.ts`
+- `tests/step7.test.ts`
+
+## Added
+
+- `components/Spatial.tsx`
+- `data/flats/a3.step10.json`
+- `data/spatial.ts`
+- `incoming/Flat-A3-24mm (1).pdf`
+- `incoming/Flat-A3-24mm.blend`
+- `public/a3-live/model.glb`
+- `public/flats/a3/step10-drawing-1280.webp`
+- `public/flats/a3/step10-drawing-2048.webp`
+- `public/flats/a3/step10-drawing-320.webp`
+- `public/flats/a3/step10-drawing-640.webp`
+- `public/flats/a3/step10-plan-1280.webp`
+- `public/flats/a3/step10-plan-2048.webp`
+- `public/flats/a3/step10-plan-320.webp`
+- `public/flats/a3/step10-plan-640.webp`
+- `public/flats/a3/step10-view-1-1280.webp`
+- `public/flats/a3/step10-view-1-2048.webp`
+- `public/flats/a3/step10-view-1-320.webp`
+- `public/flats/a3/step10-view-1-640.webp`
+- `public/flats/a3/step10-view-10-1280.webp`
+- `public/flats/a3/step10-view-10-2048.webp`
+- `public/flats/a3/step10-view-10-320.webp`
+- `public/flats/a3/step10-view-10-640.webp`
+- `public/flats/a3/step10-view-11-1280.webp`
+- `public/flats/a3/step10-view-11-2048.webp`
+- `public/flats/a3/step10-view-11-320.webp`
+- `public/flats/a3/step10-view-11-640.webp`
+- `public/flats/a3/step10-view-2-1280.webp`
+- `public/flats/a3/step10-view-2-2048.webp`
+- `public/flats/a3/step10-view-2-320.webp`
+- `public/flats/a3/step10-view-2-640.webp`
+- `public/flats/a3/step10-view-3-1280.webp`
+- `public/flats/a3/step10-view-3-2048.webp`
+- `public/flats/a3/step10-view-3-320.webp`
+- `public/flats/a3/step10-view-3-640.webp`
+- `public/flats/a3/step10-view-4-1280.webp`
+- `public/flats/a3/step10-view-4-2048.webp`
+- `public/flats/a3/step10-view-4-320.webp`
+- `public/flats/a3/step10-view-4-640.webp`
+- `public/flats/a3/step10-view-5-1280.webp`
+- `public/flats/a3/step10-view-5-2048.webp`
+- `public/flats/a3/step10-view-5-320.webp`
+- `public/flats/a3/step10-view-5-640.webp`
+- `public/flats/a3/step10-view-6-1280.webp`
+- `public/flats/a3/step10-view-6-2048.webp`
+- `public/flats/a3/step10-view-6-320.webp`
+- `public/flats/a3/step10-view-6-640.webp`
+- `public/flats/a3/step10-view-7-1280.webp`
+- `public/flats/a3/step10-view-7-2048.webp`
+- `public/flats/a3/step10-view-7-320.webp`
+- `public/flats/a3/step10-view-7-640.webp`
+- `public/flats/a3/step10-view-8-1280.webp`
+- `public/flats/a3/step10-view-8-2048.webp`
+- `public/flats/a3/step10-view-8-320.webp`
+- `public/flats/a3/step10-view-8-640.webp`
+- `public/flats/a3/step10-view-9-1280.webp`
+- `public/flats/a3/step10-view-9-2048.webp`
+- `public/flats/a3/step10-view-9-320.webp`
+- `public/flats/a3/step10-view-9-640.webp`
+- `qa/step10/changes.md`
+- `qa/step10/offline-build.log`
+- `qa/step10/preliminary-a3.png`
+- `qa/step10/preliminary-floor7.png`
+- `qa/step10/typecheck.log`
+- `qa/step10/unit-tests.log`
+- `scene/spatial.ts`
+- `scripts/a3-media.py`
+- `scripts/export-a3.py`
+- `tests/spatial.test.ts`
+- `tests/step10-browser.mjs`
+- `tests/step10-direct.mjs`
+
+## Removed
+
+

@@ -1,0 +1,7 @@
+PASS delayed image, independent failure, retry and no 4K at rest
+PASS single-finger pan, pinch, failed upgrade retains 1440, retry, tap, Esc, Full plan and return
+PASS Ground retry, room tap and return, wheel, no duplicate region
+PASS both basement and tower rotations
+PASS legacy links open the furnished plan, eight pins, ordinary gallery link and return
+
+Exit code 0

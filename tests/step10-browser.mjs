@@ -1,0 +1,46 @@
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+import {pathToFileURL} from "node:url";
+import {resolve} from "node:path";
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||"/tmp/chromium",args:["--enable-unsafe-swiftshader","--no-sandbox","--disable-dev-shm-usage"]});
+try{
+const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:"reduce"});
+page.setDefaultTimeout(120000); const errors=[];page.on("pageerror",e=>{errors.push(e.message.slice(0,250));console.log("ERROR",e.message.slice(0,250))});
+const url=process.env.BASE_URL||pathToFileURL(resolve("preview/Serilingampally.html")).href;
+await page.goto(url+"?level=7&inspect=1&quality=low",{waitUntil:"domcontentloaded"});
+await page.waitForSelector("main[data-ready=true]");
+await page.waitForFunction(()=>window.tower?.scene.getObjectByName("A3 authored cutaway")?.visible);
+await page.waitForTimeout(1600);
+await page.screenshot({path:"qa/step10/floor7.png"});console.log("floor7 visible");
+await page.locator("#anchor-A3 button").click();
+await page.waitForFunction(()=>window.tower.store.getState().route.step==="flat");
+await page.waitForTimeout(1000);
+await page.screenshot({path:"qa/step10/a3.png"});console.log("A3 live");
+const pose=()=>page.evaluate(()=>window.tower.camera.position.toArray());
+let before=await pose();
+await page.mouse.move(610,390);await page.mouse.down();await page.mouse.move(1020,390,{steps:5});await page.mouse.up();
+await page.waitForTimeout(600);
+assert.notDeepEqual(await pose(),before);
+await page.screenshot({path:"qa/step10/a3-orbit.png"});
+await page.locator(".spatial-list button").first().click();
+await page.waitForSelector(".photo-viewer, .photo-screen, [role=dialog]",{timeout:3000}).catch(()=>{});
+await page.waitForFunction(()=>window.tower.store.getState().route.step==="shot");
+await page.waitForTimeout(400);await page.screenshot({path:"qa/step10/a3-gallery.png"});
+await page.keyboard.press("Escape");
+await page.waitForFunction(()=>window.tower.store.getState().route.step==="flat");
+await page.locator('.level-rail [aria-label="Terrace"]').click();
+await page.waitForFunction(()=>window.tower.store.getState().selectedFloor==="terrace");
+await page.waitForTimeout(1000);await page.screenshot({path:"qa/step10/terrace.png"});
+assert.equal(await page.evaluate(()=>window.tower.scene.getObjectByName("Terrace").visible),true);
+assert.equal(await page.locator("#terrace-projection").count(),0);
+before=await pose();
+for(let i=0;i<4;i++){await page.mouse.move(435,380);await page.mouse.down();await page.mouse.move(900,380,{steps:5});await page.mouse.up();await page.waitForTimeout(220);}
+await page.waitForTimeout(600);assert.notDeepEqual(await pose(),before);await page.screenshot({path:"qa/step10/terrace-orbit.png"});
+await page.locator('[aria-label="View Swimming pool"]').click();
+await page.waitForFunction(()=>window.tower.store.getState().route.step==="gallery");
+await page.waitForTimeout(400);await page.screenshot({path:"qa/step10/terrace-gallery.png"});
+await page.keyboard.press("Escape");
+await page.waitForFunction(()=>window.tower.store.getState().route.step==="level");
+assert.deepEqual(errors,[]);
+console.log("Step 10 live view and galleries passed");
+}finally{await browser.close();}

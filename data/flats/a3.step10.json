@@ -1,0 +1,119 @@
+{
+  "plan": {
+    "src": "/flats/a3/step10-plan-2048.webp",
+    "w": 1145,
+    "h": 1374
+  },
+  "shots": [
+    {
+      "id": "step10-view-1",
+      "title": "Drawing room",
+      "room": "Drawing room",
+      "src": "/flats/a3/step10-view-1-2048.webp",
+      "thumb": "/flats/a3/step10-view-1-320.webp",
+      "x": 0.2,
+      "y": 0.43,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "step10-view-2",
+      "title": "Family living",
+      "room": "Family living",
+      "src": "/flats/a3/step10-view-2-2048.webp",
+      "thumb": "/flats/a3/step10-view-2-320.webp",
+      "x": 0.65,
+      "y": 0.43,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "step10-view-3",
+      "title": "Kitchen",
+      "room": "Kitchen",
+      "src": "/flats/a3/step10-view-3-2048.webp",
+      "thumb": "/flats/a3/step10-view-3-320.webp",
+      "x": 0.76,
+      "y": 0.68,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "step10-view-4",
+      "title": "Master bedroom",
+      "room": "Master bedroom",
+      "src": "/flats/a3/step10-view-4-2048.webp",
+      "thumb": "/flats/a3/step10-view-4-320.webp",
+      "x": 0.2,
+      "y": 0.82,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "step10-view-5",
+      "title": "Master bathroom",
+      "room": "Master bathroom",
+      "src": "/flats/a3/step10-view-5-2048.webp",
+      "thumb": "/flats/a3/step10-view-5-320.webp",
+      "x": 0.1,
+      "y": 0.6,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "step10-view-6",
+      "title": "Children\u2019s bedroom",
+      "room": "Children\u2019s bedroom",
+      "src": "/flats/a3/step10-view-6-2048.webp",
+      "thumb": "/flats/a3/step10-view-6-320.webp",
+      "x": 0.3,
+      "y": 0.25,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "step10-view-7",
+      "title": "Guest bedroom",
+      "room": "Guest bedroom",
+      "src": "/flats/a3/step10-view-7-2048.webp",
+      "thumb": "/flats/a3/step10-view-7-320.webp",
+      "x": 0.69,
+      "y": 0.25,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "step10-view-8",
+      "title": "North balcony",
+      "room": "North balcony",
+      "src": "/flats/a3/step10-view-8-2048.webp",
+      "thumb": "/flats/a3/step10-view-8-320.webp",
+      "x": 0.42,
+      "y": 0.07,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "step10-view-9",
+      "title": "Dining and outdoor living",
+      "room": "Dining and outdoor living",
+      "src": "/flats/a3/step10-view-9-2048.webp",
+      "thumb": "/flats/a3/step10-view-9-320.webp",
+      "x": 0.43,
+      "y": 0.75,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "step10-view-10",
+      "title": "Dining from kitchen",
+      "room": "Dining from kitchen",
+      "src": "/flats/a3/step10-view-10-2048.webp",
+      "thumb": "/flats/a3/step10-view-10-320.webp",
+      "x": 0.65,
+      "y": 0.68,
+      "lookAngleDeg": 0
+    },
+    {
+      "id": "step10-view-11",
+      "title": "Long balcony",
+      "room": "Long balcony",
+      "src": "/flats/a3/step10-view-11-2048.webp",
+      "thumb": "/flats/a3/step10-view-11-320.webp",
+      "x": 0.92,
+      "y": 0.48,
+      "lookAngleDeg": 0
+    }
+  ]
+}

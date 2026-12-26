@@ -1,0 +1,17 @@
+> serilingampally-tower@1.0.0 test:orbit
+> node tests/orbit-360.mjs
+
+PASS desktop A1 18px lift, 0.60 dim and separate card
+PASS desktop A2 18px lift, 0.60 dim and separate card
+PASS desktop A3 18px lift, 0.60 dim and separate card
+PASS desktop A4 18px lift, 0.60 dim and separate card
+PASS desktop fixed angles, edge retention, 4K zoom, drag and reset
+PASS mobile A1 18px lift, 0.60 dim and separate card
+PASS mobile A2 18px lift, 0.60 dim and separate card
+PASS mobile A3 18px lift, 0.60 dim and separate card
+PASS mobile A4 18px lift, 0.60 dim and separate card
+PASS mobile fixed angles, edge retention, 4K zoom, drag and reset
+PASS desktop Ground lock, zoom, pan, single image and reset
+PASS mobile Ground lock, zoom, pan, single image and reset
+
+Exit code 0

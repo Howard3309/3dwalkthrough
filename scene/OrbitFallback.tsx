@@ -1,0 +1,238 @@
+import { useEffect, useRef } from "react";
+import { initial, orbitFrames, orbitStep, northFrame } from "./viewpoints";
+import { projectedSection } from "./projected";
+import { asset } from "@/lib/asset";
+
+import { photoOverview, showingPlans, useViewer } from "@/lib/viewer";
+
+// The tower background on devices without WebGL 2 has fixed elevation. Selected
+// photos turn and tilt continuously through projectedSection. The cached frames
+// include the attached Blender roof. See scripts/render-views.mjs.
+export function OrbitFallback({ onReady }: { onReady: () => void }) {
+  const ref = useRef<HTMLCanvasElement>(null!);
+  useEffect(() => {
+    const canvas = ref.current,
+      ctx = canvas.getContext("2d")!;
+    const needle = document.getElementById("compass-disc");
+    const count = orbitFrames,
+      cache = new Map<string, HTMLImageElement>();
+    let disposed = false,
+      angle = 0,
+      zoom = 1,
+      shift = 0,
+      loaded = false;
+    const section = projectedSection(canvas, draw);
+    function frame(i: number) {
+      const n = ((i % count) + count) % count;
+      const crop = canvas.height > canvas.width * 1.12 ? "tall-" : "";
+      const url = "/orbit/" + crop + (useViewer.getState().night ? "night" : "day") + "-" + n + ".webp";
+      if (!cache.has(url)) {
+        const image = new Image();
+        image.onload = () => {
+          if (!disposed && Math.round(angle + count * 1000) % count === n) draw();
+        };
+        image.src = asset(url);
+        cache.set(url, image);
+        if (cache.size > 8) cache.delete(cache.keys().next().value!);
+      }
+      return cache.get(url)!;
+    }
+    function draw() {
+      if (loaded && showingPlans(useViewer.getState())) return;
+      const i = Math.round(angle);
+      let image = frame(i);
+      if (!image.complete || !image.naturalWidth) {
+        // The live section has its own camera. A slow cached sky frame must
+        // not block an orbit or an initial section render.
+        if (!loaded || !useViewer.getState().selectedFloor) return;
+        const previous = Array.from(cache.values()).find((img) => img.complete && img.naturalWidth);
+        if (!previous) return;
+        image = previous;
+      }
+      const w = canvas.width,
+        h = canvas.height,
+        iw = image.naturalWidth,
+        ih = image.naturalHeight;
+      // The tall capture adds sky and ground around the same 16:10
+      // projection. Keep the pick and fade coordinates on that inner frame.
+      const dh = Math.min(h, w * 1.12) * zoom,
+        dw = dh * 1.6;
+      const top = (h - dh) * 0.5 + shift * dh,
+        left = (w - dw) * 0.5;
+      const shown = (dw * ih) / iw;
+      const imageTop = top + (dh - shown) / 2;
+      ctx.drawImage(image, left, imageTop, dw, shown);
+      // Only extreme aspect ratios extend past the captured site.
+      const a = Math.ceil(ih * 0.046),
+        f = (a / ih) * shown;
+      if (imageTop > 0) ctx.drawImage(image, 0, 0, iw, a, left, 0, dw, imageTop + f + 1);
+      const bottom = imageTop + shown;
+      if (bottom < h) ctx.drawImage(image, 0, ih - a, iw, a, left, bottom - f - 1, dw, h - bottom + f + 1);
+      if (left > 0) {
+        const src = Math.round(dw * 0.14);
+        ctx.drawImage(canvas, left, 0, src, h, 0, 0, left + src + 1, h);
+        ctx.drawImage(canvas, w - left - src, 0, src, h, w - left - src, 0, left + src + 1, h);
+      }
+      const heading = section.render(
+        useViewer.getState().selectedFloor && useViewer.getState().selectedFloor !== "terrace" ? angle : i,
+        dw,
+        dh,
+        left,
+        top,
+        zoom,
+        shift,
+      );
+      if (needle) needle.style.transform = "rotate(" + heading + "rad)";
+      if (!loaded) {
+        loaded = true;
+        onReady();
+      }
+      frame(i - 1);
+      frame(i + 1);
+    }
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      draw();
+    }
+    function scale(by: number) {
+      zoom = Math.max(1, Math.min(3.6, zoom * by));
+      constrain();
+      draw();
+    }
+    function constrain() {
+      angle = ((angle % count) + count) % count;
+      const limit = 0.48 * (1 - 1 / zoom);
+      shift = Math.min(limit, Math.max(-limit, shift));
+    }
+    let saved = { angle, zoom, shift };
+    const stop = useViewer.subscribe((state, last) => {
+      // Markers mount on the next React commit when leaving the plan board.
+      if (
+        (state.modelView || state.selectedFloor === "basement" || state.selectedFloor === "basement-2") &&
+        (!last.modelView || state.selectedFloor !== last.selectedFloor || state.route !== last.route)
+      ) {
+        requestAnimationFrame(() => {
+          if (!disposed) draw();
+        });
+      }
+      if (state.selectedFloor !== last.selectedFloor || state.selectedFlat !== last.selectedFlat) {
+        if (last.selectedFloor === null) saved = { angle, zoom, shift };
+        if (state.selectedFloor === null) ({ angle, zoom, shift } = saved);
+        else {
+          zoom = 1;
+          shift = 0;
+          if (state.selectedFloor !== "terrace") angle = 0;
+        }
+      }
+      if (photoOverview(state)) {
+        // The projected section reads the continuous heading from state.photo.
+        // Avoid applying a second, quantised rotation to the background.
+        angle = 0;
+        zoom = 1;
+        shift = 0;
+        draw();
+        return;
+      }
+      if (state.action === last.action) {
+        draw();
+        return;
+      }
+      switch (state.action?.type) {
+        case "render":
+        case "reset":
+          angle = 0;
+          zoom = 1;
+          shift = 0;
+          break;
+        case "north":
+          angle = state.selectedFloor && state.selectedFloor !== "terrace" ? 0 : northFrame;
+          break;
+        case "closer":
+          scale(1.22);
+          return;
+        case "farther":
+          scale(1 / 1.22);
+          return;
+        case "left":
+          angle--;
+          constrain();
+          break;
+        case "right":
+          angle++;
+          constrain();
+          break;
+        case "up":
+          shift -= 0.09;
+          break;
+        case "down":
+          shift += 0.09;
+          break;
+      }
+      constrain();
+      draw();
+    });
+    const pointers = new Map<number, PointerEvent>();
+    function span() {
+      const [a, b] = Array.from(pointers.values());
+      return Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY));
+    }
+    function down(e: PointerEvent) {
+      canvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, e);
+    }
+    function up(e: PointerEvent) {
+      pointers.delete(e.pointerId);
+    }
+    function move(e: PointerEvent) {
+      if (photoOverview(useViewer.getState())) return;
+      const start = pointers.get(e.pointerId);
+      if (!start) return;
+      if (pointers.size > 1) {
+        const dist = span();
+        pointers.set(e.pointerId, e);
+        scale(span() / dist);
+        return;
+      }
+      angle -= (e.clientX - start.clientX) / Math.max(28, canvas.clientWidth / 19);
+      shift += (e.clientY - start.clientY) / canvas.clientHeight / zoom;
+      constrain();
+      pointers.set(e.pointerId, e);
+      draw();
+    }
+    function wheel(e: WheelEvent) {
+      e.preventDefault();
+      if (photoOverview(useViewer.getState())) return;
+      scale(Math.exp(-e.deltaY * 0.0016));
+    }
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    canvas.addEventListener("pointerdown", down);
+    canvas.addEventListener("pointerup", up);
+    canvas.addEventListener("pointercancel", up);
+    canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("wheel", wheel, { passive: false });
+    resize();
+    return () => {
+      disposed = true;
+      observer.disconnect();
+      stop();
+      section.dispose();
+      cache.clear();
+      canvas.removeEventListener("wheel", wheel);
+      canvas.removeEventListener("pointerdown", down);
+      canvas.removeEventListener("pointerup", up);
+      canvas.removeEventListener("pointercancel", up);
+      canvas.removeEventListener("pointermove", move);
+    };
+  }, [onReady]);
+  return (
+    <canvas
+      ref={ref}
+      data-renderer="cached"
+      className="h-full w-full touch-none"
+      aria-label="Cached tower. Drag to turn and tilt a selected photographic floor."
+    />
+  );
+}

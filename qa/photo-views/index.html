@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serilingampally · Photo checks</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:clamp(14px,3vw,42px);max-width:1580px;background:#f7f5ee;color:#223833;font:15px/1.55 system-ui,sans-serif}
+header,nav,section{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header{justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}
+small{color:#89452f;letter-spacing:.15em;font-weight:650;font-size:11px;text-transform:uppercase}
+h1,h2{margin:8px 0 0;font:normal clamp(2.25rem,4vw,3.65rem)/1.05 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:1.9rem}p{margin:12px 0 22px;color:#52615b}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #bcc5bf;border-radius:48px;color:inherit;background:transparent;padding:8px 16px}
+button:hover{background:#e5e9df}button[aria-pressed=true]{background:#213d35;border-color:#213d35;color:#fff}
+nav{border-block:1px solid #cfd2c7;padding:12px 0;gap:6px}
+nav button{border-color:transparent;padding:7px 14px}
+nav button:nth-child(8){margin-left:auto}
+article{display:grid;grid-template-columns:1.6fr .462fr;gap:20px;align-items:start;margin-top:20px}
+figure{margin:0;min-width:0}figcaption{font-size:13px;display:flex;justify-content:space-between;margin-bottom:8px;gap:10px;color:#4e5e53}
+img{border-radius:10px;display:block;max-width:100%;width:100%;cursor:zoom-in;background:#d9dfd8}
+#more{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+#more img{object-fit:contain;height:clamp(210px,26vw,350px);background:#ecece5}
+footer{border-top:1px solid #cfd2c7;padding-top:28px;margin-top:32px}
+dialog{padding:0;background:transparent;border:none;outline:none;max-width:98vw;max-height:98dvh;overflow:auto}dialog::backdrop{background:#0f1716e8}
+dialog img{width:auto;max-height:96dvh;object-fit:contain;cursor:zoom-out}
+dialog button{position:fixed;top:10px;right:10px;background:#fff}
+@media(max-width:910px){nav button:nth-child(8){margin-left:0}nav button{padding:6px 10px}article{gap:12px}figcaption span{display:none}}
+@media(max-width:650px){article{grid-template-columns:1fr}article figure+figure{width:68%;margin:auto}#more{grid-template-columns:repeat(2,1fr);gap:12px}button{padding:8px 13px}}
+</style></head><body>
+<header><div><small>Serilingampally &nbsp; / &nbsp; Step 7</small><h1>Floor photography</h1></div>
+<section aria-label="Renderer"><button data-engine="webgl" aria-pressed="true">WebGL</button><button data-engine="software" aria-pressed="false">Software viewer</button></section></header>
+<nav aria-label="View state"></nav>
+<article><figure><figcaption><strong>Desktop</strong><span>1280 × 800</span></figcaption><img id="desktop" width="1280" style="aspect-ratio:1280/800" alt=""></figure>
+<figure><figcaption><strong>Mobile</strong><span>390 × 844</span></figcaption><img id="mobile" width="390" style="aspect-ratio:390/844" alt=""></figure></article>
+<p id="caption" aria-live="polite"></p>
+<footer><small>Interaction checks</small><h2>Loading, recovery and navigation</h2><p>The first three captures use deliberately delayed or failed requests. Select an image for a closer look.</p><div id="more"></div></footer>
+<dialog aria-label="Expanded capture"><button autofocus>Close</button><img alt=""></dialog>
+<script>
+const states=[["rest", "Rest"], ["hover-A1", "A1"], ["hover-A2", "A2"], ["hover-A3", "A3"], ["hover-A4", "A4"], ["zoom", "Zoom"], ["pan", "Pan"], ["ground", "Ground"], ["ground-zoom", "Ground zoom"], ["ground-pan", "Ground pan"]],extras=[["states/loading.jpg", "Loading A1"], ["states/retry.jpg", "Retry A1"], ["states/upgrade-retry.jpg", "Retry A4 in 4K"], ["software/Floating-hover.jpg", "A4 in motion"], ["software/Individual-A4.jpg", "A4 plan"], ["software/cached-night.jpg", "Ground at night"]],files={"webgl/desktop-rest.jpg": "webgl/desktop-rest.jpg", "webgl/desktop-hover-A1.jpg": "webgl/desktop-hover-A1.jpg", "webgl/desktop-hover-A2.jpg": "webgl/desktop-hover-A2.jpg", "webgl/desktop-hover-A3.jpg": "webgl/desktop-hover-A3.jpg", "webgl/desktop-hover-A4.jpg": "webgl/desktop-hover-A4.jpg", "webgl/desktop-zoom.jpg": "webgl/desktop-zoom.jpg", "webgl/desktop-pan.jpg": "webgl/desktop-pan.jpg", "webgl/desktop-ground.jpg": "webgl/desktop-ground.jpg", "webgl/desktop-ground-zoom.jpg": "webgl/desktop-ground-zoom.jpg", "webgl/desktop-ground-pan.jpg": "webgl/desktop-ground-pan.jpg", "webgl/mobile-rest.jpg": "webgl/mobile-rest.jpg", "webgl/mobile-hover-A1.jpg": "webgl/mobile-hover-A1.jpg", "webgl/mobile-hover-A2.jpg": "webgl/mobile-hover-A2.jpg", "webgl/mobile-hover-A3.jpg": "webgl/mobile-hover-A3.jpg", "webgl/mobile-hover-A4.jpg": "webgl/mobile-hover-A4.jpg", "webgl/mobile-zoom.jpg": "webgl/mobile-zoom.jpg", "webgl/mobile-pan.jpg": "webgl/mobile-pan.jpg", "webgl/mobile-ground.jpg": "webgl/mobile-ground.jpg", "webgl/mobile-ground-zoom.jpg": "webgl/mobile-ground-zoom.jpg", "webgl/mobile-ground-pan.jpg": "webgl/mobile-ground-pan.jpg", "software/desktop-rest.jpg": "software/desktop-rest.jpg", "software/desktop-hover-A1.jpg": "software/desktop-hover-A1.jpg", "software/desktop-hover-A2.jpg": "software/desktop-hover-A2.jpg", "software/desktop-hover-A3.jpg": "software/desktop-hover-A3.jpg", "software/desktop-hover-A4.jpg": "software/desktop-hover-A4.jpg", "software/desktop-zoom.jpg": "software/desktop-zoom.jpg", "software/desktop-pan.jpg": "software/desktop-pan.jpg", "software/desktop-ground.jpg": "software/desktop-ground.jpg", "software/desktop-ground-zoom.jpg": "software/desktop-ground-zoom.jpg", "software/desktop-ground-pan.jpg": "software/desktop-ground-pan.jpg", "software/mobile-rest.jpg": "software/mobile-rest.jpg", "software/mobile-hover-A1.jpg": "software/mobile-hover-A1.jpg", "software/mobile-hover-A2.jpg": "software/mobile-hover-A2.jpg", "software/mobile-hover-A3.jpg": "software/mobile-hover-A3.jpg", "software/mobile-hover-A4.jpg": "software/mobile-hover-A4.jpg", "software/mobile-zoom.jpg": "software/mobile-zoom.jpg", "software/mobile-pan.jpg": "software/mobile-pan.jpg", "software/mobile-ground.jpg": "software/mobile-ground.jpg", "software/mobile-ground-zoom.jpg": "software/mobile-ground-zoom.jpg", "software/mobile-ground-pan.jpg": "software/mobile-ground-pan.jpg", "states/loading.jpg": "states/loading.jpg", "states/retry.jpg": "states/retry.jpg", "states/upgrade-retry.jpg": "states/upgrade-retry.jpg", "software/Floating-hover.jpg": "software/Floating-hover.jpg", "software/Individual-A4.jpg": "software/Individual-A4.jpg", "software/cached-night.jpg": "software/cached-night.jpg"};
+const get=s=>document.querySelector(s);
+let engine="webgl",view=0;
+const modal=get('dialog');
+function openImage(el){const img=get('dialog img');img.src=el.src;img.alt=el.alt;modal.showModal()}
+modal.onclick=()=>modal.close();
+for(const [i,[id,label]] of states.entries()){
+ const b=document.createElement("button");b.textContent=label;
+ b.setAttribute("aria-label",id.startsWith("hover")?"Hover "+label:label);
+ b.onclick=()=>{view=i;paint()};get('nav').append(b)
+}
+document.querySelectorAll('button[data-engine]').forEach(b=>b.onclick=()=>{engine=b.dataset.engine;paint()});
+function paint(){
+ const [id,label]=states[view];
+ document.querySelectorAll('button[data-engine]').forEach(b=>b.setAttribute("aria-pressed",engine===b.dataset.engine));
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute("aria-pressed",i===view));
+ for(const size of ["desktop","mobile"]){
+  const img=get("#"+size);img.src=files[engine+"/"+size+"-"+id+".jpg"];img.alt=engine+" · "+size+" · "+label;
+  img.onclick=()=>openImage(img);img.tabIndex=0;img.onkeydown=e=>{if(e.key==="Enter")openImage(img)}
+ }
+ const topic=id.startsWith("ground")?"Ground":"Floor 7";
+ const note=id.startsWith("hover")?label+" rises by 18 px. The three other flats dim to 60% brightness.":id.endsWith("zoom")?"The 4096 px photos load after zooming in.":id.endsWith("pan")?"Dragging changes the crop while holding the capture angle.":"The original 45° view opens with 1440 px photos.";
+ get("#caption").textContent=topic+" · "+note;
+}
+for(const [path,title] of extras){
+ const frame=document.createElement('figure'),label=document.createElement('figcaption'),img=document.createElement('img');
+ img.src=files[path];img.alt=label.textContent=title;img.onclick=()=>openImage(img);img.tabIndex=0;img.onkeydown=e=>{if(e.key==="Enter")openImage(img)};
+ frame.append(label,img);get('#more').append(frame);
+}
+paint()
+</script></body></html>
