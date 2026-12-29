@@ -12,7 +12,7 @@ const portrait = process.env.PORTRAIT === "1";
 const launch = {
   executablePath: process.env.BROWSER_PATH,
   headless: true,
-  args: ["--enable-unsafe-swiftshader"],
+  args: ["--enable-unsafe-swiftshader","--disable-dev-shm-usage"],
 };
 const browser = await chromium.launch(launch);
 try {

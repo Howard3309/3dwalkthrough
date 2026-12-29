@@ -22,6 +22,7 @@ export function Spatial({ terrace = false }: { terrace?: boolean }) {
             aria-label={"View " + z.title}
             title={z.title}
             onPointerEnter={() => hoverSpace(z.id)}
+            onPointerMove={terrace ? e => { if (!e.buttons) hoverSpace(z.id); } : undefined}
             onPointerLeave={() => hoverSpace(null)}
             onFocus={() => hoverSpace(z.id)}
             onBlur={() => hoverSpace(null)}
@@ -55,9 +56,9 @@ export function Spatial({ terrace = false }: { terrace?: boolean }) {
         )}
         <button
           className="spatial-plan"
-          onClick={() => dispatch(terrace ? { type: "gallery", index: 0 } : { type: "unfold" })}
+          onClick={() => dispatch(terrace ? { type: "gallery", index: 1 } : { type: "unfold" })}
         >
-          {terrace ? "Terrace plan & photos" : "Furnished plan"}
+          {terrace ? "View 15 photos" : "Furnished plan"}
         </button>
         {!terrace && (
           <>

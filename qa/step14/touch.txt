@@ -1,0 +1,4 @@
+captured touch-02
+captured touch-drag
+captured touch-gallery
+Touch viewport, swipe, reset and bay tap passed.

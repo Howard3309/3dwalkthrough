@@ -1,6 +1,5 @@
 import { floorplates } from "./floorplates";
-import { halfX, halfZ } from "./project";
-import { terraceSpots, terraceViews } from "./terrace";
+import { amenities } from "./terrace";
 export type SpatialZone = {
   id: string;
   title: string;
@@ -39,6 +38,41 @@ const a2 = survey("A2"),
   a3 = survey("A3"),
   a4 = survey("A4");
 // Several existing photographs cover two spaces. Keep their pick areas separate.
+// Same source crop and metric conversion as scripts/blender12/a1.py.
+function a1(
+  id: string,
+  title: string,
+  index: number,
+  x: number,
+  y: number,
+  X: number,
+  Y: number,
+): SpatialZone {
+  const f = floorplates.A1;
+  return {
+    id: "a1-" + id,
+    title,
+    index,
+    height: 0.036,
+    polygon: rect(x, y, X, Y).map(([u, v]) => [
+      f.x - ((u - 408.5) * f.width) / 791,
+      f.z + ((453.5 - v) * f.depth) / 873,
+    ]),
+  };
+}
+export const a1Zones: SpatialZone[] = [
+  a1("drawing", "Drawing room", 0, 506, 242, 792, 431),
+  a1("living", "Family living", 0, 126, 242, 397, 431),
+  a1("dining", "Dining", 1, 369, 435, 573, 654),
+  a1("kitchen", "Kitchen", 1, 576, 512, 792, 654),
+  a1("master", "Master bedroom", 2, 126, 546, 363, 777),
+  a1("dressing", "Dressing", 2, 259, 437, 363, 541),
+  a1("bath", "Master toilet", 3, 126, 437, 253, 541),
+  a1("child", "Children’s bedroom", 4, 229, 30, 431, 236),
+  a1("guest", "Guest bedroom", 5, 604, 30, 792, 236),
+  a1("puja", "Pooja", 6, 579, 436, 659, 506),
+  a1("outdoor", "Outdoor balcony", 7, 369, 662, 529, 888),
+];
 export const a2Zones: SpatialZone[] = [
   a2("drawing", "Drawing room", 0, 3.233, -1.408, 7.422, 2.252),
   a2("living", "Family living", 0, -5.443, -1.408, 0.572, 2.252),
@@ -80,48 +114,9 @@ export const a3Zones: SpatialZone[] = [
   a3("east", "Long balcony", 10, 5.677, -9.209, 7.656, 7.23),
 ];
 export function roomZones(id: import("./floorplates").FlatId | null): SpatialZone[] {
-  return id === "A2" ? a2Zones : id === "A3" ? a3Zones : id === "A4" ? a4Zones : [];
+  return id === "A1" ? a1Zones : id === "A2" ? a2Zones : id === "A3" ? a3Zones : id === "A4" ? a4Zones : [];
 }
-function roofPoint(x: number, y: number): [number, number] {
-  return [(halfX * (1393 + 170 - 2 * x)) / (1393 - 170), (halfZ * (1849 + 194 - 2 * y)) / (1849 - 194)];
-}
-const roofZone = (
-  key: string,
-  title: string,
-  index: number,
-  p: [number, number][],
-  height = 0.46,
-): SpatialZone => ({ id: "roof-" + key, title, index, polygon: p.map(([x, y]) => roofPoint(x, y)), height });
-export const roofZones: SpatialZone[] = [
-  roofZone("pool", "Swimming pool", 1, rect(550, 227, 1326, 562), 0.44),
-  roofZone("sun", "Sun deck", 1, rect(904, 563, 1370, 808)),
-  roofZone(
-    "west",
-    terraceViews[2].title,
-    2,
-    terraceSpots[1].polygon.split(" ").map((p) => p.split(",").map(Number) as [number, number]),
-  ),
-  roofZone("fitness", "Outdoor fitness", 3, [
-    [177, 1239],
-    [716, 1239],
-    [716, 1350],
-    [428, 1350],
-    [428, 1821],
-    [177, 1821],
-  ]),
-  roofZone("yoga", "Yoga garden", 3, rect(428, 1350, 716, 1821)),
-  roofZone("dining", "Private dining", 4, rect(838, 1442, 1010, 1804)),
-  roofZone("lawn", "Lawn and lounge", 4, [
-    [838, 1239],
-    [1370, 1239],
-    [1370, 1821],
-    [1010, 1821],
-    [1010, 1442],
-    [838, 1442],
-  ]),
-];
-roofZones.find((z) => z.id === "roof-fitness")!.anchor = roofPoint(300, 1500);
-roofZones.find((z) => z.id === "roof-lawn")!.anchor = roofPoint(1170, 1400);
+export const roofZones: SpatialZone[] = amenities;
 export function inside(p: [number, number], poly: [number, number][]) {
   let hit = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {

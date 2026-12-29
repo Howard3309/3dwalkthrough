@@ -253,7 +253,7 @@ export function SelectionUI() {
         {selected != null && (
           <motion.div
             className="selection-bar frosted"
-            data-residential={photoFloor(selected)}
+            data-residential={photoFloor(selected) || photo}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}

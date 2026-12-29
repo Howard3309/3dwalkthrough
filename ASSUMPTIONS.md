@@ -1,5 +1,36 @@
 # Assumptions and open questions
 
+## Step 15 · Terrace B
+
+- The new rooftop and all 15 photographs replace the previous terrace set only. The new WebPs depict morning light. Day and Night remain independent settings for the live model and orthographic plan.
+- The tower owns the structural slabs, crown and skyline. The web model omits the Blender proxy building and horizon, retains the tower datum of 41.62 m and maps Blender east, north, height to local west, up, north as `(6.38629 − east, 0.42 + height, north + 13.0835)`. Buried portions of the mesh are clipped below the top slab. This is a visualization alignment.
+- The supplied file reports Blender 4.5.92. The export used 4.3.2, which issued a newer-version warning. The packaged source was never resaved. The browser uses simplified planting, a turf texture, vertex colours and web lighting. Camera-facing residents stay in the original photographs. The live model omits those flat cutouts to keep the orbit clear.
+- The plan hides roof covers for legibility. Marker 11 and the children's pool both open C01 because this camera stands on the raised deck facing the shallow basin. The other camera angles are available in the filmstrip. Earlier terrace notes below describe prior versions.
+
+## Step 14 · Alignment and open items
+
+- The two uploaded basement PDFs are identical. The combined drawing and the stilt drawing both date to 18 August 2026. We found no second layout with a different parking count. The 37 unique positions include viewer bays 12 and 14 once each. The southwest rectangle and the unmarked space beside the central stair stay unassigned. SGA needs to mark the 38th location or revise the schedule.
+- The 18 ft dimension across the basement ramp controls the width. The adjacent driveway text says 5.4 m. The two values differ. Ground uses its dimensioned 8 m drive as a scale reference. The fitted positions in [the alignment record](qa/step14/drawing-audit.json) supersede the previous approximate registration. Neither drawing gives survey-grade tolerances.
+- The Ground ramp opening stops at the east courtyard edge. The basement ramp extends farther south in plan. The basement south stair opens west while the Ground stair opens north. These are deliberate differences. The blue and purple guides in [the check view](qa/step14/Alignment.html) are references only.
+- The checks cover plan coordinates. The two decks retain their local zeros and illustrative rises. No vertical connection, headroom, riser count for a full storey, gradient or construction level is certified. A dimensioned section through the ramp and cores with finished floor levels is required to resolve these items.
+
+## Step 13 · Basement 01 and 02
+
+- The one-page SGA sheet in `incoming/drawings/basement.pdf` is labelled BASEMENT 01 & 02 and dated 18 August 2026. Both levels use its single layout. The printed count is 38. The PDF has 39 bay paths at 37 distinct positions, including two coincident pairs. Each deck shows cars in those 37 positions. The southwest outline and the space near the central stair have no assigned parking use. Please confirm the location of the remaining listed space. Bay numbers are viewer references.
+- PDF coordinates are in points. The 18 ft ramp dimension sets the plan scale at 5.4864 m across 52.645 points. The nearby 5.4 m drive label and 4.5 m aisles remain on the architect’s drawing. The ground lift core sets the registration origin. The 52 red rectangular traces were interpreted as structural members. The plan overlay can be checked in `qa/step13/Compare.html`.
+- No basement levels or longitudinal sections are given. Each deck uses a local zero. The ramp has an illustrative 0.80 m rise for legibility. Stair risers, cut heights, car shapes, paint, finishes, road markings and striping are schematic. Only the drawn two-way ramp is represented. The animation spacing has no construction meaning. A section and separate ramp details would be needed to fix vertical positions and connections.
+- The shared parking photograph is the sole existing gallery image. Each of the 42 targets per deck opens that view. The models use the plan for geometry even where a photograph differs.
+
+## Step 12 · A1 and common areas
+
+- A1 was traced from the southwest unit of `incoming/drawings/full.pdf` and scaled to the existing A1 footprint. The same A1 model and photos apply on floors 1–11. The reference furniture, planting and finishes come from the furnished plan and room views. These are presentation models. They do not establish construction heights, exact joinery or hidden details.
+- The A1 input grid is an 814 × 908 preview of the cropped drawing. The modeled extents are x 13–804 and y 17–890. The 1.03 m overview cut and 1.36 m room cut expose the furniture. Ground uses a 1.36 m wall cut. Glazing, steps, rail heights and leaf swings are schematic where the plans lack detail.
+- The Ground scene uses the stilt drawing registration in `data/stilt.ts`, including 50 wall runs and 44 pier rectangles. The +1 foot deck is 0.3048 m above the project datum. Small offsets keep the lawn and ramp materials visible. The two ramps are shown at the entrance grade with arrows. Basement depth and longitudinal slopes remain unspecified. The existing parking levels are unchanged.
+- The stilt drawing’s eight banquet table centres take precedence over the alternate chair-row setup in some photographs. Dining furnishings, play equipment, loose furniture and planting use the furnished reference. No new room photos were generated.
+- Fifteen Ground zones have their own photographs. Other targets reuse labelled reference views of the corresponding office, washroom, lobby, lift lobby, kitchen, site or parking. The 21 common photographs remain in the original gallery. All 31 targets remain selectable. The exact image bindings are in `data/common.ts` and `data/gallery.ts`.
+- Blender material nodes and light rigs are retained in the editable files. The lightweight web exports use vertex colours and the existing scene lighting. Browser colour and shadow detail therefore differ from Cycles and the gallery renders. The four drive surfaces are already present in the site, so the Blender copies are excluded from the web export.
+- The software fallback retains the photographed overviews and overhead furnished plans. Live 3D interaction requires WebGL 2. Earlier notes below describe previous releases.
+
 ## Attached roof · Step 9
 
 - The terrace uses the supplied Blender geometry at metre scale. The tower axes point west, up and north. The conversion uses local coordinates `(6.38629 - x, z + 0.42, y + 13.0835)`. The roof group stays at 41.62 m. This places the finished surface just above the existing slab. Minor offsets at the perimeter reflect differences between the Blender edges and the pre-existing tower.

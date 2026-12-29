@@ -1,0 +1,39 @@
+ready { step: 'level', level: 'basement' }
+captured b01
+hovering bay-1 [ 284.49331543970357, 153.5070033157102 ]
+captured b01-hover
+captured b01-gallery
+b01 heading checked 90
+b01 heading checked 180
+captured b01-opposite
+b01 heading checked 270
+b01 heading checked 360
+hovering steps-0 [ 542.6769601871997, 337.4706261992867 ]
+hovering lift-0 [ 511.271631502321, 311.5461143284935 ]
+hovering ramp [ 604.1680811700318, 247.96474089948907 ]
+captured b01-ramp
+drag { x: 0, y: 0, zoom: 1, yaw: 65.3361934694102, elevation: 85 }
+captured b01-drag
+captured b01-drawing
+Upper deck [ true, 13, 0.15 ]
+captured b02
+hovering bay-35 [ 672.6485742289137, 465.6126332431376 ]
+captured b02-hover
+captured b02-gallery
+b02 heading checked 90
+b02 heading checked 180
+captured b02-opposite
+b02 heading checked 270
+b02 heading checked 360
+hovering steps-1 [ 479.4734037558292, 466.57090009603127 ]
+hovering lift-1 [ 517.4739965349552, 390.25980968417775 ]
+hovering ramp [ 604.1680811700318, 247.96474089948907 ]
+captured b02-ramp
+drag { x: 0, y: 0, zoom: 1, yaw: 65.3361934694102, elevation: 85 }
+captured b02-drag
+captured b02-drawing
+captured b02-mobile
+hovering bay-2 [ 89.280684583196, 229.86992962730162 ]
+captured b02-mobile-hover
+captured tower-return
+Basement interaction checks passed.

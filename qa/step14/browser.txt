@@ -1,0 +1,53 @@
+ready { step: 'level', level: 'basement' }
+captured b01
+hovering bay-1 [ 284.5266077719122, 153.28400378927242 ]
+captured b01-hover
+captured b01-gallery
+b01 heading checked 90
+b01 heading checked 180
+captured b01-opposite
+b01 heading checked 270
+b01 heading checked 360
+hovering steps-0 [ 542.7102525194084, 337.24762667284887 ]
+hovering lift-0 [ 511.3049238345298, 311.32311480205567 ]
+hovering ramp [ 604.2013735022406, 247.74174137305124 ]
+captured b01-ramp
+drag { x: 0, y: 0, zoom: 1, yaw: 65.34597594355193, elevation: 85 }
+captured b01-drag
+captured b01-drawing
+Upper deck [ true, 13, 0.15 ]
+captured b02
+hovering bay-35 [ 672.6818665611224, 465.3896337166998 ]
+captured b02-hover
+captured b02-gallery
+b02 heading checked 90
+b02 heading checked 180
+captured b02-opposite
+b02 heading checked 270
+b02 heading checked 360
+hovering steps-1 [ 479.506696088038, 466.34790056959343 ]
+hovering lift-1 [ 517.507288867164, 390.03681015774 ]
+hovering ramp [ 604.2013735022406, 247.74174137305124 ]
+captured b02-ramp
+drag { x: 0, y: 0, zoom: 1, yaw: 65.34597594355193, elevation: 85 }
+captured b02-drag
+captured b02-drawing
+captured ground
+ground heading checked 90
+ground heading checked 180
+captured ground-opposite
+ground heading checked 270
+ground heading checked 360
+Picking passenger-lift 521.5206851310296 303.66302962666776 passenger-lift
+Picking service-lift 529.3195957373761 402.63781476141077 service-lift
+Picking stair-1 577.1892956922859 334.6932197253749 stair-1
+Picking stair-2 481.4787778021546 519.4131888806347 stair-2
+captured ground-south-stair
+Picking entry 658.208482117023 207.42362323745988 entry
+Picking exit 618.4936969947627 207.42362323745988 exit
+captured ground-ramp
+captured b02-mobile
+hovering bay-2 [ 89.30642987680682, 229.69748186223643 ]
+captured b02-mobile-hover
+captured tower-return
+Basement interaction checks passed.

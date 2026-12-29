@@ -1,17 +1,15 @@
 import * as T from "three";
-import { halfX, halfZ } from "@/data/project";
 import { terraceSpots } from "@/data/terrace";
 import { cssPlane, mapPoint, viewPlane } from "./angled";
 
-// Trace the outer coping in the original image, excluding the palm overhangs.
-// +X is west, +Z is north. Keep the transparent voids on both sides of the core.
+// 36 × 48 m orthographic camera from scripts/terrace-plan.py.
 export const roofRegistration = new T.Matrix3().set(
-  (-2 * halfX) / (1393 - 170),
+  -48 / 2048,
   0,
-  (halfX * (1393 + 170)) / (1393 - 170),
+  18,
   0,
-  (-2 * halfZ) / (1849 - 194),
-  (halfZ * (1849 + 194)) / (1849 - 194),
+  -48 / 2048,
+  24 + 13.0835 - 12.3,
   0,
   0,
   1,
@@ -32,21 +30,39 @@ export function positionTerrace(camera: T.Camera, w: number, h: number, base: nu
     positions.some((p, i) =>
       positions.slice(i + 1).some((q) => Math.abs(p.x - q.x) < 133 && Math.abs(p.y - q.y) < 40),
     );
-  for (let pass = 0; pass < 4; pass++) {
-    for (const [i, a] of positions.entries())
-      for (const b of positions.slice(i + 1)) {
-        if (Math.abs(a.x - b.x) >= 36 || Math.abs(a.y - b.y) >= 38) continue;
-        const diff = (38 - Math.abs(a.y - b.y)) * 0.51 * (a.y > b.y ? 1 : -1);
-        a.y += diff;
-        b.y -= diff;
-      }
-  }
+  spaceRoofPins(positions);
   for (const [i, spot] of terraceSpots.entries()) {
-    const pin = document.getElementById("terrace-" + spot.index);
+    const pin = document.getElementById("terrace-" + spot.pin);
     if (!pin) continue;
     const { x, y } = positions[i];
     pin.dataset.compact = String(compact);
     pin.style.transform = "translate3d(" + x + "px," + y + "px,0) translate(-50%,-50%)";
     pin.style.visibility = "visible";
+  }
+}
+
+// Only move the labels when their projected circles overlap. Keep the actual
+// deck footprints and the camera registration untouched throughout the orbit.
+export function spaceRoofPins(points: { x: number; y: number }[]) {
+  for (let pass = 0; pass < 10; pass++) {
+    let changed = false;
+    for (let i = 0; i < points.length; i++)
+      for (let j = i + 1; j < points.length; j++) {
+        const a = points[i],
+          b = points[j];
+        const dx = b.x - a.x,
+          dy = b.y - a.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance >= 36) continue;
+        const move = (36.5 - distance) / 2;
+        const x = distance ? (move * dx) / distance : 0;
+        const y = distance ? (move * dy) / distance : move;
+        a.x -= x;
+        a.y -= y;
+        b.x += x;
+        b.y += y;
+        changed = true;
+      }
+    if (!changed) break;
   }
 }

@@ -1,3 +1,44 @@
+# Serilingampally · Step 15
+
+## Terrace B and morning gallery · 29 December 2026
+
+- Replaced the roof on the tower and in the orbiting terrace view using the supplied low-planting Blender file. The gym framing and tinted glass, pool overflow, shallow basin, equipment, decks, lift lobby, planting and lawns come from this file.
+- Replaced all prior terrace photos and thumbnails with the 15 supplied morning WebPs and new navigation thumbnails. The new Full plan and software cutaway come from the day and night scenes. Rebuilt the 96 day and night exterior orbit frames.
+- Mapped eleven clickable amenity footprints in Blender coordinates. Both roof views use the same footprints. Nearest-hit selection handles oblique rays across the raised features. Nearby labels separate without moving the hit areas.
+- Kept the gym hover active when the pointer crosses from the canvas to a roof marker. Improved night contrast and moved the mobile terrace card clear of Full plan. Pulled the opening camera back slightly on wider screens to clear the lower controls.
+- Updated the roof batch test, gallery and coordinate tests, and only the Terrace entry of the structural snapshot. Added an offline asset check and a browser exercise covering the new gallery, orbit and fallback.
+- See [complete file changes](qa/step15/changes.md) and [verification](qa/step15/README.md).
+
+# Serilingampally · Step 14
+
+## Ground, Basement 01 and Basement 02 · 29 December 2026
+
+- Recounted the parking outlines and all associated dashed paths. Two overplotted locations explain the difference between 39 symbol blocks and 37 positions. The discrepancy with the printed schedule remains open.
+- Registered both plans using the lift interiors, stair extents and ramp mouth. Kept the Ground datum fixed. The two basement origins moved together by approximately 0.003 m east and 0.027 m north in model coordinates. The sheets are NTS.
+- Rebuilt the shared shaft walls, door openings, four flights and two landings. Aligned the ramp edges, mouths and centreline. The sloping slab keeps the drawn footprint at both its upper and lower surfaces. Preserved separate southern extents and stair entrances.
+- Updated the three editable Blender scenes, compressed web assets, schematic representations and hover geometry. The other levels and gallery assets are unchanged.
+- Updated the Ground and parking freeze data in `tests/ground.json`. The stilt test checks the stair flights against their drawn extents. Added native, compressed scene and drawing checks, and expanded the existing browser test with Ground rotation and hover targets. Routed screenshots to a separate review folder.
+- Added [the overlay viewer](qa/step14/Alignment.html), [test evidence](qa/step14/README.md) and [a file-by-file list](qa/step14/changes.md).
+
+# Serilingampally · Step 13
+
+## Basement 01 and 02 · 28 December 2026
+
+- Built two independent editable Blender cutaways from the shared CAD drawing. Each contains 37 cars with marked bays, 52 pier traces, the two-way ramp, two lifts and two staircases. The two levels use the same drawing and different car paint assignments.
+- Added the two compressed web models to both the website and offline viewer. Each selected deck uses a single merged visible mesh, 42 separate picking targets, spring lift and dimming, with depth cleared after the raised levels. An additional rendering of Basement 01 follows its existing lift when Basement 02 is active.
+- Brought the existing orbit, zoom, pan, quarter-turn and reset controls to parking, including touch layouts. Retained the architect’s drawing, shared gallery, existing deep links and software view.
+- Added a local comparison tool with registered Blender plan views, native scene checks, browser and regression tests. The [complete file list](qa/step13/changes.md) compares this archive with Step 12.
+
+# Serilingampally · Step 12
+
+## A1 and Ground · 27 December 2026
+
+- Built editable A1 overview, A1 interior and Ground scenes from the plan sources. Added Blender generators, a Meshopt conversion script and native camera proofs.
+- Wired the southwest A1 apartment into the existing floor lift, 360° orbit and gallery controls on all 11 floors. Its eleven room targets reuse eight photographs. A1 deep links now open the live model in WebGL. The explicit plan link still opens the furnished plan.
+- Replaced the live Ground photo overlay with a north-up 45° model. Selection uses the surfaces of the actual mesh and the stilt polygons. The directory and model share the same zone ID, highlight and photo route. The other floors, roof, basements and galleries keep their existing assets.
+- Added the new GLBs to the offline packer and checked embedded media. Expanded the spatial and URL tests, updated the Step 11 and roof browser readiness checks and added native source and offline browser checks for Step 12.
+- [All changed paths](qa/step12/changes.md) · [Checks and screenshots](qa/step12/README.md) · [Assumptions](ASSUMPTIONS.md)
+
 # Serilingampally · Step 9
 
 ## 3D roof on the opening tower · 26 December 2026

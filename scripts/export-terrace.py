@@ -8,10 +8,19 @@ import bpy
 import numpy as np
 
 target = Path(sys.argv[sys.argv.index('--')+1])
-objects = [(c.name[:2], o) for c in bpy.data.collections
-           if c.name[:2] in '01 02 03 04 05 06 07 08 09 12'.split()
+# Choose exactly one collection set. The other scenes repeat the pool, sky and lights.
+# Camera-facing photo planes stay in the supplied stills and never enter the orbit.
+scene = next(sc for sc in bpy.data.scenes if sc.name.startswith('03 '))
+cams = sorted((o for o in scene.objects if o.type == 'CAMERA'),key=lambda o:o.name)
+assert len(cams) == 15
+from mathutils import Vector
+def xyz(vec): return [round(float(n),5) for n in vec]
+poses = [dict(id=o.name[:3],eye=xyz(o.matrix_world.translation),forward=xyz(o.matrix_world.to_quaternion()@Vector((0,0,-1)))) for o in cams]
+(Path(__file__).resolve().parents[1]/'data/terrace-cameras.json').write_text(json.dumps(poses,indent=2)+'\n')
+objects = [(c.name[:2], o) for c in scene.collection.children
+           if c.name[:2] in '01 02 03 04 05 06 07 08 09 12 13'.split()
            for o in c.objects if o.type == 'MESH' and not o.hide_render
-           and not o.name.startswith(('Building volume below terrace', 'Roof slab and fascia', 'Zoysia | clipped sod'))]
+           and not o.name.startswith(('Roof structure', 'Building volume below terrace', 'Roof slab and fascia', 'Zoysia | clipped sod'))]
 # Simplify one instance of each shared high-poly plant. Keep the original
 # transforms of every specimen, prop, blade of equipment and piece of paving.
 reps = {}
@@ -22,6 +31,7 @@ for section, ob in objects:
             reps[key] = ob
             mod = ob.modifiers.new('Web canopy', 'DECIMATE')
             mod.ratio = 0.115
+assert sum(section=='13' for section,ob in objects)==7
 dg = bpy.context.evaluated_depsgraph_get()
 botany = {k:o.evaluated_get(dg).data for k,o in reps.items()}
 parts = defaultdict(list)
@@ -50,10 +60,14 @@ for section, ob in objects:
         color = np.array(material.diffuse_color[:3] if material else [.53,.48,.4])
         faces = pts[tri[slots==i]]
         if name.startswith('Pool water'):
-            which = 'SplashPool' if 'Baby' in ob.name else 'SwimmingPool'
+            which = 'Overflow' if 'overflow sheet' in ob.name else ('SplashPool' if 'Baby' in ob.name else 'SwimmingPool')
             faces = faces[faces[:,:,1].min(axis=1) > (.80 if which=='SplashPool' else .38)]
             color = np.array([.012,.29,.31] if which=='SwimmingPool' else [.055,.53,.54])
-        elif name.startswith(('Clear low-iron','Lobby glass')): which = 'Balustrades'
+        elif name.startswith(('Low iron | gym','Pavilion skylight')):
+            which = 'GymGlass'
+            color = np.array([.36,.58,.59])
+        elif name.startswith(('Clear low-iron','Lobby glass','Laminated clear','Entrance doors | laminated')): which = 'Balustrades'
+        elif section == '13' or name.startswith('Gym framing'): which = 'GymFrame'
         elif section == '09': which = 'Planting'
         elif 'fine turf' in ob.name:
             which = 'RoofTurf'
@@ -101,9 +115,9 @@ for i,(name, group) in enumerate(sorted(parts.items())):
     data = dict(POSITION=stream(v,position=True),NORMAL=stream(n),COLOR_0=stream(rgba,True))
     if name == 'RoofTurf':
         data['TEXCOORD_0'] = stream(v[:,[0,2]]*1.45)
-    glass = name == 'Balustrades'
+    glass = name in ('Balustrades','GymGlass')
     wet = name.endswith('Pool')
-    pbr = dict(baseColorFactor=[1,1,1,.22 if glass else 1],metallicFactor=.1 if wet else 0,
+    pbr = dict(baseColorFactor=[1,1,1,.18 if glass else 1],metallicFactor=.1 if wet else 0,
                roughnessFactor=.22 if wet or glass else .78)
     gl['materials'].append(dict(name=name,pbrMetallicRoughness=pbr,doubleSided=True,
                                 alphaMode='BLEND' if glass else 'OPAQUE'))

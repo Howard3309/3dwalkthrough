@@ -11,4 +11,3 @@ test-results/
 comparison/
 # Source media are kept outside public/. Only ingest derivatives go to the client.
 incoming/
-.DS_Store

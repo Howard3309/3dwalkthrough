@@ -1,7 +1,24 @@
 import * as T from "three";
 import layout from "@/data/typical-layout.json";
 import { corridor, wing, halfX } from "@/data/project";
-import { basementXZ, bays, ramp, lifts, stairs, outline, columns, type Box } from "@/data/basement";
+import {
+  coreWalls,
+  rampWalls,
+  flights,
+  landings,
+  unmarked,
+  doors,
+  cabs,
+  fronts,
+  basementXZ,
+  bays,
+  ramp,
+  lifts,
+  stairs,
+  outline,
+  columns,
+  type Box,
+} from "@/data/basement";
 import { world, scale, origin, lines, solids, strip, piers } from "@/data/stilt";
 import { zones } from "@/data/common";
 import { Kit, type Pt } from "./kit";
@@ -72,11 +89,17 @@ export const parkingTargets = [
 ];
 export function parking() {
   const b = new Kit((x, z) => basementXZ([x, z]));
-  b.rect(70, 294, 937, 1426, -0.34, 0.34, 0x928e86, 4);
-  // Follow the sloping edge with narrow strips. No estimated storey depth.
-  for (let i = 0; i < 110; i++) {
-    const x = 408 + (i * 529) / 110;
-    b.rect(x, 282 - (i * 75) / 110, x + 529 / 110, 294, -0.34, 0.34, 0x928e86, 4);
+  const [corner, , [west, north], , , [east, southEdge], top, kink] = outline;
+  b.rect(west, north, east, southEdge, -0.34, 0.34, 0x928e86, 4);
+  for (const [start, end] of [
+    [corner, kink],
+    [kink, top],
+  ]) {
+    for (let i = 0; i < 55; i++) {
+      const dx = (end[0] - start[0]) / 55;
+      const x = start[0] + i * dx;
+      b.rect(x, start[1] + ((end[1] - start[1]) * i) / 55, x + dx, north, -0.34, 0.34, 0x928e86, 4);
+    }
   }
   const line = (a: number, z: number, x: number, y: number, c: number, h = 0.06) => {
     b.add((a + x) / 2, (z + y) / 2, Math.hypot(x - a, y - z), 2.4, 0.011, h, c, 0, -Math.atan2(y - z, x - a));
@@ -100,7 +123,7 @@ export function parking() {
     for (const t of [x, r]) b.rect(t - 1, y, t + 1, d, 0.044, 0.012, 0xfff5d6, 7);
     for (const t of [y, d]) b.rect(x, t - 1, r, t + 1, 0.044, 0.012, 0xfff5d6, 7);
     if (id.startsWith("bay-")) {
-      const dir = x === 75 || x === 551 || x === 815 ? -1 : 1;
+      const dir = fronts[i] === "E" ? 1 : -1;
       const car = palette[(i * 13 + Math.floor(i / 4)) % palette.length];
       const piece = (a: number, z: number, w: number, l: number, h: number, t: number, c: number, k = 1) =>
         b.add(cx + a * dir, cy + z, w, l, h, t, c, k);
@@ -125,36 +148,37 @@ export function parking() {
         b.rect(x, v, r, v + (d - y) / 60, 0.045, h + 0.08, 0x69696a);
         if (j % 4 < 2) b.rect(cx - 1, v, cx + 1, v + (d - y) / 60, 0.13 + h, 0.025, 0xf4ebcf, 7);
         if (j === 10 || j === 44) {
-          const a = j === 10 ? 711 : 773,
+          const a = j === 10 ? (x + cx) / 2 : (cx + r) / 2,
             e = j === 10 ? 1 : -1;
           b.add(a, v + 15 * e, 2.7, 32, h + 0.2, 0.02, 0xffd271);
           for (const s of [1, -1])
             b.add(a + 5 * s, v + 5 * e, 3, 15, h + 0.2, 0.02, 0xffd271, 0, -s * e * 0.74);
         }
       }
-      for (const a of [x, r]) b.rect(a - 2, y, a + 2, d, 0.04, 1.04, 0xddd1b8, 7);
+      for (const wall of rampWalls) b.rect(...wall, 0.04, 1.04, 0xddd1b8, 7);
     } else if (id.startsWith("steps-")) {
-      const south = id === "steps-1";
-      for (let j = 0; j < 9; j++)
-        for (const a of [0, 1]) {
-          const [u, v] = south ? [x + a * 36, y + j * 7] : [x + j * 7, y + a * 36];
+      const index = id === "steps-1" ? 1 : 0;
+      for (let side = 0; side < 2; side++) {
+        const [l, t, R, B] = flights[2 * index + side];
+        const dx = index ? 0 : (R - l) / 8,
+          dy = index ? (B - t) / 8 : 0;
+        for (let j = 0; j < 8; j++)
           b.rect(
-            u,
-            v,
-            u + (south ? 35 : 7),
-            v + (south ? 7 : 35),
+            l + j * dx,
+            t + j * dy,
+            R - (7 - j) * dx,
+            B - (7 - j) * dy,
             0.05,
-            0.05 + 0.074 * (a ? 17 - j : j),
+            0.09 * (side ? 16 - j : j + 1),
             cream,
           );
-        }
-      b.rect(south ? x : x + 63, south ? y + 63 : y, r, d, 0.06, 0.66, 0xf3d8b5);
+      }
+      b.rect(...landings[index], 0.05, 0.765, 0xf3d8b5);
     } else {
+      const index = id === "lift-0" ? 0 : 1;
       b.rect(x, y, r, d, 0.04, 1.32, 0x8d8276);
-      b.rect(x + 3, y + 3, r - 3, d - 3, 1.36, 0.04, 0x4c5558);
-      for (const j of [0, 1])
-        if (id === "lift-0") b.rect(x - 1, y + 9 + j * 16, x + 1, y + 24 + j * 16, 0.05, 1.36, brass);
-        else b.rect(cx - 16 + j * 16, y - 1, cx - 1 + j * 16, y + 1, 0.05, 1.36, brass);
+      b.rect(...cabs[index], 1.36, 0.04, 0x4c5558);
+      b.rect(...doors[index], 0.04, 1.36, brass);
     }
   }
   b.zone = "";
@@ -164,25 +188,8 @@ export function parking() {
     b.rect(...box, 1.05, 0.18, 0xeeac54);
     b.rect(...box, 1.36, 0.05, 0xebe1d5);
   }
-  for (const box of [
-    [464, 729, 470, 829],
-    [464, 853, 470, 995],
-    [466, 728, 590, 734],
-    [465, 990, 631, 996],
-    [610, 878, 616, 944],
-    [585, 730, 591, 804],
-    [464, 1122, 470, 1132],
-    [465, 1121, 542, 1127],
-    [464, 1155, 470, 1261],
-    [537, 1122, 543, 1261],
-    [464, 1256, 541, 1262],
-    [829, 367, 835, 809],
-  ] as Box[])
-    frame(box);
-  for (const [x, y, r, d] of [
-    [602, 738, 670, 802],
-    [83, 1326, 298, 1417],
-  ]) {
+  for (const box of coreWalls) frame(box);
+  for (const [x, y, r, d] of unmarked) {
     line(x, y, r, y, wall, 0.88);
     line(x, y, x, d, wall, 0.88);
     line(r, y, r, d, wall, 0.88);

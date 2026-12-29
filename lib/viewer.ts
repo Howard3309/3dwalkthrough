@@ -1,7 +1,7 @@
 import { changePhoto, turnPhoto, homePhoto, photoFloor, type PhotoView } from "./photoView";
 import { create } from "zustand";
 import { FLOOR_COUNT } from "@/data/project";
-import { levelList, hasModel, type Level, type FlatId } from "@/data/flats";
+import { levelList, hasModel, isBasement, type Level, type FlatId } from "@/data/flats";
 import { overview, reduceRoute, routeLevel, type Route, type Event } from "./navigation";
 import { preload } from "./images";
 
@@ -46,7 +46,9 @@ export const showingPlans = (s: ViewState) =>
 export const liveRoof = (s: ViewState) => s.live3d && s.selectedFloor === "terrace";
 export const liveFlats = (s: ViewState) => s.live3d && typeof s.selectedFloor==="number";
 export const spatialFlat = (s: ViewState) => liveFlats(s) && hasModel(s.selectedFlat,s.selectedFloor) && (s.route.step === "flat" || (s.route.step === "shot" && !!s.route.spatial));
-export const photoOverview = (s: ViewState) => s.modelView && photoFloor(s.selectedFloor) && !s.selectedFlat && !liveRoof(s);
+export const photoOverview = (s: ViewState) =>
+  (s.live3d && isBasement(s.selectedFloor)) ||
+  (s.modelView && photoFloor(s.selectedFloor) && !s.selectedFlat && !liveRoof(s));
 const empty = {
   photo: homePhoto,
   selectedFloor: null,

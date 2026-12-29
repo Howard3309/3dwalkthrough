@@ -1,7 +1,7 @@
 import media from "./flats/common.generated.json";
 import type { Shot, Plan } from "./flats/media";
 export type Point = [number, number];
-import { scale, world, plot } from "./stilt";
+import { scale, world, plot, core } from "./stilt";
 export const metresPerUnit = scale;
 export const groundXZ = world;
 export const groundUV = ([u, v]: Point): Point => [(u / 2.1 + 128) / 727, (v / 2.1 + 152) / 985];
@@ -35,6 +35,8 @@ function zone(
 }
 // The green tot-lots are the two open courts on the sheet. Do not
 // duplicate these areas or infer a separate stage deduction.
+const [rampLeft, rampNorth, rampRight, rampSouth] = core.rampClear[0];
+const divider = (rampLeft + rampRight) / 2;
 export const zones = [
   zone("reception", "Reception", rect(546, 210, 751, 346), 258),
   zone("waiting", "Waiting area", rect(186, 322, 349, 412), null, /^waiting area/i),
@@ -157,8 +159,8 @@ export const zones = [
   zone("service-lift", "Service lift", rect(546, 910, 654, 983)),
   zone("stair-1", "Stairs", rect(602, 703, 738, 814)),
   zone("stair-2", "Stairs", rect(440, 1173, 546, 1372)),
-  zone("exit", "Basement 01 exit way", rect(751, 63, 844, 597)),
-  zone("entry", "Basement 1 entry way", rect(844, 63, 938, 597)),
+  zone("exit", "Basement 01 exit way", rect(rampLeft, rampNorth, divider, rampSouth)),
+  zone("entry", "Basement 1 entry way", rect(divider, rampNorth, rampRight, rampSouth)),
   zone("rear-service", "Back door for service", rect(440, 1372, 546, 1467.7)),
   zone("drive-north", "8 m wide drive way", [
     ...plot.slice(0, 6),

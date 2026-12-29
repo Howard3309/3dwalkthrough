@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import * as T from "three";
 import { atLevel, floorplates } from "@/data/flats";
-import { a2Zones, a3Zones, a4Zones, roofZones, inside, centre } from "@/data/spatial";
+import { a1Zones, a2Zones, a3Zones, a4Zones, roofZones, inside, centre } from "@/data/spatial";
 import { spatialHit } from "@/scene/spatial";
 import { reduceRoute, visibleShots } from "@/lib/navigation";
 test("A3 new PDF media and live routes are shared on every floor", () => {
@@ -25,7 +25,7 @@ test("A3 new PDF media and live routes are shared on every floor", () => {
   assert.ok(json.meshes.length >= 2 && json.extensionsUsed.includes("EXT_meshopt_compression"));
 });
 test("Spatial polygons pick at world coordinates from several directions", () => {
-  for (const zs of [a2Zones, a3Zones, a4Zones, roofZones])
+  for (const zs of [a1Zones, a2Zones, a3Zones, a4Zones, roofZones])
     for (const z of zs) {
       const [x, y] = centre(z);
       if (!inside([x, y], z.polygon)) continue;
@@ -72,11 +72,11 @@ test("Every authored room on all eleven floors opens a valid photo, with reversi
       assert.deepEqual(fromURL(toURL(plan, url)), plan);
     }
   }
-  assert(!hasModel("A1", 1));
+  assert(hasModel("A1", 1));
   assert(!hasModel("A2", "ground"));
 });
-test("Both supplied A2 and A4 files have distinct compressed geometry, colour and glass", () => {
-  for (const id of ["A2", "A4"]) {
+test("A1, A2 and A4 files have distinct compressed geometry, colour and glass", () => {
+  for (const id of ["A1", "A2", "A4"]) {
     const buffers = ["model", "interior"].map((name, i) => {
       assert(existsSync("incoming/Flat-" + id + "-" + (i ? "Interiors" : "Cutaway") + ".blend"));
       const b = readFileSync("public/" + id.toLowerCase() + "-live/" + name + ".glb");
@@ -93,7 +93,7 @@ test("Both supplied A2 and A4 files have distinct compressed geometry, colour an
 });
 test("Overview picking survives parallel lens, pan, yaw, hover and model switching", () => {
   const source = () => ({ cut: new T.Group(), room: new T.Group() });
-  const models = { A2: source(), A3: source(), A4: source() };
+  const models = { A1: source(), A2: source(), A3: source(), A4: source() };
   models.A3.room = models.A3.cut;
   const system = createSpatial(models);
   const prev = useViewer.getState();

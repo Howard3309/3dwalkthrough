@@ -20,7 +20,7 @@ export function bindPicking(canvas: HTMLCanvasElement, hit: (x: number, y: numbe
     down = null;
   });
   const active = new Set<number>();
-  let down: { id: number; x: number; y: number; tolerance: number; flat?: FlatId } | null = null;
+  let down: { id: number; x: number; y: number; tolerance: number; flat?: FlatId; space?:string } | null = null;
   let pos: PointerEvent | null = null,
     raf = 0;
   const clear = () => {
@@ -38,7 +38,7 @@ export function bindPicking(canvas: HTMLCanvasElement, hit: (x: number, y: numbe
   // pointer-leave. In that case preserve the new hover and drop the queued ray.
   function leave(e: PointerEvent) {
     const related = e.relatedTarget;
-    if (related instanceof Element && related.closest(".unit-marker, .level-button")) {
+    if (related instanceof Element && related.closest('.unit-marker, .level-button, [id^="spatial-roof-"]')) {
       cancelAnimationFrame(raf);
       raf = 0;
       pos = null;
@@ -64,6 +64,7 @@ export function bindPicking(canvas: HTMLCanvasElement, hit: (x: number, y: numbe
     down =
       active.size === 1 && e.isPrimary && e.button === 0 && !e.shiftKey && !e.ctrlKey && !e.metaKey
         ? {
+            space: picked && "space" in picked ? picked.space : undefined,
             flat: picked && "flat" in picked ? picked.flat : undefined,
             id: e.pointerId,
             x: e.clientX,
@@ -89,17 +90,21 @@ export function bindPicking(canvas: HTMLCanvasElement, hit: (x: number, y: numbe
     check(e);
     active.delete(e.pointerId);
     if (!down || e.pointerId !== down.id) return;
-    const pressedFlat = down.flat;
+    const pressedFlat = down.flat, pressedSpace=down.space;
     down = null;
     const state = useViewer.getState(),
-      result = pressedFlat && photoOverview(state) ? { flat: pressedFlat } : hit(e.clientX, e.clientY);
+      result = pressedSpace && photoOverview(state) ? {space:pressedSpace} : pressedFlat && photoOverview(state) ? { flat: pressedFlat } : hit(e.clientX, e.clientY);
     if (result && "space" in result) {
+      if(state.selectedFloor==="ground"){
+        state.dispatch({type:"zone",zone:result.space});
+        return;
+      }
       const zone=spatialZones().find(z=>z.id===result.space);
       if(zone)state.dispatch(liveRoof(state)?{type:"gallery",index:zone.index}:{type:"shot",index:zone.index});
       else state.dispatch({ type: "gallery" });
       return;
     }
-    if (!result && (liveRoof(state)||spatialFlat(state))) return;
+    if (!result && (liveRoof(state)||spatialFlat(state)||isBasement(state.selectedFloor))) return;
     if (!result && state.selectedFlat) {
       state.selectFlat(null);
       return;
@@ -152,6 +157,8 @@ export function attachPicking(
   getFlats: () => T.Group | undefined,
   imported = false,
   pickFlat?:(ray:T.Ray)=>FlatId | undefined,
+  pickGround?:(ray:T.Ray)=>string | undefined,
+  pickParking?:(ray:T.Ray)=>string | undefined,
 ) {
   const cube = new T.BoxGeometry();
   const proxyMaterial = new T.MeshBasicMaterial({ side: T.DoubleSide });
@@ -212,6 +219,14 @@ export function attachPicking(
     camera.updateMatrixWorld();
     ray.setFromCamera(point, camera);
     const state = useViewer.getState();
+    if (state.live3d && (state.selectedFloor==="ground" || isBasement(state.selectedFloor)) && photoOverview(state)) {
+      if (camera.projectionMatrix.elements[15]===1) {
+        ray.ray.origin.set(point.x,point.y,-1).unproject(camera);
+        ray.ray.direction.set(point.x,point.y,0.5).unproject(camera).sub(ray.ray.origin).normalize();
+      }
+      const space=state.selectedFloor==="ground" ? pickGround?.(ray.ray) : pickParking?.(ray.ray);
+      return space ? {space}:null;
+    }
     if (liveRoof(state)||spatialFlat(state)) {
       const space=spatialHit(ray.ray, liveRoof(state)?roof:levelBase(state.selectedFloor!),spatialZones());
       return space ? {space}:null;

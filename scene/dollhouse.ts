@@ -153,7 +153,7 @@ export function createDollhouse(root?: T.Object3D) {
         ? "rooms"
         : level === "ground"
           ? "ground"
-          : isBasement(level)
+          : isBasement(level) && !state.live3d
             ? "parking"
             : "";
     if (!kind) {
@@ -202,7 +202,7 @@ export function createDollhouse(root?: T.Object3D) {
     // The spatial layer owns authored apartments. Keep the photo only on other plates.
     const above = T.MathUtils.smoothstep(camera.position.y - y, 0, 6);
     const opacity = reveal.value * above;
-    if (kind === "ground") positionGround(camera, w, h, opacity, y);
+    if (kind === "ground" && !state.live3d) positionGround(camera, w, h, opacity, y);
     if (kind === "rooms") {
       const ready = state.modelView && state.route.step === "level";
       for (const id of flatIds) {

@@ -48,7 +48,7 @@ try {
   assert.ok(turned.visible && turned.alpha === 1 && turned.level === null);
   await p.locator('.level-rail [aria-label="Floor 11"]').click();
   await p.waitForFunction(
-    () => document.querySelectorAll(".angled-flats picture img[data-decoded]").length === 1,
+    () => document.querySelectorAll(".angled-flats picture img[data-decoded]").length === 0 && window.tower.scene.getObjectByName("A1 authored cutaway")?.visible,
   );
   const selected = await roofState();
   console.log("selected", selected);

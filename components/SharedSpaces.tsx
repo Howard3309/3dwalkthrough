@@ -130,7 +130,9 @@ function Walkthrough() {
 function Directory({ live, furnished }: { live: boolean; furnished: boolean }) {
   const [highlight, set] = useState(""),
     [tip, move] = useState<[number, number] | null>(null);
-  const active = findZone(highlight);
+  const hovered = useViewer(s=>s.hoveredSpace);
+  const activeId = live && !furnished ? hovered || "" : highlight;
+  const active = findZone(activeId);
   useEffect(() => {
     const store = useViewer.getState();
     store.hoverSpace(furnished ? null : highlight || null);
@@ -205,7 +207,7 @@ function Directory({ live, furnished }: { live: boolean; furnished: boolean }) {
         </button>
       </header>
       <ZoneList
-        highlight={highlight}
+        highlight={activeId}
         pick={(v) => {
           set(v);
           move(null);
@@ -226,7 +228,7 @@ function Directory({ live, furnished }: { live: boolean; furnished: boolean }) {
   if (!furnished)
     return (
       <>
-        <div
+        {!live && <div
           className="ground-projection"
           id="ground-projection"
           data-angled="true"
@@ -235,7 +237,10 @@ function Directory({ live, furnished }: { live: boolean; furnished: boolean }) {
         >
           <AngledImage id="ground" />
           {overlay}
-        </div>
+        </div>}
+        {live && active && <div className="zone-tip" role="status" style={{left:"50%",top: "max(16px, min(10vw, 4vh))", transform:"translateX(-50%)",pointerEvents:"none"}}>
+          {active.name}{active.area && <small>{active.area}</small>}
+        </div>}
         {tooltip}
         <div className="ground-menu">
           <button

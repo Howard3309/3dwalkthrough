@@ -29,12 +29,19 @@ test("Blender roof is visible at rest, aligned, pickable and follows the level f
   assert.deepEqual([...parts.keys()].sort(), [
     "Balustrades",
     "Furnishings",
+    "GymFrame",
+    "GymGlass",
+    "Overflow",
     "Planting",
     "RoofTurf",
     "SplashPool",
     "SwimmingPool",
     "TerraceFabric",
   ]);
+  const glass = parts.get("GymGlass")!;
+  assert.ok(glass.material.transparent && glass.material.opacity < 0.6 && glass.material.opacity > 0);
+  assert.ok(new T.Box3().setFromObject(glass).max.y > roof + 3.4);
+  assert.ok(new T.Box3().setFromObject(parts.get("Planting")!).max.y < roof + 1.4);
   const pool = parts.get("SwimmingPool")!;
   const bounds = new T.Box3().setFromObject(pool);
   const center = bounds.getCenter(new T.Vector3());

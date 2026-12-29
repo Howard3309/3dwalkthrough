@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basement registration · Serilingampally</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeae2;color:#203731;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;display:grid;grid-template-columns:minmax(264px,30%) 1fr;gap:40px;padding:3vh 4vw}
+aside{padding:6vh 0}h1{font:normal clamp(30px,3vw,44px)/1.1 Georgia,serif;letter-spacing:-1px;margin:24px 0}small{letter-spacing:.17em;font-weight:650;font-size:11px}
+select,input,button{font:inherit;accent-color:#27473c;cursor:pointer}
+select,button{border:1px solid #c8c6bc;background:#fbfaf6;color:#203731;padding:11px 14px;border-radius:8px}
+input,select{width:100%}label{display:flex;justify-content:space-between;margin:24px 0 10px}button{padding:8px 11px;font-size:14px}button:hover,button:focus{background:#254138;color:white}
+nav{display:flex;gap:5px;margin:10px 0 30px}p{font-size:14px;color:#495b56}figure{width:min(100%,69.6vh);margin:auto;aspect-ratio:412/556;position:relative;background:white;box-shadow:0 8px 30px #24251b19}img{width:100%;height:100%;position:absolute;inset:0}#paper{opacity:.65;mix-blend-mode:multiply}figure:active #paper{opacity:0!important}
+@media(max-width:690px){main{display:flex;flex-direction:column;gap:14px}aside{padding:0}h1{margin:10px 0 16px}p{font-size:13px}nav{margin-bottom:10px}}
+</style>
+<main>
+<aside>
+<small>SERILINGAMPALLY &nbsp; / &nbsp; SGA</small>
+<h1>Parking layout check</h1>
+<select id="level" aria-label="Choose model"><option value="01">Basement 01</option><option value="02">Basement 02</option></select>
+<label for="opacity">Drawing overlay <output id="readout">65%</output></label>
+<input type="range" min="0" max="100" value="65" id="opacity">
+<nav><button data-mode="0">Model</button><button data-mode="65">Overlay</button><button data-mode="100">Drawing</button></nav>
+<p>Both models use the shared sheet dated 18 August 2026. Check the pier outlines in red, stair flights in blue and the bay markings in grey. North is up.</p>
+<p><strong>37 distinct marked bays</strong> appear on the sheet. The printed count is 38. The southwest rectangle is left unassigned.</p>
+<p>Each Blender camera uses the same scale and crop as the PDF. The overlay checks horizontal positions. The sheet gives no vertical section.</p>
+</aside>
+<figure><img id="model" src="plan01.jpg" alt="Blender deck seen from above"><img id="paper" src="architect.png" alt="Architect’s basement plan"></figure>
+</main>
+<script>
+const level=document.querySelector('#level'),model=document.querySelector('#model'),range=document.querySelector('#opacity'),paper=document.querySelector('#paper');
+level.onchange=()=>model.src='plan'+level.value+'.jpg';
+function draw(){
+ const opacity=Number(range.value);
+ document.querySelector('#readout').textContent=opacity+'%';
+ model.style.opacity=opacity>80?(100-opacity)/20:1;
+ paper.style.opacity=opacity/100;
+}
+range.oninput=draw;
+document.querySelectorAll('button').forEach(button=>button.onclick=()=>{range.value=button.dataset.mode;draw()});
+draw();
+</script>
+</html>

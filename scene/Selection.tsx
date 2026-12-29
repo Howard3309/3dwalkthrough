@@ -1,3 +1,4 @@
+import { createParking } from "./parkingModel";
 import { createDollhouse } from "./dollhouse";
 import { section } from "./cutaway";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -35,7 +36,9 @@ export function Selection({ root, imported = false, models }: { root: T.Object3D
     overlays.add(model.group);
     const spatial = createSpatial(models);
     overlays.add(spatial.group);
-    return { model, spatial, section: section(root), motions, layers, overlays, first: true, animating: false };
+    const parking = createParking(models?.parking);
+    overlays.add(parking.group);
+    return { model, parking, spatial, section: section(root), motions, layers, overlays, first: true, animating: false };
   }, [root,models]);
   useLayoutEffect(() => {
     const detach = attachPicking(
@@ -45,6 +48,8 @@ export function Selection({ root, imported = false, models }: { root: T.Object3D
       () => system.layers.find((layer) => layer.number === currentLevel(useViewer.getState()))?.volumes.group,
       imported,
       system.spatial.pickFlat,
+      system.spatial.pickGround,
+      system.parking.pick,
     );
     const unsubscribe = useViewer.subscribe((next, prev) => {
       if (next.selectedFloor !== prev.selectedFloor || next.hoveredFloor !== prev.hoveredFloor)
@@ -67,6 +72,7 @@ export function Selection({ root, imported = false, models }: { root: T.Object3D
       detach();
       system.model.dispose();
       system.spatial.dispose();
+      system.parking.dispose();
       system.layers.forEach((layer) => layer.volumes.dispose());
     };
   }, [system, camera, gl, imported, invalidate]);
@@ -106,6 +112,8 @@ export function Selection({ root, imported = false, models }: { root: T.Object3D
     const base = system.motions.find((m) => m.level === selected)?.group.position.y;
     more = system.model.update(camera, size.width, size.height, dt, base) || more;
     more = system.spatial.update(camera,size.width,size.height,dt,base) || more;
+    const upperDeck = system.motions.find((m) => m.level === "basement");
+    more = system.parking.update(dt, upperDeck?.group.position.y ?? 0) || more;
     const unsettled = more;
     if (moved || (system.animating && !unsettled)) gl.shadowMap.needsUpdate = true;
     system.animating = unsettled;

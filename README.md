@@ -1,4 +1,4 @@
-# Serilingampally · Step 11 · A2, A3 and A4
+# Serilingampally · Step 15 · Terrace B
 
 An interactive full-screen floor selector for Uma Shankar Galla’s proposed apartment building in Serilingampally, Hyderabad. Architecture by SGA, Sidharth Gupta Architects.
 
@@ -6,15 +6,80 @@ An interactive full-screen floor selector for Uma Shankar Galla’s proposed apa
 
 ## Open the viewer
 
-For local use, extract this project, run `npm ci` and `npm run dev`, then visit [the viewer](http://localhost:3000/). For the single-file copy, open `Serilingampally-Step11-Flats.html` directly in a desktop browser. Run `npm run preview:offline` to recreate it as `preview/Serilingampally.html`.
+For local use, extract this project, run `npm ci` and `npm run dev`, then visit [the viewer](http://localhost:3000/). For the single-file copy, open `Serilingampally-Step15-Terrace.html` directly in a desktop browser. Run `npm run preview:offline` to recreate it as `preview/Serilingampally.html`.
+
+## Ground and basement check
+
+Open [the comparison view](qa/step14/Alignment.html) locally. Select a model, then choose either drawing. Use the opacity control to compare matching edges. The blue guides show the common footprint. The dashed purple outline shows the longer basement ramp run in plan. To see the original drawing alone, hide both guides and set drawing opacity to 100%.
+
+The basement schedule lists 38. The drawing supports **37 distinct marked locations** on the shared plan. The highlighted west bays each have a second parking symbol in exactly the same place. Both basement models retain 37 bays. See [the count, method and limitations](qa/step14/README.md).
+
+## Parking decks
+
+Select **Basement 01** or **Basement 02** in the floor picker. The selected deck opens at 45° with north up. Hover over a car, marked bay, stair, lift or the ramp to lift it and see its name. Click or tap to open the existing parking photograph. Both levels share that photograph. **View parking plan** opens the original shared drawing. Escape returns to the deck. Selecting Basement 02 lifts Basement 01 with the floors above it.
+
+Drag or swipe to orbit continuously. The quarter-turn buttons rotate by 90° and the left and right arrow keys by 15°. Shift-drag pans, the wheel or pinch zooms, and **45°** restores the starting view. Use WebGL 2 for the live Blender geometry. The software fallback retains the earlier simplified parking diagrams.
+
+[Basement 01](http://localhost:3000/?level=basement) · [Basement 02](http://localhost:3000/?level=basement-2) · [Compare all three models and both drawings](qa/step14/Alignment.html) · [Verification](qa/step14/README.md)
+
+### Editing the decks
+
+| Blender source | Web asset |
+| --- | --- |
+| incoming/Serilingampally-Common.blend | public/common-live/model.glb |
+| incoming/Serilingampally-Basement-01.blend | public/parking-live/b01.glb |
+| incoming/Serilingampally-Basement-02.blend | public/parking-live/b02.glb |
+
+Open the scenes in Blender 4.3.2. The three cameras are Plan, Section and Diagonal. Keep the collection keys for interactive targets. Each car and its bay belong to one collection. Repeated car parts use linked meshes. Make a part single-user before changing just one copy. Use metric coordinates with +X east and +Y north. The browser exporter handles the axis conversion.
+
+With Blender and gltfpack on PATH, update the site after editing the supplied .blend files by running the following commands.
+
+```sh
+BAKE_ONLY=1 sh scripts/blender13/build.sh
+npm run preview:offline
+```
+
+For a fresh reconstruction, run `python scripts/blender13/survey.py` with PyMuPDF and then `sh scripts/blender13/build.sh`. **This regenerates both Blender files and overwrites edits.** The survey reads the specific CAD vectors in the supplied one-page PDF. Lift and stair corners are measured constants. Update those constants and the wall coordinates in the model script if the source drawing changes. See [registration and assumptions](ASSUMPTIONS.md).
+
+## A1 and Ground
+
+Select a residential floor, hover over **A1**, then click it or press **1**. The floor overview uses the lower cutaway. The close view opens the detailed interior. Drag to orbit, scroll to zoom and choose a numbered room or its gallery entry. Eleven selectable locations lead to the eight existing A1 photos. Several photographs cover two spaces. **Furnished plan** opens the overhead drawing.
+
+Select **Ground** for the model of the stilt level. The camera starts at 45° with north up. Pick a space in the model or in the directory. The current area rises and highlights while the surrounding spaces dim. The four surrounding drives use the existing street surface and highlight in place. Select a thumbnail to browse photos. Press Escape to return. The **Full plan** and **Architect’s drawing** controls retain the two earlier views.
+
+[First floor A1](http://localhost:3000/?level=1&flat=A1) · [Ground](http://localhost:3000/?level=ground) · [Reception](http://localhost:3000/?level=ground&zone=reception) · [Step 12 checks](qa/step12/README.md)
+
+### Edit or rebuild the Blender models
+
+Open the three files in `incoming/` with Blender 4.3.2 or later. Use the Outliner to isolate collections and select the Plan, Axonometric or South-west camera. The scenes use metres with east along +X and north along +Y. Parts like chair legs share source meshes. Use Make Single User to change just one of them.
+
+| Editable source | Browser geometry | Purpose |
+| --- | --- | --- |
+| Flat-A1-Cutaway.blend | public/a1-live/model.glb | All eleven floor overviews |
+| Flat-A1-Interiors.blend | public/a1-live/interior.glb | A1 room exploration |
+| Serilingampally-Common.blend | public/common-live/model.glb | Ground selection |
+
+After native edits, keep the collection names, object transforms and material swatches. The web packer takes visible mesh geometry, diffuse colours and the Glass material. Apply new modifiers before packing. Ground collections match the zone IDs in `data/common.ts`. Keep the architecture collection separate. Update room boundaries in `data/spatial.ts` if moving A1 walls. The supplied web models are ready to run without Blender.
+
+To repack the three current files with Blender and gltfpack 1.3.0 on PATH, run these commands from the project root.
+
+```sh
+BAKE_ONLY=1 sh scripts/blender12/build.sh
+npm run preview:offline
+node scripts/check-offline-flats.mjs
+BROWSER_PATH=/path/to/chromium node tests/step12.mjs
+BROWSER_PATH=/path/to/chromium node tests/step12-fallback.mjs
+```
+
+To regenerate all three source scenes from the layout scripts, use `sh scripts/blender12/build.sh`. **This overwrites local Blender edits.** The script refreshes `layout.json` from project data and uses the A1 crop coordinates in `a1.py`. For a quick native proof, run `blender --disable-autoexec -b incoming/Flat-A1-Interiors.blend -P scripts/blender12/preview.py`. See the [drawing assumptions](ASSUMPTIONS.md).
 
 ## Live apartments
 
-The ZIP includes all required web models. For a quick check, select Floor 1, open A3 and choose Family living. Press Escape and orbit the room. Use **Furnished plan** for the overhead view or **Back to floor** to explore A2 and A4.
+The ZIP includes all required web models. For a quick check, select Floor 1, open A3 and choose Family living. Press Escape and orbit the room. Use **Furnished plan** for the overhead view or **Back to floor** to explore A1, A2 and A4.
 
-The cutaway and interior scenes for A2 and A4 are separate. Open a floor to see the cutaways and click either apartment to see the corresponding interior section. The scene shares one model set across all eleven floors. The room numbers refer to the gallery photograph, so a shared shot can have more than one pin. On a phone, swipe the horizontal photo list to see more rooms. A3 also retains its dimensioned plan.
+The cutaway and interior scenes for A1, A2 and A4 are separate. Open a floor to see the cutaways and click an apartment to see the corresponding interior section. The scene shares one model set across all eleven floors. The room numbers refer to the gallery photograph, so a shared shot can have more than one pin. On a phone, swipe the horizontal photo list to see more rooms. A3 also retains its dimensioned plan.
 
-The original Blender files are under `incoming/`. Artifacts for browsers are under `public/a2-live`, `public/a3-live` and `public/a4-live`. To rebuild A2 and A4 from the originals, use Blender 4.3 and gltfpack with meshopt compression. Run these commands from the project root.
+The original Blender files are under `incoming/`. Artifacts for browsers are under `public/a1-live` through `public/a4-live` and `public/common-live`. To rebuild A2 and A4 from the originals, use Blender 4.3 and gltfpack with meshopt compression. Run these commands from the project root.
 
 ```sh
 sh scripts/pack-flats.sh
@@ -29,45 +94,56 @@ BROWSER_PATH=/path/to/chromium node tests/step11-fallback.mjs
 
 The packer reads `GLTFPACK` if the executable is outside PATH. The supplied project already includes the compressed assets. The A3 workflow is documented below.
 
-## Explore the 3D roof
+## Explore the live terrace
 
-Open the viewer without a level parameter. Both roof wings appear immediately on the tower. Drag the scene to see the decks from the other side, scroll or pinch to zoom and drag vertically with the right mouse button or two fingers to raise or lower the camera target. Reset returns to the elevated opening angle. Switch between Day and Night at any time.
+Choose **Terrace** in the floor rail, or open [the roof](http://localhost:3000/?level=terrace). The tower and terrace selection use the same 3D model with the pool wing facing north. Drag to orbit through 360°, scroll or pinch to zoom and point to an amenity or its marker to see its name. Select it for the matching view. Esc brings you back to the same level.
 
-The [Blender roof](public/terrace/roof.glb) loads with the tower in WebGL. The offline file contains the model and decoder. Browsers without WebGL use captured views at 24 headings per lighting condition and aspect format. These cached views support horizontal orbit with fixed elevation.
+**View 15 photos** starts with camera C01. **Full plan** shows a separate orthographic drawing rendered from the Blender model. The strip includes the plan and all 15 original morning images. The left and right arrows move between them. Day and Night change the lighting of the building and plan. Both use the same morning photos. The first nine markers have keyboard shortcuts 1 through 9.
 
-Selecting **Terrace** opens the existing photographic overview. Back returns to the 3D exterior. [Inspection images and checks](qa/terrace3d/README.md) show both modes.
+| Marker | Amenity | Opening view |
+| --- | --- | --- |
+| 1 | Children’s pool | C01 |
+| 2 | Swimming pool | C02 |
+| 3 | Sun deck | C03 |
+| 4 | Poolside café | C04 |
+| 5 | Glass gym | C05 |
+| 6 | Yoga garden | C07 |
+| 7 | Private dining | C09 |
+| 8 | Party lawn | C10 |
+| 9 | Lounge deck | C12 |
+| 10 | Lift lobby | C13 |
+| 11 | Raised pool deck | C01, looking across the shallow pool |
 
-### Rebuild the mesh from the original Blender scene
+The strip includes additional gym views C06, C08 and C14, garden view C11 and the infinity edge at C15. The existing one-based URL convention reserves shot 1 for the plan. For example, [C05](http://localhost:3000/?level=terrace&view=gallery&shot=6) is shot 6. The photo counter excludes the plan.
 
-The web model ships ready to use. To regenerate it, use the supplied source file separately with Blender 4.3.2 and gltfpack 1.3.0. From this project directory, run the following commands with the path to your source.
+On devices without WebGL 2, the exterior uses 24 captured orientations per lighting and screen format. The selected roof uses a registered cutaway plan with the same gallery and amenity locations. See [Step 15 QA](qa/step15/README.md).
+
+### Rebuild the terrace assets
+
+The complete project includes the unmodified Blender source under `incoming/` and the 2048 × 1152 originals under `public/terrace/morning/`. The app serves the compressed mesh and photos. The source file is only needed to rebuild. The repository excludes incoming media by default, so keep the source with the project archive when transferring it.
+
+Use Blender, gltfpack, a Chromium executable and the installed project dependencies. The mesh export also updates [the camera data](data/terrace-cameras.json). Edit [the footprint definitions](data/terrace.ts) if a future file changes the deck layout.
 
 ```sh
-blender -b --factory-startup --disable-autoexec -t 4 "/path/to/Serilingampally-Terrace(1).blend" --python-exit-code 2 --python scripts/export-terrace.py -- /tmp/roof-raw.glb
-gltfpack -i /tmp/roof-raw.glb -o public/terrace/roof.glb -c -vp 16 -kn -km -si 0.34 -se 0.00055 -sp
+sh scripts/build-terrace.sh
+blender --factory-startup --disable-autoexec -b incoming/terrace_B_low_planting.blend -t 6 --python-exit-code 1 -P scripts/terrace-plan.py
+node scripts/prepare-terrace.cjs
 npm run preview:offline
 BROWSER_PATH=/path/to/chromium npm run render:views
 PORTRAIT=1 BROWSER_PATH=/path/to/chromium npm run render:views
 npm run preview:offline
+node scripts/check-offline-terrace.mjs
+node scripts/check-offline-flats.mjs
+BROWSER_PATH=/path/to/chromium node tests/step15.mjs
+FALLBACK=1 BROWSER_PATH=/path/to/chromium node tests/step15.mjs
+BROWSER_PATH=/path/to/chromium node tests/step15-night.mjs
 ```
 
-The two capture commands replace the WebGL-free views with the current tower. Rebuild the offline file after capture to embed the refreshed views. The separate full-building override described later expects a complete model with its own roof.
-
-## Terrace photographs
-
-Select **Terrace** or open [the roof](http://localhost:3000/?level=terrace). The pool wing is north at the opening angle. The two gardens are south. Select a highlighted area or use keys **1–4**. The same four pins work by day and by night. **Full plan** opens the original north-up image. The gallery lets you switch lighting at the same viewpoint, swipe, zoom and step back to the same roof orientation. Gallery URLs count the plan as photo 1.
-
-| Pin | View | Location |
-| --- | --- | --- |
-| 1 | [Poolside](http://localhost:3000/?level=terrace&view=gallery&shot=2) | Sun loungers on the southeast pool deck |
-| 2 | [Western deck](http://localhost:3000/?level=terrace&view=gallery&shot=3) | Timber deck at the west end of the pool |
-| 3 | [Yoga garden](http://localhost:3000/?level=terrace&view=gallery&shot=4) | Southwest lawn beside the exercise deck |
-| 4 | [Private dining](http://localhost:3000/?level=terrace&view=gallery&shot=5) | Timber dining platform east of the stairs |
-
-The day WebPs have a 2,048 px long edge. The night JPEGs have a 7,680 px long edge. The web gallery opens a 3,200 px night WebP and requests the original when zoomed. The offline viewer uses the 3,200 px copies. To regenerate the terrace imagery from the retained originals, run `node scripts/prepare-terrace.cjs` then rebuild.
+The packer accepts `GLTFPACK` as an executable path. The two view captures replace the software orbit cache. Rebuild the viewer after both finish. As before, a custom whole-building override must include its own matching rooftop.
 
 ## Using the selected floor
 
-Choose Floor 1 through 11. A2 and A3 sit at the back, A1 and A4 at the front. Click a flat or press its number. A2, A3 and A4 open live Blender sections in WebGL 2. A1 opens the existing furnished plan. On devices without WebGL 2, all four flats open their furnished plans.
+Choose Floor 1 through 11. A2 and A3 sit at the back, A1 and A4 at the front. Click a flat or press its number. All four flats open live Blender sections in WebGL 2. On devices without WebGL 2, all four flats open their furnished plans.
 
 - Drag across a residential floor, Ground or Terrace to orbit. Horizontal drag turns continuously through 360°. Vertical drag tilts from 5° to 85° above the floor. One finger works anywhere on the image, including the labels and highlighted areas. Shift-drag, right-drag or slide two fingers to pan. Scroll or pinch to zoom. The curved arrows turn 90°. Left and right arrow keys turn 15°. Shift with up or down tilts 10°. Up and down alone change floors. **45°** resets the angle, pan and zoom. The compass restores the initial heading.
 - Hover an apartment to lift it and dim its neighbours. Model lift aims for 18 pixels and is capped at 2.1 m to keep the section attached visually when viewed near vertical. **Full plan** opens the original overhead layout.
@@ -76,23 +152,23 @@ Choose Floor 1 through 11. A2 and A3 sit at the back, A1 and A4 at the front. Cl
 - Start with [Basement 02](http://localhost:3000/?level=basement-2), [Floor 11](http://localhost:3000/?level=11) or [Flat A3](http://localhost:3000/?level=7&flat=A3) once your local server is running.
 - See [Step 11 checks](qa/step11/README.md), [earlier roof checks](qa/terrace/README.md) and the [change log](CHANGELOG.md). Earlier reports describe the releases in which they were captured.
 
-## 45° render assets and checks
+## Software fallback and historical 45° render assets
 
 The five cutouts in `public/flats/angled/` are supplied in two sizes. All screens start at 1440 px. Above 1.01×, the browser decodes the 4096 px version off-screen and swaps the source on one visible image. A failed initial image has an independent Retry control. A failed upgrade leaves the smaller photo in place. The offline HTML embeds both sizes so it can run without a server. Only the active size is requested by the image loader.
 
-The tower, central passage and parking retain their existing geometry. The WebGL overview draws the original angled photo only for A1. The other three photo assets remain available in the software viewer.
+The tower, central passage and parking retain their existing geometry. WebGL uses live model geometry for all four homes and the stilt floor. The software viewer keeps the original photographic overview assets.
 
 To refresh the artwork, put the original four PNGs (named `Flat-A1-45deg-4K.png` through `Flat-A4-45deg-4K.png`) in a folder and run `node scripts/angled-assets.mjs /path/to/folder`. The existing Ground master comes from `incoming/site/`. These masks match the supplied framing. For new camera positions, update the masks, hit boundaries and the photographic zone outlines in `data/angledGround.ts`. Rebuild the online and offline viewers after changing assets.
 
-Run `npm run test:orbit` for the software renderer and `LIVE=1 npm run test:orbit` for WebGL. Both use `BROWSER_PATH` and default to the built offline viewer. Set `SHOWCASE_URL` to use a server. Run `node tests/rotation.mjs` and `LIVE=1 node tests/rotation.mjs` for Floor 6. [Terrace and orbit checks](qa/terrace/README.md) cover this release. The other QA directories document earlier versions.
+The archived orbit and rotation scripts target the previous photo-based viewer. Use the two Step 12 scripts above for current WebGL and fallback checks. [Terrace and orbit checks](qa/terrace/README.md) cover this release. The other QA directories document earlier versions.
 
 ## Ground cutaway
 
 Select **Ground** in the tower or level list. The eleven upper floors and terrace rise and fade to 15% opacity. The furnished stilt plate and all 31 selectable areas follow the camera. Hover over a space for its name and printed area, then select it to open the gallery. The same selection works through **Common areas** or the **Spaces** button on smaller screens. Drag across any zone to orbit. Shift-drag to pan. Use **Full plan** for an overhead view. Open **Architect’s drawing** to compare the original stilt sheet. Escape returns one step at a time.
 
-[Ground overview](qa/renders-only/webgl/ground-0.jpg) · [Drawing notes and limits](ASSUMPTIONS.md) · [Validation](qa/QA.md)
+[Ground overview](qa/step12/ground.jpg) · [Drawing notes and limits](ASSUMPTIONS.md) · [Validation](qa/QA.md)
 
-The [stilt sheet](incoming/drawings/common.pdf) and [shared basement sheet](incoming/drawings/basement.pdf) are included. The wall runs, openings, piers and plot corners live in `data/stilt.ts`. The exterior shell and overhead plan use the drawing frame. The perspective view has a separate set of image coordinates for all 31 spaces. Rebuild the public plan assets with `npm run compose:ground`. For a second copy at full resolution run `npm run compose:ground -- qa/Serilingampally-Ground-4K.png`. The separate 45° views and walkthrough are earlier design studies.
+The [stilt sheet](incoming/drawings/common.pdf) and [shared basement sheet](incoming/drawings/basement.pdf) are included. The wall runs, openings, piers and plot corners live in `data/stilt.ts`. The exterior shell and overhead plan use the drawing frame. The WebGL view uses the corresponding world coordinates. The software fallback retains its perspective image coordinates. Rebuild the public plan assets with `npm run compose:ground`. For a second copy at full resolution run `npm run compose:ground -- qa/Serilingampally-Ground-4K.png`. The separate 45° views and walkthrough are earlier design studies.
 
 ## Complete furnished floor
 
@@ -102,7 +178,7 @@ The four cropped textures and the transparent shared passage are included in `pu
 
 ## Explore
 
-- Choose a floor on the tower or in the floor selector. The upper levels rise and fade, revealing a furnished floor with A2 and A3 to the north and A1 and A4 to the south. Hover to raise an apartment. Click anywhere on it, select its badge or press 1–4 to open its furnished plan with eight room markers.
+- Choose a floor on the tower or in the floor selector. The upper levels rise and fade, revealing a furnished floor with A2 and A3 to the north and A1 and A4 to the south. Hover to raise an apartment. Click anywhere on it, select its badge or press 1–4 to explore its 3D interior and room gallery.
 - **Full plan** looks straight down at the connected floor. Tap the magnifier to enlarge it and scroll to inspect the passage, lifts and stairs. Select any flat here too. Use **3D view** or **Tower view** to return to the floating floor.
 - The Ground full plan also has **All renders**, **45° reference** and the 90-second **Walkthrough**. The gallery includes the original presentation views, added room and courtyard images, site studies and parking.
 - Select either basement to fade out the site and see its parking layout. Open the drawing for the shared sheet or choose **Parking render**. The depths of these two levels are unspecified.
@@ -275,7 +351,7 @@ Manual geometry edits require `gl.shadowMap.needsUpdate = true` and `invalidate(
 | `scene/picking.ts`, `scene/volumes.ts` | Pointer gestures, raycasts, camera projection and label placement |
 | `architecture/tower.ts` | Named storey groups, core, lift banks and stairs |
 | `architecture/facade.ts` | Balcony profiles, cladding, openings, gallery, louvers and hanging curtains |
-| `architecture/podium.ts` | Terrace, including schematic pool and planting |
+| `architecture/podium.ts` | Tower crown and live Blender terrace attachment |
 | `architecture/site.ts`, `architecture/street.ts` | Drive, walls, entry gate, lights, road, trees and contextual massing |
 | `architecture/geometry.ts` | Shared rounded profiles, guardrails and per-assembly instancing |
 | `architecture/materials.ts`, `architecture/finishes.ts` | Surface maps, procedural material shaders, planting, sky reflections and lighting response |

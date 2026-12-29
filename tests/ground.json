@@ -1,31 +1,31 @@
 {
   "Basement_02": {
     "children": 8,
-    "vertices": 1218,
+    "vertices": 1328,
     "boundsMm": [
-      -19620,
+      -19680,
       0,
-      -25515,
-      19575,
+      -25537,
+      19667,
       33,
-      29519
+      29653
     ]
   },
   "Basement_01": {
     "children": 8,
-    "vertices": 1218,
+    "vertices": 1328,
     "boundsMm": [
-      -19620,
+      -19680,
       0,
-      -25515,
-      19575,
+      -25537,
+      19667,
       33,
-      29519
+      29653
     ]
   },
   "Ground": {
-    "children": 11,
-    "vertices": 32900,
+    "children": 12,
+    "vertices": 32948,
     "boundsMm": [
       -14868,
       -40,

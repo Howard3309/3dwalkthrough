@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "rea
 import type { OrbitControls as Controls } from "three-stdlib";
 import * as T from "three";
 import { roof } from "@/data/project";
+import { isBasement } from "@/data/levels";
 import { applyFloorLens } from "./residentialView";
 import { currentLevel, photoOverview, spatialFlat, liveRoof, useViewer } from "@/lib/viewer";
 
@@ -17,7 +18,7 @@ import { initial, selectionPose, openingAngle, type Pose } from "./viewpoints";
 const { a: homeAngle, y: homeTarget, r: distance, p: homePolar } = initial;
 const minDistance = 19,
   maxDistance = 151;
-const selectedPose=(level: Parameters<typeof selectionPose>[0], aspect:number, azimuth:number) => liveRoof(useViewer.getState()) && level==="terrace" ? {...selectionPose(level,aspect,azimuth),r:aspect<.84?98:82,y:roof+.75}:selectionPose(level,aspect,azimuth);
+const selectedPose=(level: Parameters<typeof selectionPose>[0], aspect:number, azimuth:number) => liveRoof(useViewer.getState()) && level==="terrace" ? {...selectionPose(level,aspect,azimuth),r:aspect<.84?98:92,y:roof+.75}:selectionPose(level,aspect,azimuth);
 const aim = new T.Vector3(0, homeTarget, 0);
 export const homePosition = new T.Vector3().setFromSphericalCoords(distance, homePolar, homeAngle).add(aim);
 
@@ -197,6 +198,7 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
     if (photoOverview(state) && state.selectedFloor !== null) {
       const pose = selectionPose(state.selectedFloor, size.width / size.height, 0);
       pose.p = ((90 - state.photo.elevation) * Math.PI) / 180;
+      if(state.live3d && state.selectedFloor==="ground")pose.a=-Math.PI;
       pose.a += (state.photo.yaw * Math.PI) / 180;
       if (!photoControls.current) {
         c.enabled = false;
@@ -334,8 +336,8 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
       camera.clearViewOffset();
       roomOffset.current=false;
     }
-    if (photoOverview(state) && state.selectedFloor !== "ground") {
-      applyFloorLens(camera, size.width, size.height, state.photo, state.selectedFloor === "terrace");
+    if (photoOverview(state) && (state.selectedFloor !== "ground" || state.live3d)) {
+      applyFloorLens(camera, size.width, size.height, state.photo, state.selectedFloor === "terrace", state.selectedFloor === "ground", isBasement(state.selectedFloor));
       return;
     }
     const fit = state.selectedFlat || liveRoof(state)

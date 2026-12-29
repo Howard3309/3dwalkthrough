@@ -1,9 +1,11 @@
+import { spaceRoofPins } from "./terraceProjection";
 import * as T from "three";
 import { roomZones, roofZones, centre, inside, type SpatialZone } from "@/data/spatial";
 import { liveFlats, liveRoof, spatialFlat, useViewer } from "@/lib/viewer";
 import { floorplates, liveFlatIds, type LiveId } from "@/data/flats";
 import { Spring, levelBase } from "@/architecture/selection";
 import { liftPx } from "@/lib/photoView";
+import { createCommon } from "./commonModel";
 import { roof } from "@/data/project";
 
 export const spatialZones = () => {
@@ -15,12 +17,20 @@ export function spatialHit(ray: T.Ray, base: number, zones: SpatialZone[]) {
   // is evaluated in world space every time, independent of camera heading.
   const p = new T.Vector3();
   const plane = new T.Plane(new T.Vector3(0, 1, 0));
+  let best: string | undefined;
+  let nearest = Infinity;
   for (const z of zones) {
     plane.constant = -(base + z.height);
-    if (ray.intersectPlane(plane, p) && inside([p.x, p.z], z.polygon)) return z.id;
+    if (!ray.intersectPlane(plane, p) || !inside([p.x, p.z], z.polygon)) continue;
+    const d = ray.origin.distanceToSquared(p);
+    if (d < nearest) {
+      best = z.id;
+      nearest = d;
+    }
   }
+  return best;
 }
-export type SpatialModels = Record<LiveId, { cut: T.Object3D; room: T.Object3D }>;
+export type SpatialModels = Record<LiveId, { cut: T.Object3D; room: T.Object3D }> & {ground?: T.Object3D; parking?:Record<"basement"|"basement-2",T.Object3D>};
 
 export function createSpatial(models?: SpatialModels) {
   const group = new T.Group(),
@@ -28,7 +38,8 @@ export function createSpatial(models?: SpatialModels) {
     overlay = new T.Group();
   group.name = "Spatial selections";
   flats.renderOrder = 3501;
-  group.add(flats, overlay);
+  const common = createCommon(models?.ground);
+  group.add(flats, overlay, common.group);
   const packets = liveFlatIds.map((id) => {
     const flat = new T.Group(),
       lift = new Spring(0),
@@ -147,24 +158,29 @@ export function createSpatial(models?: SpatialModels) {
       m.visible = !!z && s.hoveredSpace === id;
       if (z) m.position.y = zoneBase + z.height + 0.04;
     }
-    for (const z of zones) {
-      const node = document.getElementById("spatial-" + z.id);
-      if (!node) continue;
+    const pins = zones.map(z => {
       const [x, zpos] = centre(z);
       const p = new T.Vector3(x, zoneBase + z.height + (roofActive ? 0.75 : 1.05), zpos).project(camera);
-      const sx = ((p.x + 1) * w) / 2,
-        sy = ((1 - p.y) * h) / 2;
+      return { id:z.id, x: ((p.x + 1)*w)/2, y: ((1 - p.y)*h)/2, z:p.z };
+    });
+    if (roofActive) spaceRoofPins(pins);
+    for (const p of pins) {
+      const node = document.getElementById("spatial-" + p.id);
+      if (!node) continue;
+      const { x:sx, y:sy } = p;
       node.style.visibility =
         p.z > -1 && p.z < 1 && sx > 10 && sx < w - 10 && sy > 10 && sy < h - 10 ? "visible" : "hidden";
       node.style.transform = `translate3d(${sx}px,${sy}px,0) translate(-50%,-50%)`;
     }
-    return animating;
+    return common.update(dt) || animating;
   }
   return {
     group,
     pickFlat,
+    pickGround: common.pick,
     update,
     dispose() {
+      common.dispose();
       packets.forEach((p) => p.materials.forEach((m) => m.dispose()));
       gate.geometry.dispose();
       gate.material.dispose();

@@ -1,0 +1,96 @@
+# Changes since Serilingampally-Step13-Basements.zip
+
+## Modified
+
+- `ASSUMPTIONS.md`
+- `CHANGELOG.md`
+- `README.md`
+- `architecture/common.ts`
+- `architecture/sectionRooms.ts`
+- `data/basement.ts`
+- `data/common.ts`
+- `data/parking-survey.json`
+- `data/stilt.ts`
+- `incoming/Serilingampally-Basement-01.blend`
+- `incoming/Serilingampally-Basement-02.blend`
+- `incoming/Serilingampally-Common.blend`
+- `public/common-live/model.glb`
+- `public/parking-live/b01.glb`
+- `public/parking-live/b02.glb`
+- `scripts/blender12/common.py`
+- `scripts/blender12/layout.json`
+- `scripts/blender13/model.py`
+- `scripts/blender13/survey.py`
+- `tests/ground.json`
+- `tests/step13-fallback.mjs`
+- `tests/step13-touch.mjs`
+- `tests/step13.mjs`
+- `tests/stilt.test.ts`
+
+## Added
+
+- `qa/step14/01-software.jpg`
+- `qa/step14/01.json`
+- `qa/step14/02-software.jpg`
+- `qa/step14/02.json`
+- `qa/step14/A3-fallback-gallery.jpg`
+- `qa/step14/Alignment.html`
+- `qa/step14/README.md`
+- `qa/step14/b01-drag.jpg`
+- `qa/step14/b01-drawing.jpg`
+- `qa/step14/b01-gallery.jpg`
+- `qa/step14/b01-hover.jpg`
+- `qa/step14/b01-opposite.jpg`
+- `qa/step14/b01-ramp.jpg`
+- `qa/step14/b01.jpg`
+- `qa/step14/b02-drag.jpg`
+- `qa/step14/b02-drawing.jpg`
+- `qa/step14/b02-gallery.jpg`
+- `qa/step14/b02-hover.jpg`
+- `qa/step14/b02-mobile-hover.jpg`
+- `qa/step14/b02-mobile.jpg`
+- `qa/step14/b02-opposite.jpg`
+- `qa/step14/b02-ramp.jpg`
+- `qa/step14/b02.jpg`
+- `qa/step14/browser.txt`
+- `qa/step14/build.txt`
+- `qa/step14/changes.md`
+- `qa/step14/check-cross.jpg`
+- `qa/step14/check-ground.jpg`
+- `qa/step14/check-mobile.jpg`
+- `qa/step14/check-overview.jpg`
+- `qa/step14/check-stair.jpg`
+- `qa/step14/check-west.jpg`
+- `qa/step14/drawing-audit.json`
+- `qa/step14/fallback.txt`
+- `qa/step14/ground-opposite.jpg`
+- `qa/step14/ground-ramp.jpg`
+- `qa/step14/ground-south-stair.jpg`
+- `qa/step14/ground.jpg`
+- `qa/step14/ground.json`
+- `qa/step14/model-deltas.json`
+- `qa/step14/native.txt`
+- `qa/step14/offline-assets.txt`
+- `qa/step14/plan-01.jpg`
+- `qa/step14/plan-02.jpg`
+- `qa/step14/plan-ground.jpg`
+- `qa/step14/review.txt`
+- `qa/step14/tests.txt`
+- `qa/step14/touch-02.jpg`
+- `qa/step14/touch-drag.jpg`
+- `qa/step14/touch-gallery.jpg`
+- `qa/step14/touch.txt`
+- `qa/step14/tower-return.jpg`
+- `qa/step14/typecheck.txt`
+- `scripts/blender14/build-ground.sh`
+- `scripts/blender14/compare.py`
+- `scripts/blender14/proof.py`
+- `scripts/blender14/proof.sh`
+- `scripts/blender14/register.py`
+- `scripts/blender14/review.html`
+- `tests/step14-review.mjs`
+- `tests/step14.test.ts`
+
+## Removed
+
+

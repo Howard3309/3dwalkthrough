@@ -285,7 +285,7 @@ test("Five full-resolution cutouts, responsive copies, and a matching pick regio
   }
 });
 
-test("Live links use Blender sections for A2, A3 and A4 on all floors", () => {
+test("Live links use Blender sections for all flats on all floors", () => {
   for (const { number: level } of floors)
     for (const id of flatIds) {
       for (const suffix of ["", "&view=3d", "&view=3d&shot=1"]) {
@@ -293,12 +293,10 @@ test("Live links use Blender sections for A2, A3 and A4 on all floors", () => {
           "https://example.org/?quality=low&level=" + level + "&flat=" + id + suffix + "#visit",
         );
         const plan = fromURL(link);
-        const live = id!=="A1";
-        if(live) assert.deepEqual(plan,suffix.includes("shot=1")?{step:"shot",level,id,index:0,spatial:true}:{step:"flat",level,id});
-        else assert.deepEqual(plan, { step: "plan", level, id });
+        assert.deepEqual(plan,suffix.includes("shot=1")?{step:"shot",level,id,index:0,spatial:true}:{step:"flat",level,id});
         const canonical = toURL(plan, link);
-        assert.equal(canonical.searchParams.get("view"),live?"3d":"plan");
-        assert.equal(canonical.searchParams.has("shot"), live&&suffix.includes("shot=1"));
+        assert.equal(canonical.searchParams.get("view"),"3d");
+        assert.equal(canonical.searchParams.has("shot"), suffix.includes("shot=1"));
         assert.equal(canonical.searchParams.get("quality"), "low");
         assert.equal(canonical.hash, "#visit");
       }

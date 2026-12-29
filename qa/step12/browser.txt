@@ -1,0 +1,29 @@
+ready { step: 'level', level: 1 }
+captured floor-1
+A1 point 381.55420406244997 499.47508991464997
+captured hover-a1
+captured a1-interior
+a1 heading checked 90
+a1 heading checked 180
+captured a1-opposite
+a1 heading checked 270
+a1 heading checked 360
+captured a1-orbit
+captured a1-gallery
+captured ground
+ground heading checked 90
+ground heading checked 180
+captured ground-opposite
+ground heading checked 270
+ground heading checked 360
+Picking reception 549.7737317270315 192.3866090271348 reception
+captured ground-reception
+captured reception-gallery
+Picking indoor-games 355.2159079820267 259.2799787029006 indoor-games
+Picking tot-lot-02 359.67824338902216 350.5877796411863 tot-lot-02
+Picking banquet 341.82890176104 498.4553287700256 banquet
+captured ground-orbit
+Picking dining 341.69973559380827 366.2167901423673 dining
+captured ground-mobile
+captured a1-mobile
+PASS

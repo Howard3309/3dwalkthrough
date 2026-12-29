@@ -5,11 +5,14 @@ import postcss from "postcss";
 const assets = {};
 assets["/terrace/roof.glb"] = "data:application/octet-stream;base64," +
   readFileSync("public/terrace/roof.glb").toString("base64");
-for (const id of ["a2","a3","a4"]) {
-  for(const name of id==="a3" ? ["model"] : ["model","interior"]){
+for (const id of ["a1","a2","a3","a4","common"]) {
+  for(const name of id==="a3" || id==="common" ? ["model"] : ["model","interior"]){
     const path = "/"+id+"-live/"+name+".glb";
     assets[path] = "data:application/octet-stream;base64," + readFileSync("public"+path).toString("base64");
   }
+}
+for (const path of ["/parking-live/b01.glb", "/parking-live/b02.glb"]) {
+  assets[path] = "data:application/octet-stream;base64," + readFileSync("public"+path).toString("base64");
 }
 const flatModels = Object.values(JSON.parse(readFileSync("data/modelIndex.json", "utf8")));
 if (flatModels.length)
@@ -39,7 +42,7 @@ if (!process.env.SKIP_FLATS) {
     }
   }
 }
-for (const mode of ["day", "night"]) {
+for (const mode of ["day", "night", "morning"]) {
   for (const file of readdirSync("public/terrace/" + mode)) {
     if (!file.endsWith(".webp")) continue;
     const path = "/terrace/" + mode + "/" + file;

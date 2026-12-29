@@ -122,9 +122,17 @@ export function PhotoViewer({
       <div className="photo-bar">
         <button className="return-btn" ref={close} onClick={() => dispatch({ type: "back" })}>
           <ArrowLeft size={18} />
-          {source === "gallery" ? "Back to level" : source === "spatial" ? "Back to 3D" : level === "ground" ? "Back to zone" : "Back to plan"}
+          {source === "gallery"
+            ? "Back to level"
+            : source === "spatial"
+              ? "Back to 3D"
+              : level === "ground"
+                ? "Back to zone"
+                : "Back to plan"}
         </button>
-        {level === "terrace" ? (
+        {level === "terrace" && index > 0 ? (
+          <span className="zone-caption">Terrace · Morning</span>
+        ) : level === "terrace" ? (
           <button
             className="terrace-light"
             aria-label={night ? "Switch terrace to day" : "Switch terrace to night"}
@@ -181,11 +189,7 @@ export function PhotoViewer({
                       data-loaded="true"
                       draggable={false}
                       alt={terraceViews[index].alt}
-                      src={
-                        night && zoom.scale > 1 && asset(current.src) === current.src
-                          ? current.src.replace(".webp", ".jpg")
-                          : asset(current.src)
-                      }
+                      src={asset(current.src)}
                     />
                   </picture>
                 ) : (
@@ -205,7 +209,11 @@ export function PhotoViewer({
       <div className="photo-meta">
         <strong>{current.title}</strong>
         <span>
-          {String(index + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}
+          {level === "terrace" && index === 0
+            ? "Plan"
+            : String(level === "terrace" ? index : index + 1).padStart(2, "0") +
+              " / " +
+              String(level === "terrace" ? shots.length - 1 : shots.length).padStart(2, "0")}
         </span>
       </div>
       <div className="photo-strip" ref={strip}>
@@ -214,7 +222,11 @@ export function PhotoViewer({
             key={shot.id}
             onClick={() => show(i)}
             aria-current={index === i}
-            aria-label={"Photo " + (i + 1) + ", " + shot.title}
+            aria-label={
+              level === "terrace" && !i
+                ? shot.title
+                : "Photo " + (level === "terrace" ? i : i + 1) + ", " + shot.title
+            }
           >
             <img src={asset(shot.thumb)} alt={shot.title} loading="lazy" />
           </button>

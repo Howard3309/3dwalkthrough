@@ -28,6 +28,7 @@ import { SharedSpaces } from "./SharedSpaces";
 import { flatIds, hasModel } from "@/data/flats";
 import { FloorPlans } from "./FloorPlans";
 import { Levels, SelectionUI } from "./Levels";
+import { terraceSpots } from "@/data/terrace";
 import { Terrace } from "./Terrace";
 import { AngledImage } from "./AngledImage";
 
@@ -222,9 +223,9 @@ export default function Viewer() {
         state.stepFloor(up ? 1 : -1);
         return;
       }
-      if (route.step === "level" && route.level === "terrace" && /^[1-4]$/.test(e.key)) {
+      if (route.step === "level" && route.level === "terrace" && /^[1-9]$/.test(e.key)) {
         e.preventDefault();
-        dispatch({ type: "gallery", index: Number(e.key) });
+        dispatch({ type: "gallery", index: terraceSpots[Number(e.key)-1].index });
         return;
       }
       if (route.step === "level" && typeof route.level === "number" && /^[1-4]$/.test(e.key)) {

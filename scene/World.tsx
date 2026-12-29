@@ -64,15 +64,19 @@ function Scene({ onReady, settings }: { onReady: () => void; settings: Settings 
   const capture = useRef<Capture | null>(null);
   // Load under the tower's initial Suspense boundary, independent of selection.
   const terrace = useGLTF(asset(terraceAsset), false, true);
-  const [a2, a2Room, a3, a4, a4Room] = useGLTF([
+  const [a1,a1Room,common,a2, a2Room, a3, a4, a4Room,b1,b2] = useGLTF([
+    asset("/a1-live/model.glb"),asset("/a1-live/interior.glb"),asset("/common-live/model.glb"),
     asset("/a2-live/model.glb"),asset("/a2-live/interior.glb"),asset("/a3-live/model.glb"),
-    asset("/a4-live/model.glb"),asset("/a4-live/interior.glb")
+    asset("/a4-live/model.glb"),asset("/a4-live/interior.glb"),
+    asset("/parking-live/b01.glb"),asset("/parking-live/b02.glb")
   ],false,true);
   const models = useMemo(()=>({
+    A1:{cut:a1.scene,room:a1Room.scene},ground:common.scene,
+    parking:{basement:b1.scene,"basement-2":b2.scene},
     A2:{cut:a2.scene,room:a2Room.scene},
     A3:{cut:a3.scene,room:a3.scene},
     A4:{cut:a4.scene,room:a4Room.scene}
-  }),[a2,a2Room,a3,a4,a4Room]);
+  }),[a1,a1Room,common,a2,a2Room,a3,a4,a4Room,b1,b2]);
   const maps = useLoader(T.TextureLoader, urls);
   const { materials, root } = useMemo(() => {
     const shapes = new ShapeLibrary(),

@@ -39,7 +39,7 @@ try {
   await p.waitForFunction(() => window.tower.scene.getObjectByName("A3 authored cutaway")?.visible);
   console.log("ready", await state());
   await p.waitForFunction(
-    () => document.querySelectorAll(".angled-flats picture img[data-decoded]").length === 1,
+    () => document.querySelectorAll(".angled-flats picture img[data-decoded]").length === 0 && window.tower.scene.getObjectByName("A1 authored cutaway")?.visible,
   );
   await shot("floor-1");
   for (const id of ["A3", "A2", "A4"]) {

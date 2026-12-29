@@ -3,7 +3,7 @@ import site from "./flats/site.generated.json";
 import parking from "./flats/basement.generated.json";
 import type { Shot } from "./flats/media";
 
-import { terraceSpots, terraceViews } from "./terrace";
+import { cameraPose, terraceViews } from "./terrace";
 import { paper } from "./stilt";
 // Register the drawing trace to the orthographic render using the outside
 // corners of the stilt block. CAD sheets and perspective views use other axes.
@@ -35,17 +35,14 @@ export const groundGallery = [
 ];
 function terraceGallery(mode: "day" | "night"): Shot[] {
   return terraceViews.map(({ id, title }, index) => {
-    const spot = terraceSpots.find((s) => s.index === index);
-    const base = "/terrace/" + mode + "/" + id;
+    const base = index ? "/terrace/morning/B_" + id + "_morning" : "/terrace/" + mode + "/north-up";
     return {
-      id: "terrace-" + mode + "-" + id,
+      id: "terrace-" + (index ? "morning" : mode) + "-" + id,
       title,
       room: "Terrace",
       src: base + ".webp",
       thumb: base + "-tn.webp",
-      x: spot ? spot.x / 1597 : 0.5,
-      y: spot ? spot.y / 2048 : 0.5,
-      lookAngleDeg: 0,
+      ...cameraPose(index),
     };
   });
 }

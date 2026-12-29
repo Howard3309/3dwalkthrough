@@ -1,3 +1,4 @@
+import { isBasement } from "@/data/levels";
 import { floorWindow } from "./residentialView";
 import { changePhoto, turnPhoto } from "@/lib/photoView";
 import { photoOverview, useViewer } from "@/lib/viewer";
@@ -18,8 +19,8 @@ export function photoGestures(canvas: HTMLCanvasElement, cancelPick: () => void)
   }
   function origin(w: number, h: number) {
     const level = useViewer.getState().selectedFloor;
-    if (level === "ground") return { x: w * (w > 1030 && h > 680 ? 0.455 : 0.5), y: h * 0.475 };
-    const { left, right, top, bottom } = floorWindow(w, h, level === "terrace");
+    if (level === "ground" && !useViewer.getState().live3d) return { x: w * (w > 1030 && h > 680 ? 0.455 : 0.5), y: h * 0.475 };
+    const { left, right, top, bottom } = floorWindow(w, h, level === "terrace", level === "ground", isBasement(level));
     return { x: (left + right) / 2, y: (top + bottom) / 2 };
   }
   function centre() {

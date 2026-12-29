@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serilingampally · Parking and core review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18352f;background:#f9f8f4;font:14px/1.5 system-ui,sans-serif}header,section,.bar,nav,footer,.key{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between}header{padding:13px 3%;border-bottom:1px solid #dddcd3}header b{font:26px Georgia;letter-spacing:-1px}small,h2,.stamp{font-size:10px;font-weight:700;letter-spacing:1.45px;text-transform:uppercase}main{max-width:1570px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 344px}
+article{background:#e9eae4;position:relative;display:flex;flex-direction:column;align-items:center;min-height:630px;height:calc(100dvh - 60px);padding:14px;overflow:hidden}nav,.bar{flex-wrap:wrap;justify-content:center;gap:5px}button,select{color:inherit;background:#fff;border:1px solid #d6dad1;border-radius:7px;padding:9px 12px;font:600 12px system-ui;cursor:pointer}button:hover,select:hover{border-color:#236250}button[aria-pressed=true]{background:#163e35;color:#fff;border-color:#163e35}svg{width:100%;height:100%;min-height:0;flex:1;margin:10px auto;overflow:hidden;filter:drop-shadow(0px 3px 6px #132e2112)}svg text{font-family:Arial,sans-serif;text-anchor:middle;fill:white;font-weight:bold;font-size:6px}
+aside{padding:21px 24px 18px;border-left:1px solid #ddded3}h1{font:30px/1.13 Georgia;letter-spacing:-.7px;margin:0 0 20px}h2{margin:0 0 9px;color:#48645d}section{justify-content:space-between}section button{flex:1}hr{border:0;border-top:1px solid #dedfd5;margin:16px 0}select{width:100%;margin-bottom:10px}input{accent-color:#1a644e}input[type=range]{width:100%;margin:5px 0 9px}label,output,footer,.key{font-size:12px}label{font-weight:600;display:flex;align-items:center;gap:5px}p{font-size:13px;margin:7px 0 0;color:#40554f}strong{color:#173d32}footer{width:100%;padding:0 8px;color:#4e6158;flex-wrap:wrap;gap:6px}.key{gap:5px}.key:before{content:'';width:9px;height:9px;border-radius:50%;background:var(--swatch)}
+.count{font:24px Georgia;letter-spacing:-.55px}.note{color:#8e3e18}#markers{pointer-events:none}.stamp{color:#5d7269}
+@media(max-width:780px){main{display:flex;flex-direction:column}article{height:71dvh;min-height:460px;padding:8px}aside{padding:18px}header b{font-size:21px}header small{font-size:9px;letter-spacing:1px}nav button{padding:7px 8px;font-size:11px}.key{font-size:10px}footer{padding:0}h1{font-size:25px;margin-bottom:12px}.stamp{display:none}}
+</style></head>
+<body><header><b>Serilingampally</b><small>Parking &amp; core review</small><span class="stamp">SGA · 18 Aug 2026</span></header>
+<main><article>
+<nav aria-label="Inspect detail"><button data-view="49 126 412 556">Full site</button><button data-view="61 360 120 122">Bays 12 &amp; 14</button><button data-view="257 198 145 289">Ramp &amp; lifts</button><button data-view="259 349 85 136">Central stair</button><button data-view="199 508 119 117">South stair</button><button data-view="61 551 138 120">Southwest</button></nav>
+<svg viewBox="49 126 412 556" id="board" role="img" aria-label="Overlaid architectural drawing and Blender model viewed from above, north up">
+<rect x="49" y="126" width="412" height="556" fill="#fff"/><image id="base" x="49" y="126" width="412" height="556"/><image id="trace" x="49" y="126" width="412" height="556"/><g id="markers"></g></svg>
+<footer><span class="key" style="--swatch:#15493b">Bay ID</span><span class="key" style="--swatch:#ae4a16">Double plot</span><span class="key" style="--swatch:#076690">Shared footprint</span><span class="key" style="--swatch:#7e4292">Basement extension</span></footer>
+</article><aside><h1>Drawing alignment</h1>
+<h2>Blender model</h2>
+<section id="levels"><button data-level="ground">Ground</button><button data-level="01">B01</button><button data-level="02">B02</button></section><hr>
+<h2><label for="sheet">Drawing overlay</label></h2>
+<select id="sheet"><option value="basement">Basement 01 &amp; 02</option><option value="common">Ground · Stilt floor plan</option></select>
+<section><label for="fade">Drawing opacity</label><output id="pct" for="fade"></output></section>
+<input type="range" id="fade" min="0" max="100" value="40" step="1">
+<section><label><input type="checkbox" id="bays" checked> Bay IDs</label><label><input type="checkbox" id="core" checked> Core guides</label></section>
+<hr><div class="count">37 distinct bays</div><p>West 22 · North core 6 · South core 4 · East 5</p>
+<p>The shared sheet lists <strong>38</strong>. Its 39 parking outlines include two pairs plotted twice, at viewer IDs <strong class="note">12 and 14</strong>. Ground shows no extra marked bay. The 38th location needs a marked drawing from SGA.</p>
+<hr><h2>Between levels</h2>
+<p>The two lifts, both stair runs and landings, and the ramp mouth and lane edges align in plan. The basement ramp extends past the Ground opening. The south stair is entered from the north on Ground and the west below.</p>
+<p>Both sheets are NTS. A section is needed to confirm ramp gradients, levels and stair rises.</p>
+</aside></main><script>
+const d=/*ASSETS*/null;
+const $=id=>document.getElementById(id);
+const {core,bays,origin,scale}=d.survey;
+const colors=['#15493b','#ae4a16','#076690','#7e4292'];
+function rect([x,y,a,b],color,dash=''){
+ return '<rect x="'+x+'" y="'+y+'" width="'+(a-x)+'" height="'+(b-y)+'" fill="'+color+'" fill-opacity=".085" stroke="'+color+'" stroke-width=".88" stroke-dasharray="'+dash+'"/>';
+}
+function paint(){
+ const [x,y,x2,y2]=core.rampClear[0], seam=origin[1]+(d.audit.drawingRampSouth[0]-790)*d.audit.groundUnit/scale;
+ const outline=[...core.cabs,...core.doors,...core.flights,...core.landings,[x,y,x2,seam]].map(r=>rect(r,colors[2])).join('')+rect([x,seam,x2,y2],colors[3],'3 1.5');
+ const dots=bays.map(([a,b,c,e],i)=>{
+  const dup=d.audit.duplicates.some(([p,q])=>p===a&&q===b), ink=colors[+dup];
+  return (dup?rect([a,b,c,e],ink):'')+'<g transform="translate('+((a+c)/2)+' '+((b+e)/2)+')"><circle r="5.9" fill="'+ink+'" stroke="white" stroke-width=".65"/><text y="2.05">'+(i+1)+'</text></g>';
+ }).join('');
+ $('markers').innerHTML=($('core').checked?outline:'')+($('bays').checked?dots:'');
+}
+function switchSheet(){
+ $('trace').setAttribute('href',d.drawings[$('sheet').value]);
+ $('bays').checked=$('sheet').value==='basement';
+ paint();
+}
+function level(which){
+ $('base').setAttribute('href',d.models[which]);
+ for(const btn of document.querySelectorAll('[data-level]'))btn.setAttribute('aria-pressed',btn.dataset.level===which);
+ $('sheet').value=which==='ground'?'common':'basement';switchSheet();
+}
+function opacity(){$('trace').style.opacity=$('fade').value/100;$('pct').value=$('fade').value+'%'}
+for(const btn of document.querySelectorAll('[data-level]'))btn.onclick=()=>level(btn.dataset.level);
+for(const btn of document.querySelectorAll('[data-view]'))btn.onclick=()=>{
+ $('board').setAttribute('viewBox',btn.dataset.view);
+ for(const el of document.querySelectorAll('[data-view]'))el.setAttribute('aria-pressed',btn===el);
+};
+$('fade').oninput=opacity;$('sheet').onchange=switchSheet;$('bays').onchange=$('core').onchange=paint;
+document.querySelector('nav button').click();level('01');opacity();
+</script></body></html>

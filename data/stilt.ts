@@ -1,3 +1,4 @@
+import survey from "./parking-survey.json";
 /** Drawing datum in a 4200px-high raster of common.pdf, less (785,1478).
  * Horizontal placement comes from PDF linework. Height is supplied by the tower. */
 export type XY = [number, number];
@@ -66,7 +67,13 @@ export const piers: Span[] = [
   [543, 1423, 553, 1468],
   [684, 1423, 694, 1468],
   [949, 1457, 979, 1468],
-  ...[63, 204, 341, 495, 591].map((y) => [934, y, 979, y + 10] as Span),
+  ...[
+    [63.19, 73.12],
+    [203.94, 213.87],
+    [340.69, 350.62],
+    [495.19, 505.12],
+    [585.71, 600.61],
+  ].map(([y, b]) => [survey.ground.rampClear[0][2], y, 979.01, b] as Span),
 ];
 // Each line runs from the first to the last coordinate. Apertures cut out
 // the same span in the cutaway and the complete stilt model.
@@ -97,6 +104,13 @@ const V = (at: number, from: number, to: number, glass: XY[] = [], doors: XY[] =
   doors,
   thick,
 });
+// Shaft boxes include wall thickness. The two landing approaches open on
+// different faces on the basement drawing, so only the flights are common.
+export const core = survey.ground;
+const [passenger, service, central, south] = core.shafts;
+const [cab, freight] = core.cabs;
+const [westDoor, northDoor] = core.doors;
+const [lane] = core.rampClear;
 export const lines: Run[] = [
   H(
     108.4,
@@ -120,7 +134,7 @@ export const lines: Run[] = [
     [572.4, 612.3],
     [715, 747],
   ]),
-  V(751, 63, 600.6, [[89.7, 129.7]]),
+  V(lane[0] - 3.75, lane[1], 600.6, [[89.7, 129.7]]),
   V(546.5, 63, 597, [[235.5, 275.4]]),
   V(650, 67, 210),
   H(
@@ -188,15 +202,22 @@ export const lines: Run[] = [
     ],
     [[722, 761]],
   ),
-  V(546.5, 597, 671, [], [[616, 655]]),
-  H(670, 546.5, 619),
-  V(619, 597, 703),
-  H(704, 602.6, 739.7),
-  V(736, 703, 812),
-  H(811.2, 602.6, 739.7),
-  V(654, 811, 983),
-  V(546.5, 910, 983),
-  H(910, 546.5, 654, [], [[581, 620]]),
+  V((passenger[0] + cab[0]) / 2, 597, passenger[3], [], [[westDoor[1], westDoor[3]]], cab[0] - passenger[0]),
+  H((passenger[3] + cab[3]) / 2, passenger[0], passenger[2], [], [], passenger[3] - cab[3]),
+  V((passenger[2] + cab[2]) / 2, 597, central[1], [], [], passenger[2] - cab[2]),
+  H((central[1] + core.flights[0][1]) / 2, central[0], central[2], [], [], core.flights[0][1] - central[1]),
+  V((central[2] + core.landings[0][2]) / 2, central[1], central[3], [], [], central[2] - core.landings[0][2]),
+  H((central[3] + core.landings[0][3]) / 2, central[0], central[2], [], [], central[3] - core.landings[0][3]),
+  V((service[2] + freight[2]) / 2, central[3], 983, [], [], service[2] - freight[2]),
+  V((service[0] + freight[0]) / 2, service[1], 983, [], [], freight[0] - service[0]),
+  H(
+    (service[1] + freight[1]) / 2,
+    service[0],
+    service[2],
+    [],
+    [[northDoor[0], northDoor[2]]],
+    freight[1] - service[1],
+  ),
   H(983, 7.3, 443, [
     [220.6, 280],
     [300, 359],
@@ -236,8 +257,8 @@ export const lines: Run[] = [
       [1379, 1409],
     ],
   ),
-  H(1173, 439, 547, [], [[468, 497]]),
-  H(1371.7, 439, 547),
+  H(1173, south[0], south[2], [], [[467.75, 497.93]]),
+  H((south[3] + core.landings[1][3]) / 2, south[0], south[2], [], [], south[3] - core.landings[1][3]),
   V(779, 1349, 1464, [], [[1354, 1382]], 5),
   H(1349, 779, 975, [], [], 5),
   V(889, 1118, 1201, [], [], 5),
@@ -258,8 +279,8 @@ export const lines: Run[] = [
     4,
   ),
   V(928, 1285, 1349, [], [[1302, 1325]], 4),
-  V(938, 63, 601),
-  V(975, 63, 601),
+  V(lane[2] + 3.75, lane[1], core.rampWallEnd),
+  V(975, lane[1], core.rampWallEnd),
 ];
 export function solids(run: Run) {
   const out: XY[] = [];

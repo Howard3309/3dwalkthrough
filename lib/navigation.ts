@@ -104,9 +104,7 @@ export function fromURL(url: URL): Route {
     const id = p.get("flat") as FlatId;
     if (!flatIds.includes(id)) return r;
     r = reduceRoute(r, { type: hasModel(id,level) && p.get("view") !== "plan" ? "flat" : "plan", id });
-    // An old A1 spatial link still redirects to the plan.
     // Regular gallery links keep the original one-based room number.
-    if (p.get("view") === "3d" && !(hasModel(id,level))) return r;
   } else {
     if (p.get("view") === "plan") r = reduceRoute(r, { type: "drawing" });
     if (p.get("view") === "gallery") r = reduceRoute(r, { type: "gallery" });
@@ -141,6 +139,8 @@ export function announcement(r: Route) {
           ? label + ", parking"
           : label;
   if (r.step === "drawing") return label + (r.level === "ground" ? ", common area plan" : ", parking plan");
+  if (r.step === "gallery" && r.level === "terrace")
+    return r.index ? label + ", photo " + r.index + ", " + visibleShots(r)[r.index].title : visibleShots(r)[0].title;
   if (r.step === "gallery") return label + ", photo " + (r.index + 1) + ", " + visibleShots(r)[r.index].title;
   const item = "zone" in r ? findZone(r.zone)!.name : "Flat " + r.id;
   const unit = label + ", " + item;

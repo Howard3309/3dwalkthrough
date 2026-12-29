@@ -1,0 +1,8 @@
+A3 11 furnished plan and photo count OK
+A1 8 furnished plan and photo count OK
+A2 8 furnished plan and photo count OK
+A4 8 furnished plan and photo count OK
+Ground software overview and reception gallery OK
+Basement 01 software view and shared photograph OK
+Basement 02 software view and shared photograph OK
+PASS

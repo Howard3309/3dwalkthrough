@@ -43,16 +43,16 @@ function Deck({ mode }: { mode: string }) {
             }}
             onError={() => setStatus("failed")}
           />
-          <svg viewBox="0 0 1597 2048" aria-hidden="true">
+          <svg viewBox="0 0 1536 2048" aria-hidden="true">
             {terraceSpots.map((s) => (
               <polygon
-                key={s.index}
+                key={s.id}
                 points={s.polygon}
-                data-lit={over === s.index}
+                data-lit={over === s.pin}
                 onClick={() => open(s.index)}
                 onPointerDown={() => light(0)}
                 onPointerMove={(e) => {
-                  if (!e.buttons) light(s.index);
+                  if (!e.buttons) light(s.pin);
                 }}
                 onPointerLeave={() => light(0)}
               />
@@ -61,25 +61,25 @@ function Deck({ mode }: { mode: string }) {
         </div>
         {terraceSpots.map((s) => (
           <button
-            key={s.index}
+            key={s.id}
             className="terrace-pin"
-            id={"terrace-" + s.index}
-            data-lit={over === s.index}
-            aria-label={"View " + terraceViews[s.index].title}
-            title={terraceViews[s.index].title}
+            id={"terrace-" + s.pin}
+            data-lit={over === s.pin}
+            aria-label={"View " + s.title}
+            title={s.title}
             onPointerMove={(e) => {
-              if (!e.buttons) light(s.index);
+              if (!e.buttons) light(s.pin);
             }}
             onPointerDown={() => light(0)}
             onPointerLeave={() => light(0)}
             onFocus={(e) => {
-              if (e.currentTarget.matches(":focus-visible")) light(s.index);
+              if (e.currentTarget.matches(":focus-visible")) light(s.pin);
             }}
             onBlur={() => light(0)}
             onClick={() => open(s.index)}
           >
-            <b>{s.index}</b>
-            <span>{terraceViews[s.index].title}</span>
+            <b>{s.pin}</b>
+            <span>{s.title}</span>
           </button>
         ))}
       </div>

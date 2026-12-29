@@ -34,7 +34,7 @@ import A3 from "./flats/a3";
 import a3New from "./flats/a3.step10.json";
 import { residence } from "./flats/media";
 export const newA3 = residence("A3", a3New);
-export const liveFlatIds = ["A2","A3","A4"] as const;
+export const liveFlatIds = ["A1","A2","A3","A4"] as const;
 export type LiveId = typeof liveFlatIds[number];
 export function hasModel(id:FlatId|null, level:Level|null):id is LiveId {
   return typeof level==="number" && !!floors[level-1] && liveFlatIds.some(key=>key===id);

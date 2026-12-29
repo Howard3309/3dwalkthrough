@@ -3,11 +3,26 @@ import { Batch, ShapeLibrary } from "./geometry";
 import type { Surfaces } from "./materials";
 import { groundXZ, metresPerUnit as scale, type Point } from "@/data/common";
 import { stilt, slabBottom, ft } from "@/data/project";
-import { basementXZ, pixel, outline, stairs, lifts, ramp, bays, columns, type Box } from "@/data/basement";
+import {
+  coreWalls,
+  rampWalls,
+  flights,
+  landings,
+  unmarked,
+  basementXZ,
+  pixel,
+  outline,
+  stairs,
+  lifts,
+  ramp,
+  bays,
+  columns,
+  type Box,
+} from "@/data/basement";
 import { isolateLevel } from "./selection";
 import type { Basement } from "@/data/levels";
 
-import { piers, lines, strip, solids, tableCentres, type Span } from "@/data/stilt";
+import { core, piers, lines, strip, solids, tableCentres, type Span } from "@/data/stilt";
 
 // Coordinates are shared with scripts/ground-sheet.mjs. The only vertical datums
 // on the common drawing are the driveway and the raised entrance platform.
@@ -90,7 +105,8 @@ export function buildGround(shapes: ShapeLibrary, m: Surfaces) {
         part("Bronze reveals", m.metal, strip(run, [a, c], 4), h, h + 0.12, 0xffcc92, true);
     }
     for (const [a, c] of run.doors) {
-      const isLift = (run.at === 546.5 && a === 616) || (run.at === 910 && a === 581);
+      const isLift =
+        (run.axis === "V" && a === core.doors[0][1]) || (run.axis === "H" && a === core.doors[1][0]);
       const double = c - a >= 36;
       const head = deck + 2.4;
       part("Ground walls", m.chalk, strip(run, [a, c]), head, ceiling, 0xf0e8dd, true);
@@ -120,11 +136,13 @@ export function buildGround(shapes: ShapeLibrary, m: Surfaces) {
   for (const box of piers) part("Ground walls", m.chalk, box, 0, ceiling, 0xe6ddd3, true);
   // The ramp connects to the same shaft on the basement drawing. A gradient
   // cannot be derived from these two horizontal sheets, so show the approach.
-  part("Ramp approaches", m.asphalt, [754.8, 63, 934.2, 597], -0.02, 0.026, 0xcccccc);
+  const [l, t, r, d] = core.rampClear[0];
+  const centre = (l + r) / 2;
+  part("Ramp approaches", m.asphalt, [l, t, r, d], -0.02, 0.026, 0xcccccc);
   for (let i = 70; i < 596; i += 32) part("Lane paint", m.markings, [843.5, i, 846.5, i + 14], 0.026, 0.031);
   for (const [x, y, k] of [
-    [800, 163, 1],
-    [889, 386, -1],
+    [(l + centre) / 2, 162, 1],
+    [(r + centre) / 2, 385, -1],
   ]) {
     part(
       "Lane paint",
@@ -143,22 +161,28 @@ export function buildGround(shapes: ShapeLibrary, m: Surfaces) {
       );
   }
   // Stair runs stop at the printed landings. Heights are indicative only.
-  for (const [i, box] of (
-    [
-      [546, 597, 619, 671],
-      [546, 910, 654, 983],
-      [336, 1117, 438, 1323],
-    ] as Span[]
-  ).entries())
-    part("Stage and core", m.chalk, box, deck, deck + (i === 2 ? 0.3 : 0.014), i === 2 ? 0xd9c4a4 : bronze);
-  for (let j = 0; j < 8; j++)
-    for (const s of [0, 1]) {
-      const h = deck + 0.04 + 0.105 * (s === 0 ? j : 15 - j);
-      part("Stairs", m.chalk, [603 + 10 * j, 708 + s * 51, 613 + 10 * j, 757 + s * 51], deck, h, 0xe3d3be);
-      part("Stairs", m.chalk, [443 + s * 50, 1238 + 10 * j, 492 + s * 50, 1248 + 10 * j], deck, h, 0xe3d3be);
+  part("Stage and core", m.chalk, [336, 1117, 438, 1323], deck, deck + 0.3, stone);
+  for (let i = 0; i < 2; i++) {
+    part("Stage and core", m.chalk, core.cabs[i] as Span, deck, deck + 0.014, bronze);
+    for (let s = 0; s < 2; s++) {
+      const [x, y, X, Y] = core.flights[2 * i + s];
+      const dx = i === 0 ? (X - x) / 8 : 0,
+        dy = i === 1 ? (Y - y) / 8 : 0;
+      for (let j = 0; j < 8; j++) {
+        const h = deck + 0.04 + 0.105 * (s === 0 ? j : 15 - j);
+        part(
+          "Stairs",
+          m.chalk,
+          [x + dx * j, y + dy * j, X - dx * (7 - j), Y - dy * (7 - j)],
+          deck,
+          h,
+          0xe3d3be,
+        );
+      }
     }
-  part("Stairs", m.chalk, [683, 708, 732, 807], deck, deck + 0.88, stone);
-  part("Stairs", m.chalk, [443, 1318, 543, 1368], deck, deck + 0.88, stone);
+    part("Stairs", m.chalk, core.landings[i] as Span, deck, deck + 0.88, stone);
+    part("Stairs", m.metal, core.spines[i] as Span, deck, deck + 1.64, bronze);
+  }
   // Furniture symbols. One cylinder packet for round tops, legs and chairs.
   function circle(x: number, y: number, d: number, lo: number, h: number, tint: number) {
     const [u, v] = groundXZ([x, y]);
@@ -290,18 +314,15 @@ export function buildBasement(shapes: ShapeLibrary, m: Surfaces, id: Basement) {
     );
   }
   for (const [i, a] of outline.entries()) line(a, outline[(i + 1) % outline.length], 4);
-  for (const [x, y, r, d] of [
-    [602, 738, 670, 802],
-    [83, 1326, 298, 1417],
-  ]) {
+  for (const [x, y, r, d] of unmarked) {
     line([x, y], [x, d]);
     line([x, d], [r, d]);
     line([r, d], [r, y]);
     line([r, y], [x, y]);
   }
   for (const [x, y, k] of [
-    [711, 436, 1],
-    [773, 715, -1],
+    [(3 * ramp[0] + ramp[2]) / 4, ramp[1] + 68, 1],
+    [(ramp[0] + 3 * ramp[2]) / 4, ramp[3] - 94, -1],
   ]) {
     line([x, y], [x, y + k * 38], 2);
     line([x, y], [x - 7, y + k * 7], 2);
@@ -317,35 +338,19 @@ export function buildBasement(shapes: ShapeLibrary, m: Surfaces, id: Basement) {
     line([r, y], [r, d]);
   }
   patch("Ramp", ramp, m.asphalt, 0.009);
-  for (let y = 370; y < 807; y += 32) patch("Ramp divider", [741, y, 743, y + 16], m.chalk, 0.02);
+  const mid = (ramp[0] + ramp[2]) / 2;
+  for (let y = ramp[1]; y < ramp[3]; y += 32)
+    patch("Ramp divider", [mid - 1, y, mid + 1, Math.min(y + 16, ramp[3])], m.chalk, 0.02);
   for (const box of lifts) patch("Lift cores", box, m.clay, 0.01);
-  for (const [i, box] of stairs.entries()) {
-    patch("Stair cores", box, m.metal, 0.01);
-    const [x, y, r, d] = box;
-    for (let j = 0; j < 9; j++)
-      patch(
-        "Step markings",
-        i ? [x, y + j * 7, r, y + j * 7 + 2] : [x + j * 7, y, x + j * 7 + 2, d],
-        m.chalk,
-        0.02,
-      );
+  for (const box of stairs) patch("Stair cores", box, m.metal, 0.01);
+  for (const box of landings) patch("Stair landings", box, m.chalk, 0.015);
+  for (const [i, [x, y, r, d]] of flights.entries()) {
+    for (let j = 0; j < 8; j++) {
+      const u = x + (j * (r - x)) / 8,
+        v = y + (j * (d - y)) / 8;
+      patch("Step markings", i >= 2 ? [x, v, r, v + 1] : [u, y, u + 1, d], m.chalk, 0.02);
+    }
   }
-  for (const box of [
-    [464, 729, 470, 829],
-    [464, 853, 470, 995],
-    [466, 728, 590, 734],
-    [465, 990, 631, 996],
-    [610, 878, 616, 944],
-    [585, 730, 591, 804],
-    [464, 1122, 470, 1132],
-    [465, 1121, 542, 1127],
-    [464, 1155, 470, 1261],
-    [537, 1122, 543, 1261],
-    [464, 1256, 541, 1262],
-    [676, 367, 682, 809],
-    [804, 368, 810, 809],
-    [829, 367, 835, 809],
-  ] as Box[])
-    patch("Core walls", box, m.wood, 0.025);
+  for (const box of [...coreWalls, ...rampWalls]) patch("Core walls", box, m.wood, 0.025);
   return isolateLevel(b.finish(), id);
 }

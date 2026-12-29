@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { zones, findZone } from "@/data/common";
-import { paper, plot, scale, lines, solids, world, tableCentres, type XY } from "@/data/stilt";
+import { paper, plot, scale, core, lines, solids, world, tableCentres, type XY } from "@/data/stilt";
 import { furnishedUV, photosFor } from "@/data/gallery";
-import { basementXZ, lifts, ramp, stairs } from "@/data/basement";
+import { basementXZ, lifts, ramp, stairs, flights, landings, doors, cabs } from "@/data/basement";
 import { targetFor } from "@/architecture/selection";
 import { FLOOR_COUNT } from "@/data/project";
 const inside = ([x, y]: XY, pts: XY[]) => {
@@ -66,25 +66,36 @@ test("Stilt entrance, rear door, tables, drive widths and gate agree with the tr
     assert.equal(last, run.to);
   }
 });
-test("Independently registered lift and stair centres and ramp axis match the basement sheet", () => {
-  const reference = [...lifts, ...stairs, ramp];
-  const targets: XY[] = ["passenger-lift", "service-lift", "stair-1", "stair-2", "entry"].map((id) => {
-    const pts = findZone(id)!.polygon;
-    const [u, v] = pts[0],
-      [r, b] = pts[2];
-    // Use the stair flight from the first tread. The Ground circulation
-    // zone also includes the separate vestibule north of this line.
-    if (id === "stair-2") return [(u + r) / 2, (1238 + b) / 2];
-    if (id === "entry") return [u, (v + b) / 2];
-    return [(u + r) / 2, (v + b) / 2];
-  });
-  reference.forEach(([l, t, r, b], i) => {
-    const [x, z] = world(targets[i]),
-      [bx, bz] = basementXZ([(l + r) / 2, (t + b) / 2]);
-    // The ramp runs through different extents on the two sheets.
-    assert.ok(Math.abs(x - bx) < 0.1);
-    if (i < 4) assert.ok(Math.abs(z - bz) < 0.1);
-  });
+test("Ground and parking share lift jambs, shafts, treads, landings and ramp mouth", () => {
+  // Compare like with like. Both shaft boxes include the south vestibule.
+  // The first flight begins beyond the vestibule on BOTH levels.
+  const compare = (g: number[], b: number[], mouth = false) => {
+    for (const j of [0, 2]) {
+      const [x, z] = world([g[j], g[j + 1]]);
+      const [bx, bz] = basementXZ([b[j], b[j + 1]]);
+      assert.ok(Math.abs(x - bx) < 1e-6);
+      if (mouth && j === 2) assert.ok(z > bz + 3.5);
+      else assert.ok(Math.abs(z - bz) < 1e-6);
+    }
+  };
+  [...lifts, ...stairs].forEach((box, i) => compare(core.shafts[i], box));
+  for (const [k, boxes] of Object.entries({ flights, landings, doors, cabs })) {
+    boxes.forEach((box, i) => compare(core[k as "flights" | "landings" | "doors" | "cabs"][i], box));
+  }
+  compare(core.rampClear[0], ramp, true);
+  const [l, t, r] = core.rampClear[0];
+  assert.equal(findZone("exit")!.polygon[0][0], l);
+  assert.equal(findZone("entry")!.polygon[0][0], (l + r) / 2);
+  assert.equal(findZone("entry")!.polygon[2][0], r);
+  assert.equal(findZone("entry")!.polygon[0][1], t);
+  for (const [id, box] of [...lifts, ...stairs].map(
+    (b, i) => [["passenger-lift", "service-lift", "stair-1", "stair-2"][i], b] as const,
+  )) {
+    const [x, y, X, Y] = box;
+    const [wx, wz] = basementXZ([(x + X) / 2, (y + Y) / 2]);
+    const [ox, oz] = world([0, 0]);
+    assert.ok(inside([(ox - wx) / scale, (oz - wz) / scale], findZone(id)!.polygon), id);
+  }
 });
 test("Selecting Ground lifts every residential level and the roof while the cutaway stays solid", () => {
   assert.deepEqual(targetFor("ground", "ground"), { lift: 0, opacity: 1 });
