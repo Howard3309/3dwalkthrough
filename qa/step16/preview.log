@@ -1,0 +1,9 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 prepreview:offline
+> node scripts/flat-assets.mjs
+
+
+> serilingampally-tower@1.0.0 preview:offline
+> node scripts/standalone.mjs
+

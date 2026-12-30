@@ -1,0 +1,122 @@
+[
+  {
+    "name": "arrival",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "level-7",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "hover-A1",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "A1",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "hover-A2",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "A2",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "hover-A3",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "A3",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "hover-A4",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "A4",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "level-1",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "level-11",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "level-ground",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "level-basement",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "level-basement-2",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "level-terrace",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "terrace-night",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "tower-night",
+    "distance": 5.728578676879116e-14,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "phone",
+    "distance": 5.728578676879116e-14,
+    "fieldOfView": 0,
+    "match": true
+  },
+  {
+    "name": "phone-7",
+    "distance": 0,
+    "fieldOfView": 0,
+    "match": true
+  }
+]

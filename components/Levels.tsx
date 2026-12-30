@@ -165,7 +165,7 @@ function FlatMarker({ flat }: { flat: Flat }) {
           ", facing " +
           flat.facing +
           ", " +
-          flat.status +
+          "demo availability " + flat.status +
           ", sample price " +
           price
         }
@@ -204,7 +204,7 @@ function UnitCard({ flat }: { flat: Flat }) {
         <strong>Flat {flat.id}</strong>
         <b>
           <i />
-          {statusInfo[flat.status].label}
+          Demo · {statusInfo[flat.status].label}
         </b>
       </div>
       <p>

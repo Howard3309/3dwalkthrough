@@ -2,7 +2,7 @@ import { batchSite } from "./staticSite";
 import * as T from "three";
 
 // A render-only instance stream. Keep the real level meshes, matrices, materials,
-// pickers and shadows intact. These four non-casters have no panelLevel shader.
+// pickers and shadows intact. Only compatible shadow casters are batched.
 // Split out the selected or highlighted level whenever its material diverges.
 export function lowBatches(root: T.Object3D) {
   batchSite(root);
@@ -11,16 +11,17 @@ export function lowBatches(root: T.Object3D) {
   const levels = root.getObjectByName("Residences")!.children.filter((g) => g.userData.kind === "floor");
   const matrix = new T.Matrix4(),
     tint = new T.Color();
-  const updates = ["Soffits", "Balcony LEDs", "Solar glass", "Occupied windows"].map((name) => {
+  const updates = ["Soffits", "Balcony LEDs", "Solar glass", "Occupied windows","Graphite"].map((name) => {
     const parts = levels.map((g) => g.getObjectByName(name) as T.InstancedMesh).filter(Boolean);
     const first = parts[0];
-    if (!first || parts.some((p) => p.castShadow || p.geometry !== first.geometry)) return () => {};
+    if (!first || parts.some((p) => p.castShadow !== first.castShadow || p.geometry !== first.geometry)) return () => {};
     const combined = new T.InstancedMesh(
       first.geometry,
       first.material,
       parts.reduce((n, p) => n + p.count, 0),
     );
     combined.name = "Shared " + name;
+    combined.castShadow = first.castShadow;
     combined.receiveShadow = first.receiveShadow;
     combined.frustumCulled = false;
     batches.add(combined);

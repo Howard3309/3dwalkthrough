@@ -1,0 +1,54 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 prebuild
+> node scripts/flat-assets.mjs
+
+
+> serilingampally-tower@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.31
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 49s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    1.29 kB         105 kB
+├ ○ /_not-found                            994 B         104 kB
+└ ƒ /api/hotspots                          123 B         104 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/689-05b0d65c7f638ef6.js         47 kB
+  ├ chunks/f47977b6-93e41b46499deabe.js  54.2 kB
+  └ other shared chunks (total)          2.14 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+   ▲ Next.js 15.5.31
+   - Local:        http://127.0.0.1:4175
+   - Network:      http://127.0.0.1:4175
+
+ ✓ Starting...
+ ✓ Ready in 2.5s
+level-1 195 1259568
+level-11 242 1315399
+level-ground 192 350618
+level-basement 153 616559
+level-basement-2 151 570737
+level-terrace 245 674912
+terrace-night 245 674912
+tower-night 244 674816
+phone 245 674912
+phone-7 241 1315323

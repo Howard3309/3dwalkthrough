@@ -3,6 +3,7 @@ import { asset } from "./asset";
 export function variant(src: string, w: number, format = "webp") {
   return asset(src.replace(/-2048\.webp$/, "-" + w + "." + format));
 }
+export const offlineGallery="towerAssets" in globalThis;
 export const widths = [640, 1280, 2048];
 export const sources = (src: string, format: string) =>
   widths.map((w) => variant(src, w, format) + " " + w + "w").join(", ");
@@ -16,7 +17,7 @@ export function preload(id: FlatId) {
     if (!item || cache.has(item.src)) continue;
     const img = new Image();
     img.sizes = item === plan ? planSize : photoSize;
-    const format = item.src.includes("/step10-") ? "webp" : "avif";
+    const format = offlineGallery||item.src.includes("/step10-") ? "webp" : "avif";
     img.srcset = sources(item.src, format);
     img.src = variant(item.src, 640, format);
     cache.set(item.src, img);

@@ -1,0 +1,104 @@
+# Changes since Serilingampally Step 15
+
+## Modified
+
+- `ASSUMPTIONS.md`
+- `CHANGELOG.md`
+- `README.md`
+- `app/globals.css`
+- `components/PhotoViewer.tsx`
+- `data/gallery.ts`
+- `scripts/check-offline-terrace.mjs`
+- `tests/step15-night.mjs`
+- `tests/step15.mjs`
+- `tests/terrace.test.ts`
+
+## Added
+
+- `incoming/terrace-evening/Terrace-Evening.blend`
+- `incoming/terrace-evening/guests.png`
+- `incoming/terrace-evening/pool.png`
+- `public/terrace/night/B_C01_night-tn.webp`
+- `public/terrace/night/B_C01_night.webp`
+- `public/terrace/night/B_C02_night-tn.webp`
+- `public/terrace/night/B_C02_night.webp`
+- `public/terrace/night/B_C03_night-tn.webp`
+- `public/terrace/night/B_C03_night.webp`
+- `public/terrace/night/B_C04_night-tn.webp`
+- `public/terrace/night/B_C04_night.webp`
+- `public/terrace/night/B_C05_night-tn.webp`
+- `public/terrace/night/B_C05_night.webp`
+- `public/terrace/night/B_C06_night-tn.webp`
+- `public/terrace/night/B_C06_night.webp`
+- `public/terrace/night/B_C07_night-tn.webp`
+- `public/terrace/night/B_C07_night.webp`
+- `public/terrace/night/B_C08_night-tn.webp`
+- `public/terrace/night/B_C08_night.webp`
+- `public/terrace/night/B_C09_night-tn.webp`
+- `public/terrace/night/B_C09_night.webp`
+- `public/terrace/night/B_C10_night-tn.webp`
+- `public/terrace/night/B_C10_night.webp`
+- `public/terrace/night/B_C11_night-tn.webp`
+- `public/terrace/night/B_C11_night.webp`
+- `public/terrace/night/B_C12_night-tn.webp`
+- `public/terrace/night/B_C12_night.webp`
+- `public/terrace/night/B_C13_night-tn.webp`
+- `public/terrace/night/B_C13_night.webp`
+- `public/terrace/night/B_C14_night-tn.webp`
+- `public/terrace/night/B_C14_night.webp`
+- `public/terrace/night/B_C15_night-tn.webp`
+- `public/terrace/night/B_C15_night.webp`
+- `qa/step16/README.md`
+- `qa/step16/blender.log`
+- `qa/step16/build.log`
+- `qa/step16/camera-check.json`
+- `qa/step16/camera-check.log`
+- `qa/step16/changes.md`
+- `qa/step16/encode.log`
+- `qa/step16/fallback-infinity-edge.jpg`
+- `qa/step16/fallback-night-C14.jpg`
+- `qa/step16/fallback-night-C15.jpg`
+- `qa/step16/fallback-night-C2.jpg`
+- `qa/step16/fallback-night-C9.jpg`
+- `qa/step16/fallback-night.jpg`
+- `qa/step16/fallback.jpg`
+- `qa/step16/fallback.log`
+- `qa/step16/glass-gym.jpg`
+- `qa/step16/gym-hover.jpg`
+- `qa/step16/gym-orbit-hover.jpg`
+- `qa/step16/infinity-edge.jpg`
+- `qa/step16/mobile-yoga.jpg`
+- `qa/step16/mobile.jpg`
+- `qa/step16/motion.log`
+- `qa/step16/new.sha256`
+- `qa/step16/night-C14.jpg`
+- `qa/step16/night-C15.jpg`
+- `qa/step16/night-C2.jpg`
+- `qa/step16/night-C9.jpg`
+- `qa/step16/night-touch.log`
+- `qa/step16/night.jpg`
+- `qa/step16/originals.log`
+- `qa/step16/other-assets.log`
+- `qa/step16/preview.log`
+- `qa/step16/renders.sha256`
+- `qa/step16/terrace-assets.log`
+- `qa/step16/terrace-orbit.jpg`
+- `qa/step16/terrace.jpg`
+- `qa/step16/tests.log`
+- `qa/step16/touch-mobile-yoga.jpg`
+- `qa/step16/touch-mobile.jpg`
+- `qa/step16/touch-night.jpg`
+- `qa/step16/typecheck.log`
+- `qa/step16/webgl.log`
+- `scripts/evening/README.md`
+- `scripts/evening/check-cameras.py`
+- `scripts/evening/oidn.cpp`
+- `scripts/evening/package-photos.cjs`
+- `scripts/evening/render.py`
+- `scripts/evening/terrace.py`
+- `tests/terrace-lighting.mjs`
+
+## Removed
+
+None
+

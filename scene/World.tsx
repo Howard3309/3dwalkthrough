@@ -1,4 +1,7 @@
 "use client";
+import {useDecks} from "./deckCache";
+import {detailSurface,contactUrl} from "./surfaceDetail";
+import { eveningLights, roofFinish } from "@/architecture/evening";
 import { lowBatches } from "./lowBatches";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
@@ -64,21 +67,10 @@ function Scene({ onReady, settings }: { onReady: () => void; settings: Settings 
   const capture = useRef<Capture | null>(null);
   // Load under the tower's initial Suspense boundary, independent of selection.
   const terrace = useGLTF(asset(terraceAsset), false, true);
-  const [a1,a1Room,common,a2, a2Room, a3, a4, a4Room,b1,b2] = useGLTF([
-    asset("/a1-live/model.glb"),asset("/a1-live/interior.glb"),asset("/common-live/model.glb"),
-    asset("/a2-live/model.glb"),asset("/a2-live/interior.glb"),asset("/a3-live/model.glb"),
-    asset("/a4-live/model.glb"),asset("/a4-live/interior.glb"),
-    asset("/parking-live/b01.glb"),asset("/parking-live/b02.glb")
-  ],false,true);
-  const models = useMemo(()=>({
-    A1:{cut:a1.scene,room:a1Room.scene},ground:common.scene,
-    parking:{basement:b1.scene,"basement-2":b2.scene},
-    A2:{cut:a2.scene,room:a2Room.scene},
-    A3:{cut:a3.scene,room:a3.scene},
-    A4:{cut:a4.scene,room:a4Room.scene}
-  }),[a1,a1Room,common,a2,a2Room,a3,a4,a4Room,b1,b2]);
+  const contact=useLoader(T.TextureLoader,contactUrl("roof"));
+  const models=useDecks(s=>s.models);
   const maps = useLoader(T.TextureLoader, urls);
-  const { materials, root } = useMemo(() => {
+  const { materials, root, party } = useMemo(() => {
     const shapes = new ShapeLibrary(),
       materials = surfaces(maps);
     const root = new T.Group();
@@ -89,8 +81,21 @@ function Scene({ onReady, settings }: { onReady: () => void; settings: Settings 
         if (node instanceof T.InstancedMesh) node.material.userData.panelLevel = Math.max(0, index - 2);
       });
     });
-    return { materials, root };
-  }, [maps, terrace.scene]);
+    const rooftop=root.getObjectByName("Blender terrace");
+    const party=eveningLights();
+    rooftop?.traverse(o=>{if(o instanceof T.Mesh)roofFinish(o.material,materials.dusk,materials.wind)});
+    rooftop?.updateMatrixWorld(true);
+    if(rooftop){
+      const inverse=rooftop.matrixWorld.clone().invert();
+      rooftop.traverse(o=>{
+        if(o instanceof T.Mesh&&!o.material.name.endsWith("Pool")&&o.material.name!=="Overflow")
+         detailSurface(o.material,"roof",contact,inverse.clone().multiply(o.matrixWorld));
+      });
+    }
+
+    rooftop?.parent?.add(party);
+    return { materials,root,party };
+  }, [maps, terrace.scene, contact]);
   const sync = useMemo(
     () => (quality === "low" && !MODEL_URL ? lowBatches(root) : undefined),
     [root, quality],
@@ -107,6 +112,8 @@ function Scene({ onReady, settings }: { onReady: () => void; settings: Settings 
   }, [root]);
   useFrame(({ camera }, dt) => {
     materials.advanceWind(dt);
+    party.material.opacity=materials.dusk.value*((party.parent?.position.y??0)>roof+.1?0:1);
+    party.visible=party.material.opacity>.01;
     const near = camera.position.distanceTo(focus) < 82;
     for (const r of detail.rails) r.visible = near;
     for (const p of detail.panels) p.visible = !near;
@@ -147,6 +154,7 @@ function Scene({ onReady, settings }: { onReady: () => void; settings: Settings 
       });
       geom.forEach((g) => g.dispose());
       mat.forEach((m) => m.dispose());
+      party.geometry.dispose();party.material.dispose();
       materials.ribbon.map?.dispose();
     };
   }, [root, materials, gl, camera, scene, invalidate, onReady, quality, mobile]);

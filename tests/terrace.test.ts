@@ -15,9 +15,22 @@ test("Terrace plan and all fifteen Blender cameras round-trip in both lighting m
   const day = galleryFor("terrace"),
     night = galleryFor("terrace", true);
   assert.equal(day.length, 16);
-  assert.deepEqual(day.slice(1), night.slice(1));
+  assert.equal(night.length, day.length);
+  assert.equal(new Set([...day, ...night].map((s) => s.id)).size, 32);
   assert.notEqual(day[0].src, night[0].src);
   for (const [index, view] of terraceViews.entries()) {
+    const { id: dayId, src: daySrc, thumb: dayThumb, ...dayPose } = day[index];
+    const { id: nightId, src: nightSrc, thumb: nightThumb, ...nightPose } = night[index];
+    assert.deepEqual(dayPose, nightPose);
+    assert.notEqual(dayId, nightId);
+    assert.notEqual(daySrc, nightSrc);
+    assert.notEqual(dayThumb, nightThumb);
+    assert.equal(dayThumb, daySrc.replace(".webp", "-tn.webp"));
+    assert.equal(nightThumb, nightSrc.replace(".webp", "-tn.webp"));
+    assert.equal(
+      nightSrc,
+      index ? "/terrace/night/B_" + view.id + "_night.webp" : "/terrace/night/north-up.webp",
+    );
     const gallery = reduceRoute(r, { type: "gallery", index });
     assert.equal(gallery.step, "gallery");
     assert.deepEqual(fromURL(toURL(gallery, url)), gallery);

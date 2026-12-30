@@ -1,0 +1,13 @@
+photo { width: 412, height: 915 } 2
+focus { width: 412, height: 915 } 2
+photo { width: 768, height: 1024 } 2
+focus { width: 768, height: 1024 } 2
+photo { width: 844, height: 390 } 2
+focus { width: 844, height: 390 } 2
+photo { width: 1920, height: 1080 } 2
+focus { width: 1920, height: 1080 } 2
+fallback-7 { width: 1920, height: 1080 } 2
+fallback-7 { width: 844, height: 390 } 2
+fallback-7 { width: 768, height: 1024 } 2
+fallback-7 { width: 412, height: 915 } 2
+PASS high-DPR resize, maximize and restore

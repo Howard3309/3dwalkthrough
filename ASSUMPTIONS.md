@@ -1,4 +1,35 @@
+# Step 17 · Architectural review and remaining questions
+
+## Parking and shared circulation
+
+The basement drawing lists 38 cars. Its linework contains 39 parking outlines. Two locations each have two complete traces. Grouping identical coordinates leaves 37 distinct positions. Each ordinary location has 17 constituent paths and each repeated location has 34. Viewer identifiers 12 and 14 mark the repeats, highlighted in red on the annotated basement sheet. These numbers are internal to the viewer.
+
+Both decks retain the supplied shared footprint. An architect-marked location or revised schedule is needed to confirm a 38th space. A separate layout for the lower basement could not be established.
+
+Using the Ground driveway as a scale control, the largest absolute coordinate residual across the registered lift, door, stair, landing and ramp controls is 6.90 mm in model space. This measures agreement between PDF traces at the selected controls. It cannot establish survey tolerance, structural compliance, headroom, turning clearance or longitudinal ramp gradients. The south extent is sheet-specific. See qa/step17/drawings/registration.json and drawing.log. No adjoining east block was introduced.
+
+## Levels and rooms
+
+The preserved model uses a 6.31 m Ground zone, eleven 3.21 m storeys and a roof datum of 41.62 m. A1 is southwest at 2,788 sft, A2 northwest at 2,826 sft, A3 northeast at 3,037 sft and A4 southeast at 2,790 sft. Level 1 shares the typical flats as requested. The areas are the architectural schedule values. The two green courtyards remain part of Ground. The existing footprint, entrance, access roads, lifts, stairs, balcony openings and terraces were retained.
+
+The audit combines source-sheet registration, architectural regression tests, image review and file integrity comparison. The full-sheet rectangles show apartment extents. All original GLBs, Blender and gallery sources remain intact. The tests check relationships and representative surveyed openings. I did not independently retrace every fixture, furniture edge and door swing in every Blender scene. Historical project assumptions below describe prior source conflicts.
+
+## Presentation
+
+Environment maps approximate sky and city reflections. The evening scene uses local emissive shading. Contact shading is baked from the model's height field. Shared colour atlases allow estimates by colour, orientation and height but cannot identify every fabric or alloy independently. The roof photographs have calibrated poses. Other rooms retain framed photographic transitions wherever an exact camera transform is unavailable. Water animates during active draws so an idle scene can sleep.
+
+The WebGL version uses live models. The no-WebGL fallback retains Step 16 orbit stills, rendered plans and photo navigation. It cannot reproduce live shader changes or full 3D parallax. Evening guests remain in the photos. Unit prices and availability are examples only. See PERFORMANCE.md for the browser and device limits.
+
+---
+
 # Assumptions and open questions
+
+## Step 16 · Night gallery
+
+- The original night scene defines the architecture and materials. The 15 camera markers determine framing and the order of the photos. The plan has its own slot and both lighting modes retain the existing mapping of 11 hotspots to opening photos.
+- The party takes place on the pool decks, in the main pool and on the lawn. The gym and yoga garden remain clear for exercise. Eight new groups use AI-generated transparent guest imagery on camera-facing planes in Blender. The figures and temporary lighting are staged for still photography only.
+- The supplied file was saved by a newer Blender build. The 4.3.2 exporter reported a version warning. See the [camera and mesh checks](qa/step16/camera-check.log) and the [render settings](scripts/evening/README.md). The unmodified source and the separate staged copy are both in the project.
+- Earlier release notes describe their original state. This release supersedes the morning-only gallery behavior.
 
 ## Step 15 · Terrace B
 

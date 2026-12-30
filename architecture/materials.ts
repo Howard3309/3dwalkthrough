@@ -46,11 +46,18 @@ export function surfaces(textures: T.Texture[]) {
   const base = (name: string, color: T.ColorRepresentation) => new T.MeshLambertMaterial({ name, color });
   const paint = new T.MeshStandardMaterial({
     name: "Car paint",
-    metalness: 0.23,
-    roughness: 0.29,
+    metalness: 0.32,
+    roughness: 0.24,
     side: T.DoubleSide,
   });
-  const metal = base("Graphite", 0x505461);
+  paint.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace("#include <roughnessmap_fragment>",`
+      #include <roughnessmap_fragment>
+      float rubber=1.-smoothstep(.01,.055,max(max(diffuseColor.r,diffuseColor.b),diffuseColor.g));
+      roughnessFactor=mix(roughnessFactor,.84,rubber);
+    `);
+  };
+  const metal = new T.MeshStandardMaterial({name:"Graphite",color:0x655e56,roughness:.41,metalness:.55,envMapIntensity:.7});
   const render = map(19, 0.39);
   const plaster = map(16);
   function finish(name: string, fired = false) {
@@ -58,7 +65,7 @@ export function surfaces(textures: T.Texture[]) {
       name,
       map: fired ? map(0, 0.39) : render,
       normalMap: plaster,
-      normalScale: new T.Vector2().setScalar(fired ? 0.46 : 0.21),
+      normalScale: new T.Vector2().setScalar(fired ? .37 : .17),
       roughness: fired ? 0.79 : 0.87,
     });
     masonry(material, fired);
@@ -69,18 +76,26 @@ export function surfaces(textures: T.Texture[]) {
   const clay = finish("Terracotta", true);
   // Front panel target near sRGB (172,129,103). Compensate for the
   // fired texture, sun colour and ACES in linear RGB.
-  clay.color.setRGB(1.2, 1.84, 2.34);
+  clay.color.setRGB(1.31, 1.66, 1.84);
   const wood = new T.MeshStandardMaterial({
     name: "Slatted teak",
-    color: 0x9c725f,
+    color: 0xad7855,
     map: map(1, 0.6),
     roughness: 0.7,
   });
+  wood.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace("#include <map_fragment>",`
+      #include <map_fragment>
+      float plank=fract(vMapUv.y*9.);
+      float ray=texture2D(map,vMapUv*vec2(.55,3.)).r;
+      diffuseColor.rgb*=(.91+.24*ray)*(.78+.22*smoothstep(0.,.025,min(plank,1.-plank)+fwidth(plank)));
+    `);
+  };
   const rail = new T.MeshStandardMaterial({
     name: "Railings",
-    color: 0xaab1ba,
-    roughness: 0.63,
-    metalness: 0.11,
+    color: 0xb7ac9b,
+    roughness: 0.38,
+    metalness: 0.52,
   });
   // One 127 mm bay of the far-field guard. Actual pickets are used close up.
   const bars = new Uint8Array(32 * 128 * 4).fill(255);
@@ -97,7 +112,7 @@ export function surfaces(textures: T.Texture[]) {
   const ribbon = new T.MeshLambertMaterial({
     name: "Rail pattern",
     map: barTex,
-    color: 0xaab1ba,
+    color: 0xb7ac9b,
     alphaToCoverage: true,
     side: T.DoubleSide,
   });
@@ -116,7 +131,7 @@ export function surfaces(textures: T.Texture[]) {
     map: glazing,
     roughness: 0.145,
     metalness: 0.08,
-    color: 0x95b0bc,
+    color: 0xadc0c5,
     envMapIntensity: 0.84,
   });
   const lit = glass.clone();
@@ -272,7 +287,9 @@ export function surfaces(textures: T.Texture[]) {
     belowBloom(material);
   const day = new T.Color(0xffeed1),
     night = new T.Color(0xffb975);
+  const dusk={value:0};
   function setLight(t: number) {
+    dusk.value=t;
     for (const material of roofSurfaces) {
       if (material.name.endsWith("Pool")) {
         material.emissive.setHex(0x13bfca);
@@ -297,7 +314,7 @@ export function surfaces(textures: T.Texture[]) {
       wall.emissiveIntensity = 0.74 - 0.68 * t;
     }
     lit.emissive.set(0x869ca8).lerp(night, t);
-    lit.emissiveIntensity = 0.12 + 5.38 * t;
+    lit.emissiveIntensity = 0.12 + 4.45 * t;
     led.color
       .copy(day)
       .lerp(night, t)
@@ -318,7 +335,7 @@ export function surfaces(textures: T.Texture[]) {
   }
   setLight(0);
   return {
-    advanceWind,
+    advanceWind,wind,dusk,
     markings,
     hedge,
     bark,

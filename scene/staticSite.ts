@@ -13,7 +13,7 @@ export function batchSite(root: T.Object3D) {
   site.traverse((mesh) => {
     if (!(mesh instanceof T.InstancedMesh) || !mesh.castShadow || Array.isArray(mesh.material)) return;
     const mat = mesh.material;
-    if (mat.name !== "Graphite" && mat.name !== "Recessed lighting") return;
+    if (mat.name !== "Car paint" && mat.name !== "Graphite" && mat.name !== "Recessed lighting") return;
     if (!packets.has(mat)) packets.set(mat, []);
     packets.get(mat)!.push(mesh);
   });

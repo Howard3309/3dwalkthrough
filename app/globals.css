@@ -3261,12 +3261,23 @@ main[data-night=true] .angled-flats img {filter:brightness(.83) saturate(.88)}
 .terrace-pin:is([data-lit=true],:focus-visible){background:#214236;color:white;z-index:1}
 .terrace-pin:is([data-lit=true],:focus-visible) b{color:#214236;background:white}
 .terrace-status {position:absolute; top:48%; left:50%; z-index:4; transform:translateX(-50%); padding:12px 18px; border-radius:24px;}
-.terrace-light {border:1px solid #ffffff47; border-radius:24px; padding:7px 14px;}
+.terrace-light {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #ffffff47;
+  border-radius: 24px;
+  padding: 7px 14px;
+  min-width: 94px;
+  min-height: 40px;
+}
+.terrace-light:hover, .terrace-light:focus-visible { background: #ffffff17; }
 .terrace-pin,.zone-footprints polygon,.marker-anchor .unit-marker {touch-action:none}
 @media(max-width:950px),(max-height:560px){
  .terrace-pin { padding:5px }
  .terrace-pin span {display:none}
- .terrace-light {padding:5px 8px; font-size:12px}
+ .terrace-light {min-width: 71px; gap: 4px; padding: 5px 8px; font-size: 12px}
 }
 .terrace-pin[data-compact=true] { padding:5px }
 .terrace-pin[data-compact=true] span {display:none}
@@ -3359,4 +3370,72 @@ main[data-level="terrace"][data-night="true"] .spatial-plan:hover { background:#
 }
 @media (max-width:800px) and (max-height:751px) {
   main[data-level="terrace"] .spatial-card strong { display:none; }
+}
+#skip-reveal{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:22;padding:12px 22px;pointer-events:auto;cursor:pointer;border-radius:40px;font-size:14px}
+#skip-reveal[hidden]{display:none}
+
+/* Step 17 — ivory surfaces, deep green selection, warm metal accents */
+main{--glass:rgba(253,250,242,.93);--ink:#18342d;--active:#173d34;--stroke:#ffffffa8;--bronze:#91613a}
+main[data-night=true]{--ink:#f9f7ef;--glass:rgba(16,31,35,.93);--stroke:#eecc9a38;--bronze:#e6bf91;--active:#f9f4e9;--letters:#152e29}
+.tower-ui>header .signature{color:var(--ink);background:var(--glass);border:1px solid var(--stroke);border-radius:15px;padding:10px 15px;gap:12px;filter:none}
+.tower-ui>header .signature svg{color:var(--bronze);width:36px;height:42px}
+.tower-ui>header .signature h1{font-size:clamp(25px,2.05vw,36px);letter-spacing:-.047em}
+.tower-ui>header .signature p{font-size:9px;margin-top:5px;letter-spacing:.24em}
+.tower-ui .frosted,.unit-marker,.spatial-card,.unit-tip{box-shadow:0 3px 18px #121f1c17,0 1px 4px #171a1610;backdrop-filter:blur(14px)}
+.tower-ui .level-rail{font-variant-numeric:tabular-nums;border-radius:20px}
+.tower-ui .tools button,.tower-ui .header-controls button,.level-rail button{transition:background-color .18s,color .18s}
+.tower-ui .unit-tip{border-left:3px solid var(--bronze);border-radius:13px}
+.tower-ui .unit-marker{letter-spacing:-.01em}
+.tower-ui .spatial-card{color:var(--ink);border-radius:15px}
+.tower-ui .spatial-list button b{color:var(--bronze)}
+main[data-night=true] .spatial-list button:is([data-lit=true],:hover), main[data-night=true] .spatial-list button:is([data-lit=true],:hover) b{color:#173d34}
+.compass{filter:drop-shadow(0 2px 7px #151b1770)}
+.photo-viewer{background:#0b1513fa}
+.photo-meta strong{letter-spacing:.01em}
+.photo-meta span{color:#edd6b6}
+.photo-strip button{border-radius:6px;overflow:hidden}
+.photo-strip button[aria-current=true]{border-color:#efcda7;opacity:1;outline:1px solid #efcda7}
+.photo-retry{position:absolute;inset:0;z-index:2;background:#0b1513;display:grid;place-content:center;justify-items:center;gap:16px}
+.photo-retry button,.unavailable button,[data-model-loading] button{border-radius:100px;color:#18342d;background:#faf8ee;padding:11px 20px;cursor:pointer}
+.tower-ui .arrival,.tower-ui .unavailable{z-index:40;color:var(--ink);background:#f7f4eb;pointer-events:auto}
+.tower-ui:has(.unavailable) .arrival{display:none}
+.tower-ui .unavailable{position:fixed;padding:32px;z-index:50}
+main[data-night=true] :is(.arrival,.unavailable){background:#10211f}
+.arrival .signature{color:inherit;filter:none}
+.arrival .signature svg{color:var(--bronze)}
+.arrival progress{appearance:none;border:none;width:220px;height:2px;background:#84705824;accent-color:var(--bronze);margin-top:10px}
+.arrival progress::-webkit-progress-bar{background:#84705824}
+.arrival progress::-webkit-progress-value{background:var(--bronze);transition:width .25s}
+.arrival span{font-size:12px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ main[data-ready=true] .viewport{animation:arrive17 .42s ease-out both}
+ @keyframes arrive17{from{opacity:.18}to{opacity:1}}
+}
+
+.focus-photo{position:absolute;top:max(6px,env(safe-area-inset-top));right:max(6px,env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:100%;color:white;background:#0c1919aa;z-index:4}
+.photo-viewer[data-focus=true]{grid-template-rows:minmax(0,1fr);padding:0;background:#080d0b}
+.photo-viewer[data-focus=true] :is(.photo-bar,.photo-meta,.photo-strip,.photo-prev,.photo-next){display:none}
+.photo-viewer[data-focus=true] .photo-area{inset:0;overflow:hidden}
+@media (max-width:959px),(max-height:584px){
+  .tower-ui>header .signature{padding:7px 9px;gap:6px;border-radius:11px}
+  .tower-ui>header .signature h1{font-size:20px}
+  .tower-ui>header .signature p{font-size:7px;margin-top:3px;letter-spacing:.19em}
+  .tower-ui>header .signature svg{width:25px;height:31px}
+  .spatial-pins button{min-height:40px;min-width:40px}
+  main[data-live-flat=true] .spatial-list button{min-height:39px;font-size:12px}
+  .tower-ui .spatial-card small{font-size:12px;line-height:1.4}
+  .photo-viewer .photo-strip{scroll-snap-type:x proximity}
+  .photo-viewer .photo-strip button{min-height:40px;scroll-snap-align:center}
+  #skip-reveal{bottom:104px}
+}
+@media(orientation:landscape) and (max-height:584px){
+  main[data-live-flat=true] .tools{top:auto;bottom:14px;right:192px}
+  .photo-viewer:not([data-focus=true]){grid-template-rows:48px minmax(0,1fr) 32px 46px;padding-bottom:5px}
+}
+@media(max-width:360px){.tower-ui>header .signature svg{display:none}}
+@media(prefers-reduced-motion:reduce){.tower-ui *{transition-duration:0s!important;animation-duration:0s!important}}
+[data-model-loading]{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:14px;background:var(--glass);z-index:4;color:var(--ink);font-weight:600;font-size:14px}
+@media(orientation:landscape) and (max-height:584px){
+  main[data-level=terrace] .spatial-card{inset:auto auto 90px 12px;width:min(21vw,168px)}
+  main[data-level=terrace] .spatial-card small{font-size:11px}
 }

@@ -1,5 +1,6 @@
+import {gzipSync} from "node:zlib";
 import { build } from "esbuild";
-import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import tailwind from "tailwindcss";
 import postcss from "postcss";
 const assets = {};
@@ -36,6 +37,7 @@ if (!process.env.SKIP_FLATS) {
     "data:video/mp4;base64," + readFileSync("public/walkthrough.mp4").toString("base64");
   for (const id of readdirSync("public/flats")) {
     for (const file of readdirSync("public/flats/" + id)) {
+      if(file.endsWith(".avif")&&existsSync("public/flats/"+id+"/"+file.replace(/avif$/,"webp")))continue;
       const path = "/flats/" + id + "/" + file;
       assets[path] =
         "data:image/" + file.split(".").pop() + ";base64," + readFileSync("public" + path).toString("base64");
@@ -49,6 +51,27 @@ for (const mode of ["day", "night", "morning"]) {
     assets[path] = "data:image/webp;base64," + readFileSync("public" + path).toString("base64");
   }
 }
+// Keep all source formats on disk. Offline, keep each image size once and
+// decode binary geometry only on demand. No fetch of adjacent files is needed.
+for(const path of Object.keys(assets)){
+ if(path.endsWith(".glb"))assets[path]=gzipSync(Buffer.from(assets[path].split(",")[1],"base64"),{level:9}).toString("base64");
+}
+const bootstrap=await build({stdin:{contents:`
+ import {gunzipSync} from 'three/examples/jsm/libs/fflate.module.js';
+ const files=globalThis.towerAssets;
+ for(const path of Object.keys(files)){
+   if(!path.endsWith(".glb"))continue;
+   let packed=files[path],url;
+   Object.defineProperty(files,path,{get(){
+     if(!url){
+       const str=atob(packed),compressed=new Uint8Array(str.length);
+       for(let i=0;i<str.length;i++)compressed[i]=str.charCodeAt(i);
+       url=URL.createObjectURL(new Blob([gunzipSync(compressed)],{type:'model/gltf-binary'}));
+       packed=null;
+     }
+     return url;
+   }});
+ }`,resolveDir:process.cwd()},bundle:true,write:false,minify:true,format:"iife"});
 const css = await postcss([tailwind()]).process(readFileSync("app/globals.css", "utf8"), {
   from: "app/globals.css",
 });
@@ -74,5 +97,5 @@ const styles = css.css.replace(
 );
 writeFileSync(
   "preview/Serilingampally.html",
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Serilingampally — Hyderabad</title><style>#app{height:100%}${styles}</style></head><body><div id="app"></div><script>globalThis.towerAssets=${JSON.stringify(assets)};</script><script>${src}</script><!--${readFileSync("public/manrope-license.txt", "utf8")}--></body></html>`,
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Serilingampally — Hyderabad</title><style>#app{height:100%}${styles}</style></head><body><div id="app"></div><script>globalThis.towerAssets=${JSON.stringify(assets)};${bootstrap.outputFiles[0].text}</script><script>${src}</script><!--${readFileSync("public/manrope-license.txt", "utf8")}--></body></html>`,
 );

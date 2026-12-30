@@ -14,13 +14,17 @@ import { createVolumes } from "./volumes";
 import { createSpatial, type SpatialModels } from "./spatial";
 export function Selection({ root, imported = false, models }: { root: T.Object3D; imported?: boolean; models?:SpatialModels }) {
   const { gl, camera, invalidate } = useThree();
-  const system = useMemo(() => {
+  const structure = useMemo(() => {
     const motions: LevelMotion[] = [];
     root.traverse((group) => {
       if (!["floor", "basement", "basement-2", "ground", "terrace"].includes(group.userData.kind)) return;
       const id = ownerOf(group);
       if (id !== null) motions.push(new LevelMotion(group, id));
     });
+    return {motions,cut:section(root)};
+  },[root]);
+  const system=useMemo(()=>{
+    const {motions}=structure;
     const overlays = new T.Group();
     overlays.name = "Flat overlays";
     // Retain outgoing overlays until they fade to zero. Reversing a selection
@@ -36,10 +40,10 @@ export function Selection({ root, imported = false, models }: { root: T.Object3D
     overlays.add(model.group);
     const spatial = createSpatial(models);
     overlays.add(spatial.group);
-    const parking = createParking(models?.parking);
+    const parking = createParking(models?.parking,models?.maps);
     overlays.add(parking.group);
-    return { model, parking, spatial, section: section(root), motions, layers, overlays, first: true, animating: false };
-  }, [root,models]);
+    return { model, parking, spatial, lastShadow:0,section: structure.cut, motions, layers, overlays, first: true, animating: false };
+  }, [root,models,structure]);
   useLayoutEffect(() => {
     const detach = attachPicking(
       gl.domElement,
@@ -115,7 +119,11 @@ export function Selection({ root, imported = false, models }: { root: T.Object3D
     const upperDeck = system.motions.find((m) => m.level === "basement");
     more = system.parking.update(dt, upperDeck?.group.position.y ?? 0) || more;
     const unsettled = more;
-    if (moved || (system.animating && !unsettled)) gl.shadowMap.needsUpdate = true;
+    const now=performance.now();
+    if ((moved&&(!unsettled||now-system.lastShadow>185)) || (system.animating&&!unsettled)){
+      gl.shadowMap.needsUpdate=true;
+      system.lastShadow=now;
+    }
     system.animating = unsettled;
     if (unsettled) invalidate();
   });

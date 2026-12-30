@@ -33,7 +33,7 @@ try {
   ]) {
     await page.setViewportSize({ width, height });
     await page.waitForTimeout(1800);
-    await page.screenshot({ path: "qa/step15/" + name + ".jpg", quality: 91 });
+    await page.screenshot({ path: "qa/step16/touch-" + name + ".jpg", quality: 91 });
     const state = await page.evaluate(() => {
       const card = document.querySelector(".spatial-card");
       const targets = Array.from(document.querySelectorAll(".terrace-pin,.spatial-plan,.back-plans"));
@@ -58,11 +58,26 @@ try {
         () =>
           document.querySelector(".photo-surface img")?.naturalWidth === 2048 &&
           document.querySelector(".photo-surface img")?.src ===
-            window.towerAssets["/terrace/morning/B_C07_morning.webp"],
+            window.towerAssets["/terrace/night/B_C07_night.webp"],
       );
       await page.waitForTimeout(800);
-      await page.screenshot({ path: "qa/step15/mobile-yoga.jpg", quality: 91 });
-      console.log("Touch opened C07");
+      await page.screenshot({ path: "qa/step16/touch-mobile-yoga.jpg", quality: 91 });
+      console.log("Touch opened night C07");
+      const mobileUrl = page.url();
+      for (const lighting of ["morning", "night"]) {
+        await page.locator(".terrace-light").tap();
+        await page.waitForFunction(
+          (key) => {
+            const imgs = document.querySelectorAll(".photo-surface img");
+            return (
+              imgs.length === 1 && imgs[0].naturalWidth === 2048 && imgs[0].src === window.towerAssets[key]
+            );
+          },
+          "/terrace/" + lighting + "/B_C07_" + lighting + ".webp",
+        );
+        assert.equal(page.url(), mobileUrl);
+        console.log("Touch toggled to", lighting, "on C07");
+      }
       await page.keyboard.press("Escape");
       await page.waitForSelector(".photo-viewer", { state: "detached" });
     }

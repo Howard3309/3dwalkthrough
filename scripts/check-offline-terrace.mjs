@@ -10,7 +10,18 @@ const orbit = readdirSync("public/orbit")
   .filter((f) => f.endsWith(".webp"))
   .map((f) => "/orbit/" + f);
 assert.equal(orbit.length, 96);
-assert.equal(files.length, 37);
+assert.equal(files.length, 67);
+const photos = new Set();
+for (const series of ["morning", "night"]) {
+  for (let i = 1; i <= 15; i++) {
+    const path = "/terrace/" + series + "/B_C" + String(i).padStart(2,"0") + "_" + series;
+    for (const suffix of [".webp", "-tn.webp"]) {
+      assert.ok(files.includes(path + suffix), "Missing " + path + suffix);
+      photos.add(sum(readFileSync("public" + path + suffix)));
+    }
+  }
+}
+assert.equal(photos.size, 60, "All morning and night photos and thumbnails must be unique");
 const expected = Array.from(
   { length: 15 },
   (_, i) => "/terrace/morning/B_C" + String(i + 1).padStart(2, "0") + "_morning.webp",

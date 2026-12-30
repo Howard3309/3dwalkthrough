@@ -4,7 +4,11 @@ import { Bloom, EffectComposer, N8AO, ToneMapping, Vignette } from "@react-three
 import { type EffectComposer as Composer, ToneMappingMode } from "postprocessing";
 import * as T from "three";
 import { showingPlans, useViewer } from "@/lib/viewer";
-import { tiers, type Quality } from "./quality";
+import {worldRoof} from "@/data/terrace";
+import cameras from "@/data/terrace-cameras.json";
+import {roof} from "@/data/project";
+import {progress} from "./cinema";
+import {tiers, type Quality } from "./quality";
 
 export type Capture = (view: T.PerspectiveCamera, w: number, h: number) => string;
 type AO = {
@@ -104,13 +108,34 @@ export function Finish({
       gl.info.autoReset = reset;
     };
   }, [camera, capture, gl, invalidate, render]);
+  const photoRun=useRef<{index:number;start:number;ms:number}|null>(null);
   // A positive priority replaces Fiber's default render. The composer's
   // own loop is disabled to avoid rendering a second copy of the tower.
   useFrame((_, delta) => {
     // Springs may still be settling behind a fully opaque sheet. A camera
     // update there needs no GPU draw. Always render the first exit frame.
     const s = useViewer.getState();
+    const r=s.route;
+    const photo=r.step==="shot"||r.step==="gallery"||r.step==="zoneShot";
+    if(!photo)photoRun.current=null;
+    if(photo&&document.querySelector<HTMLElement>(".photo-viewer")?.style.opacity==="1")return;
     if (showingPlans(s)) return;
+    // Only the terrace supplies calibrated Blender eye and direction pairs.
+    // Render the short approach through a temporary transform. Orbit state is untouched.
+    if(r.step==="gallery"&&r.level==="terrace"&&r.index>0){
+      if(!photoRun.current)photoRun.current={index:r.index,start:performance.now(),ms:400};
+      const run=photoRun.current,k=progress(run), shot=cameras[run.index-1];
+      if(k<1&&shot){
+        const [e,n,h]=shot.eye, [x,z]=worldRoof([e,n]), [dx,dy,dz]=shot.forward;
+        const pos=camera.position.clone(),q=camera.quaternion.clone();
+        const target=new T.Vector3(x,roof+h+.42,z);
+        camera.position.lerp(target,k);
+        camera.quaternion.slerp(new T.Quaternion().setFromRotationMatrix(
+          new T.Matrix4().lookAt(target,target.clone().add(new T.Vector3(-dx,dz,dy)),camera.up)),k);
+        try{render(delta,true)}finally{camera.position.copy(pos);camera.quaternion.copy(q);camera.updateMatrixWorld()}
+        invalidate();return;
+      }
+    }
     if (s.selectedFlat && document.getElementById("showcase")?.style.opacity === "1") return;
     render(delta, moving.current);
   }, 1);

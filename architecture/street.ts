@@ -115,6 +115,12 @@ function vehicle(b: Batch, m: Surfaces, x: number, z: number, yaw: number, hatch
     b.box(m.paint, pos(2.301, 0.63, side * 0.63), [0.107, 0.115, 0.398], 0xd9e4fa, yaw - 0.21 * side);
     b.box(m.paint, pos(2.397 * side, 0.46), [0.045, 0.16, 0.53], 0xe2e3e4, yaw);
   }
+  for(const side of [-1,1]){
+    b.box(m.paint,pos(0,.32,side*.968),[2.31,.055,.031],0x302f31,yaw);
+    b.box(m.paint,pos(-2.366,.75,side*.51),[.042,.045,.505],0xee4323,yaw+side*.21);
+    b.box(m.paint,pos(2.341,.68,side*.56),[.045,.03,.362],0xfef1d7,yaw-side*.21);
+  }
+  for(let j=-2;j<=2;j++) b.box(m.paint,pos(2.374,.526+j*.047),[.011,.012,.84],0x838387,yaw);
   b.box(m.paint, pos(2.35, 0.526), [0.04, 0.263, 0.88], 0x11131a, yaw);
   b.add(
     "Wheel shadows",

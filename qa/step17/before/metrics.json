@@ -1,0 +1,385 @@
+{
+  "errors": [],
+  "arrival": {
+    "frame": 23,
+    "calls": 244,
+    "triangles": 674816,
+    "points": 0,
+    "lines": 0,
+    "geometries": 53,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": null,
+    "pos": [
+      -57.753124112596105,
+      106.25038720741603,
+      100.03134525884771
+    ],
+    "fov": 31.815103861051682
+  },
+  "load": {
+    "lcp": 1204,
+    "readyAt": 52593.09999999998,
+    "resources": 19096699,
+    "frame": 23,
+    "quality": "low"
+  },
+  "captureMs": [
+    9029.599999999977,
+    8309.900000000023,
+    4959.399999999965,
+    5260.299999999988,
+    3499.2999999999884
+  ],
+  "orbitFrames": [
+    4952.900000000023,
+    4151.099999999977,
+    4548.299999999988,
+    8045.20000000007,
+    13376.29999999993,
+    10009.20000000007
+  ],
+  "level-7": {
+    "frame": 41,
+    "calls": 231,
+    "triangles": 1268716,
+    "points": 0,
+    "lines": 0,
+    "geometries": 65,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 7,
+    "pos": [
+      -7.966795717366539e-15,
+      91.27382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "hover-A1": {
+    "frame": 42,
+    "calls": 231,
+    "triangles": 1268716,
+    "points": 0,
+    "lines": 0,
+    "geometries": 65,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 7,
+    "pos": [
+      -7.966795717366539e-15,
+      91.27382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "A1": {
+    "frame": 45,
+    "calls": 196,
+    "triangles": 357758,
+    "points": 0,
+    "lines": 0,
+    "geometries": 71,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 7,
+    "pos": [
+      9.18242564102564,
+      52.36295090390226,
+      -40.41251372441508
+    ],
+    "fov": 31.815103861051682
+  },
+  "hover-A2": {
+    "frame": 49,
+    "calls": 231,
+    "triangles": 1268716,
+    "points": 0,
+    "lines": 0,
+    "geometries": 71,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 7,
+    "pos": [
+      -7.966795717366539e-15,
+      91.27382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "A2": {
+    "frame": 52,
+    "calls": 208,
+    "triangles": 950579,
+    "points": 0,
+    "lines": 0,
+    "geometries": 73,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 7,
+    "pos": [
+      9.18242564102564,
+      52.36295090390226,
+      -11.793877826979173
+    ],
+    "fov": 31.815103861051682
+  },
+  "hover-A3": {
+    "frame": 56,
+    "calls": 231,
+    "triangles": 1268716,
+    "points": 0,
+    "lines": 0,
+    "geometries": 73,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 7,
+    "pos": [
+      -7.966795717366539e-15,
+      91.27382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "A3": {
+    "frame": 59,
+    "calls": 204,
+    "triangles": 881442,
+    "points": 0,
+    "lines": 0,
+    "geometries": 73,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 7,
+    "pos": [
+      -9.182425641025647,
+      53.96298679787391,
+      -12.757773977361072
+    ],
+    "fov": 31.815103861051682
+  },
+  "hover-A4": {
+    "frame": 63,
+    "calls": 231,
+    "triangles": 1268716,
+    "points": 0,
+    "lines": 0,
+    "geometries": 73,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 7,
+    "pos": [
+      -7.966795717366539e-15,
+      91.27382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "A4": {
+    "frame": 66,
+    "calls": 196,
+    "triangles": 513544,
+    "points": 0,
+    "lines": 0,
+    "geometries": 75,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 7,
+    "pos": [
+      -9.182425641025647,
+      52.36295090390226,
+      -40.41251372441508
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-1": {
+    "frame": 29,
+    "calls": 195,
+    "triangles": 1259568,
+    "points": 0,
+    "lines": 0,
+    "geometries": 66,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 1,
+    "pos": [
+      -7.966795717366539e-15,
+      72.01382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-11": {
+    "frame": 32,
+    "calls": 242,
+    "triangles": 1315399,
+    "points": 0,
+    "lines": 0,
+    "geometries": 67,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 11,
+    "pos": [
+      -7.966795717366539e-15,
+      104.11382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-ground": {
+    "frame": 35,
+    "calls": 192,
+    "triangles": 350618,
+    "points": 0,
+    "lines": 0,
+    "geometries": 97,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": "ground",
+    "pos": [
+      -1.1170833125437864e-14,
+      91.86677477306465,
+      -91.21677477306463
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-basement": {
+    "frame": 38,
+    "calls": 153,
+    "triangles": 616559,
+    "points": 0,
+    "lines": 0,
+    "geometries": 99,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": "basement",
+    "pos": [
+      -8.91934737922558e-15,
+      73.4819984622144,
+      -72.83199846221439
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-basement-2": {
+    "frame": 41,
+    "calls": 151,
+    "triangles": 570737,
+    "points": 0,
+    "lines": 0,
+    "geometries": 100,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": "basement-2",
+    "pos": [
+      -8.91934737922558e-15,
+      73.4819984622144,
+      -72.83199846221439
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-terrace": {
+    "frame": 44,
+    "calls": 245,
+    "triangles": 674912,
+    "points": 0,
+    "lines": 0,
+    "geometries": 100,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": "terrace",
+    "pos": [
+      -7.966795717366539e-15,
+      107.42382386916238,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "terrace-night": {
+    "frame": 47,
+    "calls": 245,
+    "triangles": 674912,
+    "points": 0,
+    "lines": 0,
+    "geometries": 100,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": "terrace",
+    "pos": [
+      -7.966795717366539e-15,
+      107.42382386916238,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "tower-night": {
+    "frame": 50,
+    "calls": 244,
+    "triangles": 674816,
+    "points": 0,
+    "lines": 0,
+    "geometries": 100,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": null,
+    "pos": [
+      -57.75312411259609,
+      106.25038720741603,
+      100.03134525884771
+    ],
+    "fov": 31.815103861051682
+  },
+  "phone": {
+    "frame": 53,
+    "calls": 245,
+    "triangles": 674912,
+    "points": 0,
+    "lines": 0,
+    "geometries": 100,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": null,
+    "pos": [
+      -57.75312411259609,
+      106.25038720741603,
+      100.03134525884771
+    ],
+    "fov": 54.69786511354351
+  },
+  "phone-7": {
+    "frame": 56,
+    "calls": 241,
+    "triangles": 1315323,
+    "points": 0,
+    "lines": 0,
+    "geometries": 100,
+    "textures": 26,
+    "textureMiB": 33.6,
+    "jsHeap": 148000000,
+    "level": 7,
+    "pos": [
+      -7.880200111742989e-15,
+      90.56671708797583,
+      -64.34671708797582
+    ],
+    "fov": 54.69786511354351
+  }
+}

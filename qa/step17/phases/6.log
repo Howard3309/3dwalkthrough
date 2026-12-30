@@ -1,0 +1,155 @@
+Snapshot phase 6
+Wed Dec 30 16:46:54 UTC 2026
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 typecheck
+> tsc --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 test
+> node --import tsx --test tests/*.test.ts
+
+✔ Area schedules match both plans (16.671795ms)
+✔ CAD parameters set the road setbacks and corridor width (0.633086ms)
+✔ Every storey is independently addressable with instanced components (2.037813ms)
+✔ All shared geometry is finite, with valid indices and bounds (24.140309ms)
+✔ Site, lighting states and local maps are present (0.566656ms)
+✔ Each floor isolates its materials while sharing geometry, textures and shader hooks (1.166933ms)
+✔ Level 7 remains opaque, lower floors stay down, upper floors lift, and every material restores (258.031161ms)
+✔ A moving level can reverse, follow night changes, and settle at its original transform (263.616991ms)
+✔ Four wing quadrants and sample inventory match the selected floor's area schedule (34.804124ms)
+✔ Selecting a flat opens its plan and stepping retains the apartment while clearing hover (25.891724ms)
+✔ The documented top level, gateway alignment and fallback views agree with the model (251.511642ms)
+✔ No East neighbour remains in the site geometry (0.222342ms)
+✔ All six comparison cameras are level and paired with the supplied WebP images (99.802361ms)
+✔ Every supplied common view is reachable and has all its responsive assets (6.409341ms)
+✔ The furnished plan registration keeps the zones within the image and tracks the two courts (3.829158ms)
+✔ Gallery deep links keep the level and step back once (4.867398ms)
+✔ Ground and residential levels open the furnished cutaway on first click and on reselect (1.423776ms)
+✔ Distinct mineral finishes, brushed trim and pane variation (57.951754ms)
+✔ Street and tyre shaders keep different responses (20.093655ms)
+✔ Terrace festoons and pool lights share one evening batch (350.08472ms)
+✔ Eight source-local occlusion maps are complete (0.339797ms)
+✔ Camera crosses north on the short arc and ends on the flat (0.367739ms)
+✔ Branded arrival reports actual loader progress and demo inventory is identified (0.564433ms)
+✔ Local finishes follow metalness and normal initialization in Three's physical shader (0.77633ms)
+✔ The west elevations translate one wing pitch, including every box and screen (15.693345ms)
+✔ Every face has a full schedule and the built walls and glazing clear the rail (210.625412ms)
+✔ Long plants cross slab lines without restarting their texture or sharing floor owners (1.127604ms)
+✔ Gallery cells and stairs stack from the stilt to the camera's terrace target (58.393129ms)
+✔ The CAD corridor establishes each plan extent and the offset north slabs (21.276552ms)
+✔ North fins frame the two different opening patterns (0.47498ms)
+✔ Rendered north blades and west planter axes stay on their traced columns (18.080999ms)
+✔ ingest tolerates missing and empty folders, chooses a named plan, and preserves manual positions (21027.085673ms)
+✔ Quality overrides are explicit, mobile defaults to medium without AO (1.617355ms)
+✔ Normal data is linear, colour is sRGB, panes stay opaque and share the glazing texture (29.611678ms)
+✔ Fading retains each floor's shader hooks and follows the night reflection strength (618.767564ms)
+✔ Active resolution responds to slow frames and stays bounded on recovery (0.36826ms)
+✔ Blender roof is visible at rest, aligned, pickable and follows the level fade (1458.412784ms)
+✔ residential schedules, the same four plates and media, original sample values (9.85652ms)
+✔ all imagery has local derivatives, valid coordinates and globally unique photo IDs (9.601758ms)
+✔ transitions reject jumps, missing plans and invalid indices (3.212067ms)
+✔ one-based shot links round trip on every level, preserving flags and fragment (25.583172ms)
+✔ Ground has a single common footprint and no flats (21.3249ms)
+✔ gateway, cars, planting and boundary structures clear the extended envelope (538.524071ms)
+✔ settled lift, opacity and material restoration match the unmodified Step 1.2 capture (950.572528ms)
+✔ critically damped plan flight is monotonic with fixed endpoints (3.98495ms)
+✔ Ground and parking routes reject flats and preserve the logical back stack (8.503077ms)
+✔ A3 new PDF media and live routes are shared on every floor (10.287822ms)
+✔ Spatial polygons pick at world coordinates from several directions (20.657528ms)
+✔ Every authored room on all eleven floors opens a valid photo, with reversible URLs (92.044449ms)
+✔ A1, A2 and A4 files have distinct compressed geometry, colour and glass (37.082816ms)
+✔ Overview picking survives parallel lens, pan, yaw, hover and model switching (39.947874ms)
+✔ A1 delivered cutaway and room geometry follow the original southwest slab (218.74117ms)
+✔ Ground geometry, site and photo routes cover every stilt zone (461.571678ms)
+✔ Shared 01/02 sheet keeps open aisles, 37 distinct car symbols and 52 pier outlines (95.075193ms)
+✔ Authored parking decks, 84 interactive collections, raised B1, gallery and 360° alignment (2810.548484ms)
+✔ One symbol per location in the website, Blender survey and software parking plan (38.902253ms)
+✔ Shipped Meshopt files register at both lift interiors, 32 treads, landings and ramp edges (653.823126ms)
+✔ Eleven identical schedules with mock prices and an unchanged stilt (5.609677ms)
+✔ Cutaway poses match the apartment and Ground reference directions at 45 degrees (0.872774ms)
+✔ Unused procedural builder retains its geometry. Legacy pin views have eight anchors (28.003659ms)
+✔ The standalone GLB loader uses the matching world centre without changing scale (2.14267ms)
+✔ Both basements expose the recorded bays, stair and lift pairs and ramp (369.465128ms)
+✔ Every flat click has one step to its own furnished plan, photo and return (39.974225ms)
+✔ Four calibrated outlines stay parallel, aligned to the actual passage and pickable through 360° (16.004459ms)
+✔ Photo zoom is anchored under the pointer and only zoom requests 4K (20.457771ms)
+✔ Photo orbit on residential, Ground and terrace preserves zoom and pan and 45° resets the view (4.280612ms)
+✔ Panned photos, 18 px lifts and Ground polygons retain the capture viewpoint at every level (30.090825ms)
+✔ Five full-resolution cutouts, responsive copies, and a matching pick region for every Ground zone (271.220028ms)
+✔ Live links use Blender sections for all flats on all floors (161.990128ms)
+✔ Ground hit regions stay on site and never intercept an adjacent room (192.95626ms)
+✔ Stilt entrance, rear door, tables, drive widths and gate agree with the trace (1.534551ms)
+✔ Ground and parking share lift jambs, shafts, treads, landings and ramp mouth (1.122657ms)
+✔ Selecting Ground lifts every residential level and the roof while the cutaway stays solid (4.555954ms)
+✔ Eleven residential levels and the Blender terrace in tower coordinates (373.353431ms)
+✔ Ground and basement drawing snapshots (8.258663ms)
+✔ Every Step 6 residential mesh, instance transform, UV and tint is unchanged (15.388139ms)
+✔ Terrace plan and all fifteen Blender cameras round-trip in both lighting modes (653.249484ms)
+✔ Live roof amenity polygons and fallback plan pins agree at every anchor (868.01589ms)
+✔ Day and night fallback plans retain roof voids on both sides of the lift lobby (1320.580337ms)
+✔ Unrestricted heading and tilt survive wrap, pinch and pan without snapping (15.365015ms)
+✔ Closely projected amenity pins stay separate without disturbing a distant pin (0.539325ms)
+✔ Each supplied furnished image registers with its own tower footprint and opens eight views (6.005558ms)
+✔ Both landings and lift openings connect to the passage on the drawing side (0.636901ms)
+✔ All four spatial centres land on the correct volume at every residential level (86.403148ms)
+✔ A flat returns to the selected view. New floor clicks restore the floating cutaway (6.507608ms)
+ℹ tests 85
+ℹ suites 0
+ℹ pass 85
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22601.991933
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 prepreview:offline
+> node scripts/flat-assets.mjs
+
+
+> serilingampally-tower@1.0.0 preview:offline
+> node scripts/standalone.mjs
+
+PASS offline
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> serilingampally-tower@1.0.0 prebuild
+> node scripts/flat-assets.mjs
+
+
+> serilingampally-tower@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.31
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 23.9s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    1.29 kB         105 kB
+├ ○ /_not-found                            994 B         104 kB
+└ ƒ /api/hotspots                          123 B         104 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/689-05b0d65c7f638ef6.js         47 kB
+  ├ chunks/f47977b6-93e41b46499deabe.js  54.2 kB
+  └ other shared chunks (total)          2.14 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+PASS build
+Wed Dec 30 16:48:59 UTC 2026

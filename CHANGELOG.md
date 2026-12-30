@@ -1,3 +1,126 @@
+# Step 17 · Cinematic presentation
+
+The starting point is Serilingampally-Step16-Night.zip, SHA-256 7ba7e0011d547a13b6fd9663eb2e02cf1c10aeec311609d707a10b03c20774ce. The original remains a separate recovery point. No new npm packages, hosted services, sales features or guided tour were introduced. The full file inventory is in qa/step17/changes.md.
+
+## 0 · Baseline
+
+Production and standalone builds, the original unit suite, input inventory and fixed views establish the comparison. tests/step17-compare.mjs records the selected camera, texture estimate and renderer counters. The paired screenshots use the same viewport, lens and route inputs. PERFORMANCE.md describes timing limits.
+
+## 1 · Exterior
+
+architecture/materials.ts and architecture/finishes.ts refine terracotta colour by panel and course, joints, contact shading, plaster grain, metal reflectance, timber soffits and angle-dependent glass response. The glazing uses the prefiltered environment and pane variations. The structural schedule, curtain cuts, rails and building dimensions are retained.
+
+## 2 · Site
+
+architecture/site.ts adds oblique foliage layers for steep angles, thins distant trees and layers grasses along kerbs. architecture/street.ts refines the vehicles. Asphalt, wheels and bodywork use architecture/materials.ts and architecture/finishes.ts. These are visual changes within the existing site and skyline.
+
+## 3 · Day and night
+
+scene/Environment.tsx coordinates sky, haze, sunlight, ambient light and the reflection environment over about 1.25 seconds at normal frame rates. scene/World.tsx attaches a single batched fixture mesh to the existing roof. architecture/evening.ts and data/roof-lighting.json use the coordinates of the supplied evening scene generator for festoons, lanterns and floating lights. The pool shader perturbs reflected light during active frames. The gym, deck and garden use emissive lighting. The original 15 morning and 15 night images are unchanged.
+
+## 4 · Interiors
+
+scripts/contact.mjs rasterizes the registered GLBs into eight local contact maps. data/contact.json stores origins and coverage. public/maps/contact-*.webp holds the resulting fields. scene/surfaceDetail.ts applies occlusion, timber grain, stone veins and varying surface response to the original geometry through scene/spatial.ts, scene/commonModel.ts, scene/parkingModel.ts and scene/World.tsx. An early shader compilation error exposed a read of metalness before initialization. The shader now executes after normal and metal initialization and tests/cinematic.test.ts guards that order.
+
+## 5 · Movement and selection
+
+scene/cinema.ts and scene/Camera.tsx add a skippable session reveal, short-arc interpolation, a coordinated perspective and floor lens transition and immediate controls for reduced motion. Existing per-level springs remain. scene/spatial.ts adds the warm edge, 60% peer brightness on hover and a spring to 15% peer opacity on selection. scene/Finish.tsx uses a temporary camera for calibrated terrace shots, restores the live camera and avoids drawing through an opaque photo. components/Viewer.tsx and components/PhotoViewer.tsx expose Skip intro and the gallery fade.
+
+## 6 · Interface
+
+app/globals.css refines surfaces, typography, selected states, gallery spacing and compact controls. components/Viewer.tsx uses asset counts and error recovery. components/Levels.tsx identifies demonstration availability alongside sample prices. components/ResponsiveImage.tsx and components/PhotoViewer.tsx give failed photos a retry action.
+
+## 7 · Touch and resizing
+
+components/PhotoViewer.tsx and app/globals.css add a reversible photograph-only view, short landscape layouts and more generous touch targets. scene/terraceProjection.ts and scene/spatial.ts separate close projected targets while keeping surveyed polygons. scene/Camera.tsx reserves vertical room for the lower controls on short landscape displays.
+
+## 8 · Loading and rendering
+
+scene/deckCache.ts, scene/World.tsx and components/Viewer.tsx load residential, Ground and parking model groups on first use, share those groups across subsequent visits and offer retry. scene/Selection.tsx preserves structural transforms across loads and throttles shadow work during movement. scene/lowBatches.ts and scene/staticSite.ts extend batching without changing floor ownership. scripts/standalone.mjs compresses embedded models, expands each into a reusable local URL on first access, and retains one WebP per image size where the site also provides AVIF. lib/images.ts and components/ResponsiveImage.tsx choose the corresponding offline format. The hosted site keeps both. Local files do not depend on a CDN.
+
+## 9 · Architectural checks and delivery
+
+scripts/verify17.py repeats PDF registration and marks repeated parking symbols. scripts/integrity17.py checks the archive inputs against the original ZIP. tests/cinematic.test.ts adds regression coverage. The step17-prefixed browser scripts in tests cover fixed-pose comparisons, offline orbit, spatial and fallback paths, multi-touch, terrace image switching, resize and focus mode. Some adapt earlier project checks to keep this release's evidence separate. No historic unit test was disabled. The QA ZIP contains the verification evidence. tests/step17-retry.mjs injects an invalid image to check offline recovery. tests/step17-review.mjs verifies the local comparison index, all paired image dimensions and route camera differences.
+
+## Step 17 file inventory
+
+Compared byte for byte with the original release. Generated build directories and QA evidence are excluded. No original source or asset files were removed.
+
+### Modified
+
+- `ASSUMPTIONS.md`
+- `CHANGELOG.md`
+- `README.md`
+- `app/globals.css`
+- `architecture/finishes.ts`
+- `architecture/materials.ts`
+- `architecture/site.ts`
+- `architecture/street.ts`
+- `components/Levels.tsx`
+- `components/PhotoViewer.tsx`
+- `components/ResponsiveImage.tsx`
+- `components/Viewer.tsx`
+- `lib/images.ts`
+- `scene/Camera.tsx`
+- `scene/Environment.tsx`
+- `scene/Finish.tsx`
+- `scene/Selection.tsx`
+- `scene/World.tsx`
+- `scene/commonModel.ts`
+- `scene/lowBatches.ts`
+- `scene/parkingModel.ts`
+- `scene/spatial.ts`
+- `scene/staticSite.ts`
+- `scene/terraceProjection.ts`
+- `scripts/standalone.mjs`
+
+### Added
+
+- `PERFORMANCE.md`
+- `architecture/evening.ts`
+- `data/contact.json`
+- `data/roof-lighting.json`
+- `public/maps/contact-A1.webp`
+- `public/maps/contact-A2.webp`
+- `public/maps/contact-A3.webp`
+- `public/maps/contact-A4.webp`
+- `public/maps/contact-basement-2.webp`
+- `public/maps/contact-basement.webp`
+- `public/maps/contact-ground.webp`
+- `public/maps/contact-roof.webp`
+- `scene/cinema.ts`
+- `scene/deckCache.ts`
+- `scene/surfaceDetail.ts`
+- `scripts/contact.mjs`
+- `scripts/integrity17.py`
+- `scripts/verify17.py`
+- `tests/cinematic.test.ts`
+- `tests/step17-compare.mjs`
+- `tests/step17-journey.mjs`
+- `tests/step17-keys.mjs`
+- `tests/step17-retry.mjs`
+- `tests/step17-review.mjs`
+- `tests/step17-sizes.mjs`
+- `tests/step17-smoke.mjs`
+- `tests/step17-startup.mjs`
+- `tests/step17-step12-fallback.mjs`
+- `tests/step17-step12.mjs`
+- `tests/step17-step13-touch.mjs`
+- `tests/step17-step15-night.mjs`
+- `tests/step17-step15.mjs`
+
+
+---
+
+# Serilingampally · Step 16
+
+## Terrace at night · 30 December 2026
+
+- Rendered the 15 matched cameras of the Terrace B night scene. Added party guests, lanterns, string lights and floating pool lights. Included a separate editable scene and a reproducible [render workflow](scripts/evening/README.md).
+- Connected every terrace photo and thumbnail to the building lighting control. The photo viewer can switch Day and Night at the current camera without leaving the gallery or resetting zoom.
+- Kept the morning originals, level selector, live roof, 11 hotspots, fallback plans and all other galleries. The plan remains the first slot.
+- Extended the terrace unit, asset, desktop and touch checks to exercise both complete camera sets. See [all changed paths](qa/step16/changes.md) and [verification](qa/step16/README.md).
+
 # Serilingampally · Step 15
 
 ## Terrace B and morning gallery · 29 December 2026

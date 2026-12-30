@@ -1,0 +1,434 @@
+{
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "arrival": {
+    "frame": 23,
+    "calls": 231,
+    "triangles": 676600,
+    "points": 0,
+    "lines": 0,
+    "geometries": 52,
+    "textures": 27,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": null,
+    "pos": [
+      -57.753124112596105,
+      106.25038720741603,
+      100.03134525884771
+    ],
+    "fov": 31.815103861051682
+  },
+  "load": {
+    "lcp": 2872,
+    "readyAt": 102628.20000000001,
+    "resources": 9752360,
+    "frame": 23,
+    "quality": "low"
+  },
+  "captureMs": [
+    14070.900000000023,
+    18515.70000000001,
+    14482.600000000035,
+    12897.5,
+    10900.599999999977
+  ],
+  "orbitFrames": [
+    15606.599999999977,
+    13487.600000000093,
+    12253.699999999953,
+    12567.699999999953,
+    11248.300000000047,
+    22305
+  ],
+  "orbitCalls": [
+    231,
+    230,
+    231,
+    231,
+    231,
+    231,
+    232
+  ],
+  "level-7": {
+    "frame": 43,
+    "calls": 219,
+    "triangles": 1270500,
+    "points": 0,
+    "lines": 0,
+    "geometries": 64,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 7,
+    "pos": [
+      -7.966795717366539e-15,
+      91.27382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "hover-A1": {
+    "frame": 44,
+    "calls": 220,
+    "triangles": 1270508,
+    "points": 0,
+    "lines": 0,
+    "geometries": 65,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 7,
+    "pos": [
+      -7.966795717366539e-15,
+      91.27382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "A1": {
+    "frame": 47,
+    "calls": 194,
+    "triangles": 963035,
+    "points": 0,
+    "lines": 0,
+    "geometries": 71,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 7,
+    "pos": [
+      9.18242564102564,
+      52.36295090390226,
+      -40.41251372441508
+    ],
+    "fov": 31.815103861051682
+  },
+  "hover-A2": {
+    "frame": 51,
+    "calls": 220,
+    "triangles": 1270508,
+    "points": 0,
+    "lines": 0,
+    "geometries": 72,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 7,
+    "pos": [
+      -7.966795717366539e-15,
+      91.27382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "A2": {
+    "frame": 54,
+    "calls": 203,
+    "triangles": 1143646,
+    "points": 0,
+    "lines": 0,
+    "geometries": 74,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 7,
+    "pos": [
+      9.18242564102564,
+      52.36295090390226,
+      -11.793877826979173
+    ],
+    "fov": 31.815103861051682
+  },
+  "hover-A3": {
+    "frame": 58,
+    "calls": 220,
+    "triangles": 1270508,
+    "points": 0,
+    "lines": 0,
+    "geometries": 75,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 7,
+    "pos": [
+      -7.966795717366539e-15,
+      91.27382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "A3": {
+    "frame": 61,
+    "calls": 199,
+    "triangles": 1111926,
+    "points": 0,
+    "lines": 0,
+    "geometries": 75,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 7,
+    "pos": [
+      -9.182425641025647,
+      53.96298679787391,
+      -12.757773977361072
+    ],
+    "fov": 31.815103861051682
+  },
+  "hover-A4": {
+    "frame": 65,
+    "calls": 220,
+    "triangles": 1270508,
+    "points": 0,
+    "lines": 0,
+    "geometries": 76,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 7,
+    "pos": [
+      -7.966795717366539e-15,
+      91.27382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "A4": {
+    "frame": 68,
+    "calls": 194,
+    "triangles": 984675,
+    "points": 0,
+    "lines": 0,
+    "geometries": 78,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 7,
+    "pos": [
+      -9.182425641025647,
+      52.36295090390226,
+      -40.41251372441508
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-1": {
+    "frame": 74,
+    "calls": 187,
+    "triangles": 1261448,
+    "points": 0,
+    "lines": 0,
+    "geometries": 79,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 1,
+    "pos": [
+      -7.966795717366539e-15,
+      72.01382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-11": {
+    "frame": 77,
+    "calls": 230,
+    "triangles": 1317183,
+    "points": 0,
+    "lines": 0,
+    "geometries": 80,
+    "textures": 31,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 11,
+    "pos": [
+      -7.966795717366539e-15,
+      104.11382386916237,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-ground": {
+    "frame": 81,
+    "calls": 185,
+    "triangles": 352546,
+    "points": 0,
+    "lines": 0,
+    "geometries": 101,
+    "textures": 32,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": "ground",
+    "pos": [
+      -1.1170833125437864e-14,
+      91.86677477306465,
+      -91.21677477306463
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-basement": {
+    "frame": 85,
+    "calls": 148,
+    "triangles": 616679,
+    "points": 0,
+    "lines": 0,
+    "geometries": 101,
+    "textures": 33,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": "basement",
+    "pos": [
+      -8.91934737922558e-15,
+      73.4819984622144,
+      -72.83199846221439
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-basement-2": {
+    "frame": 88,
+    "calls": 146,
+    "triangles": 570857,
+    "points": 0,
+    "lines": 0,
+    "geometries": 102,
+    "textures": 34,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": "basement-2",
+    "pos": [
+      -8.91934737922558e-15,
+      73.4819984622144,
+      -72.83199846221439
+    ],
+    "fov": 31.815103861051682
+  },
+  "level-terrace": {
+    "frame": 91,
+    "calls": 232,
+    "triangles": 676696,
+    "points": 0,
+    "lines": 0,
+    "geometries": 102,
+    "textures": 34,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": "terrace",
+    "pos": [
+      -7.966795717366539e-15,
+      107.42382386916238,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "terrace-night": {
+    "frame": 92,
+    "calls": 233,
+    "triangles": 687612,
+    "points": 0,
+    "lines": 0,
+    "geometries": 103,
+    "textures": 34,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": "terrace",
+    "pos": [
+      -7.966795717366539e-15,
+      107.42382386916238,
+      -65.05382386916237
+    ],
+    "fov": 31.815103861051682
+  },
+  "tower-night": {
+    "frame": 95,
+    "calls": 232,
+    "triangles": 687516,
+    "points": 0,
+    "lines": 0,
+    "geometries": 103,
+    "textures": 34,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": null,
+    "pos": [
+      -57.75312411259614,
+      106.25038720741603,
+      100.03134525884768
+    ],
+    "fov": 31.815103861051682
+  },
+  "phone": {
+    "frame": 97,
+    "calls": 232,
+    "triangles": 676696,
+    "points": 0,
+    "lines": 0,
+    "geometries": 103,
+    "textures": 34,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": null,
+    "pos": [
+      -57.75312411259614,
+      106.25038720741603,
+      100.03134525884768
+    ],
+    "fov": 54.69786511354351
+  },
+  "phone-7": {
+    "frame": 100,
+    "calls": 229,
+    "triangles": 1317107,
+    "points": 0,
+    "lines": 0,
+    "geometries": 107,
+    "textures": 34,
+    "textureMiB": 33.6,
+    "jsHeap": 68000000,
+    "level": 7,
+    "pos": [
+      -7.880200111742989e-15,
+      90.56671708797583,
+      -64.34671708797582
+    ],
+    "fov": 54.69786511354351
+  },
+  "idle": [
+    {
+      "frame": 100,
+      "geometries": 107,
+      "textures": 34,
+      "programs": 86,
+      "heap": 68000000
+    },
+    {
+      "frame": 100,
+      "geometries": 107,
+      "textures": 34,
+      "programs": 86,
+      "heap": 68000000
+    }
+  ],
+  "revisits": [
+    {
+      "frame": 106,
+      "geometries": 107,
+      "textures": 34,
+      "programs": 86,
+      "heap": 68000000
+    },
+    {
+      "frame": 112,
+      "geometries": 107,
+      "textures": 34,
+      "programs": 86,
+      "heap": 68000000
+    },
+    {
+      "frame": 118,
+      "geometries": 107,
+      "textures": 34,
+      "programs": 86,
+      "heap": 68000000
+    }
+  ]
+}

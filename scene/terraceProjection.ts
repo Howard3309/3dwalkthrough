@@ -30,7 +30,7 @@ export function positionTerrace(camera: T.Camera, w: number, h: number, base: nu
     positions.some((p, i) =>
       positions.slice(i + 1).some((q) => Math.abs(p.x - q.x) < 133 && Math.abs(p.y - q.y) < 40),
     );
-  spaceRoofPins(positions);
+  spaceRoofPins(positions,w<960?42:36);
   for (const [i, spot] of terraceSpots.entries()) {
     const pin = document.getElementById("terrace-" + spot.pin);
     if (!pin) continue;
@@ -43,8 +43,8 @@ export function positionTerrace(camera: T.Camera, w: number, h: number, base: nu
 
 // Only move the labels when their projected circles overlap. Keep the actual
 // deck footprints and the camera registration untouched throughout the orbit.
-export function spaceRoofPins(points: { x: number; y: number }[]) {
-  for (let pass = 0; pass < 10; pass++) {
+export function spaceRoofPins(points: { x: number; y: number }[],spacing=36) {
+  for (let pass = 0; pass < 24; pass++) {
     let changed = false;
     for (let i = 0; i < points.length; i++)
       for (let j = i + 1; j < points.length; j++) {
@@ -53,8 +53,8 @@ export function spaceRoofPins(points: { x: number; y: number }[]) {
         const dx = b.x - a.x,
           dy = b.y - a.y;
         const distance = Math.hypot(dx, dy);
-        if (distance >= 36) continue;
-        const move = (36.5 - distance) / 2;
+        if (distance >= spacing) continue;
+        const move = (spacing+.5 - distance) / 2;
         const x = distance ? (move * dx) / distance : 0;
         const y = distance ? (move * dy) / distance : move;
         a.x -= x;

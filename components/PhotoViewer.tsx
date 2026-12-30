@@ -2,7 +2,7 @@ import { terraceViews } from "@/data/terrace";
 import { levelLabel, type Basement } from "@/data/levels";
 import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
+import { Maximize2, Minimize2, ArrowLeft, ChevronLeft, ChevronRight, Minus, Moon, Plus, Sun } from "lucide-react";
 import type { Shot } from "@/data/flats/media";
 import { asset } from "@/lib/asset";
 import { time, transition } from "@/lib/motion";
@@ -27,7 +27,10 @@ export function PhotoViewer({
   level: number | "ground" | Basement | "terrace";
 }) {
   const reduced = useReducedMotion();
+  const [focus,setFocus]=useState(false);
   const current = shots[index];
+  const [failure,setFailure]=useState("");
+  const [attempt,retry]=useState(0);
   const night = useViewer((s) => s.night);
   const [zoom, setZoom] = useState(initial);
   const gesture = useRef({
@@ -113,11 +116,11 @@ export function PhotoViewer({
       role="dialog"
       aria-modal="true"
       aria-label={level === "terrace" ? "Terrace photos" : "Interior photos"}
-      className="photo-viewer"
+      className="photo-viewer" data-focus={focus}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={transition(time.quick)}
+      transition={transition(reduced?0:time.fade)}
     >
       <div className="photo-bar">
         <button className="return-btn" ref={close} onClick={() => dispatch({ type: "back" })}>
@@ -130,14 +133,13 @@ export function PhotoViewer({
                 ? "Back to zone"
                 : "Back to plan"}
         </button>
-        {level === "terrace" && index > 0 ? (
-          <span className="zone-caption">Terrace · Morning</span>
-        ) : level === "terrace" ? (
+        {level === "terrace" ? (
           <button
             className="terrace-light"
             aria-label={night ? "Switch terrace to day" : "Switch terrace to night"}
             onClick={() => useViewer.getState().setNight(!night)}
           >
+            {night ? <Sun aria-hidden size={15} /> : <Moon aria-hidden size={15} />}
             {night ? "Day" : "Night"}
           </button>
         ) : typeof level !== "number" ? (
@@ -158,6 +160,14 @@ export function PhotoViewer({
         </div>
       </div>
       <div className="photo-frame">
+        <button aria-label={focus?"Show gallery controls":"Maximize photograph"} aria-pressed={focus}
+          className="focus-photo" onClick={()=>setFocus(!focus)}>
+          {focus?<Minimize2 size={18}/>:<Maximize2 size={18}/>}
+        </button>
+        {failure===current.src&&<div className="photo-retry" role="alert">
+          This photograph could not load.
+          <button onClick={()=>{setFailure("");retry(v=>v+1)}}>Retry</button>
+        </div>}
         <div
           className="photo-area"
           ref={area}
@@ -171,7 +181,7 @@ export function PhotoViewer({
           <AnimatePresence initial={false}>
             <motion.div
               className="photo-surface"
-              key={current.id}
+              key={current.id+"-"+attempt}
               layoutId={reduced ? undefined : source + current.id}
               transition={transition(time.photo)}
               initial={{ opacity: 0 }}
@@ -187,13 +197,14 @@ export function PhotoViewer({
                   <picture className="adaptive-image">
                     <img
                       data-loaded="true"
+                      onError={()=>setFailure(current.src)}
                       draggable={false}
-                      alt={terraceViews[index].alt}
+                      alt={terraceViews[index].alt + (night ? " at night" : " in the morning")}
                       src={asset(current.src)}
                     />
                   </picture>
                 ) : (
-                  <ResponsiveImage src={current.src} alt={current.title} zoom={zoom.scale} />
+                  <ResponsiveImage onError={()=>setFailure(current.src)} src={current.src} alt={current.title} zoom={zoom.scale} />
                 )}
               </div>
             </motion.div>
@@ -219,7 +230,7 @@ export function PhotoViewer({
       <div className="photo-strip" ref={strip}>
         {shots.map((shot, i) => (
           <button
-            key={shot.id}
+            key={level === "terrace" ? terraceViews[i].id : shot.id}
             onClick={() => show(i)}
             aria-current={index === i}
             aria-label={

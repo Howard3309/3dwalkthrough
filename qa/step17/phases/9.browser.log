@@ -1,0 +1,85 @@
+   ▲ Next.js 15.5.31
+   - Local:        http://127.0.0.1:4174
+   - Network:      http://127.0.0.1:4174
+
+ ✓ Starting...
+ ✓ Ready in 3.2s
+arrival 231 676600
+{
+  lcp: 2872,
+  readyAt: 102628.20000000001,
+  resources: 9752360,
+  frame: 23,
+  quality: 'low'
+}
+north 14070.900000000023
+west 18515.70000000001
+south 14482.600000000035
+east 12897.5
+entrance 10900.599999999977
+Orbit [
+  15606.599999999977,
+  13487.600000000093,
+  12253.699999999953,
+  12567.699999999953,
+  11248.300000000047,
+  22305
+]
+level-7 219 1270500
+hover-A1 220 1270508
+A1 194 963035
+hover-A2 220 1270508
+A2 203 1143646
+hover-A3 220 1270508
+A3 199 1111926
+hover-A4 220 1270508
+A4 194 984675
+level-1 187 1261448
+level-11 230 1317183
+level-ground 185 352546
+level-basement 148 616679
+level-basement-2 146 570857
+level-terrace 232 676696
+terrace-night 233 687612
+tower-night 232 687516
+phone 232 676696
+phone-7 229 1317107
+Idle [
+  {
+    frame: 100,
+    geometries: 107,
+    textures: 34,
+    programs: 86,
+    heap: 68000000
+  },
+  {
+    frame: 100,
+    geometries: 107,
+    textures: 34,
+    programs: 86,
+    heap: 68000000
+  }
+]
+Revisit resources [
+  {
+    frame: 106,
+    geometries: 107,
+    textures: 34,
+    programs: 86,
+    heap: 68000000
+  },
+  {
+    frame: 112,
+    geometries: 107,
+    textures: 34,
+    programs: 86,
+    heap: 68000000
+  },
+  {
+    frame: 118,
+    geometries: 107,
+    textures: 34,
+    programs: 86,
+    heap: 68000000
+  }
+]

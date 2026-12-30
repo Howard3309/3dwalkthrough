@@ -34,10 +34,11 @@ export const groundGallery = [
   ...siteShots.slice(3),
 ];
 function terraceGallery(mode: "day" | "night"): Shot[] {
+  const series = mode === "day" ? "morning" : "night";
   return terraceViews.map(({ id, title }, index) => {
-    const base = index ? "/terrace/morning/B_" + id + "_morning" : "/terrace/" + mode + "/north-up";
+    const base = index ? "/terrace/" + series + "/B_" + id + "_" + series : "/terrace/" + mode + "/north-up";
     return {
-      id: "terrace-" + (index ? "morning" : mode) + "-" + id,
+      id: "terrace-" + (index ? series : mode) + "-" + id,
       title,
       room: "Terrace",
       src: base + ".webp",

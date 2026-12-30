@@ -1,0 +1,12 @@
+{
+  pos: [ -7.966795717366539e-15, 107.42382386916238, -65.05382386916237 ],
+  calls: 246,
+  route: { step: 'level', level: 'terrace' }
+}
+{
+  pos: [ -14.196671462936584, 107.42382386916238, -63.485860783118014 ],
+  calls: 246,
+  route: { step: 'level', level: 'terrace' }
+}
+PASS offline + rotation
+[]

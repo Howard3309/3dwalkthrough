@@ -57,6 +57,11 @@ export function masonry(material: Standard, clay: boolean) {
           `
         #include <map_fragment>
         float grain = sampledDiffuseColor.g;
+        float pore=texture2D(map,vMapUv*5.2).g-.22;
+        diffuseColor.rgb*=1.+.15*pore;
+        ${clay ? `vec2 seam=abs(fract(vMapUv * vec2(4.,12.))-.5);
+        float joint=max(seam.x,seam.y);
+        diffuseColor.rgb*=1.-.21*smoothstep(.464,.497,joint)*(1.-smoothstep(.05,.25,fwidth(joint)));` : ""}
         float base = 1. - smoothstep(.19,.62,vPanel.x);
         float soffit = smoothstep(1.68,2.61,vPanel.x)*(1.-smoothstep(2.61,2.85,vPanel.x));
         float side = 1. - smoothstep(.12,.9,vPanel.w);
@@ -64,7 +69,7 @@ export function masonry(material: Standard, clay: boolean) {
         float kilning = vPanel.y-.5;
         diffuseColor.rgb *= 1. + kilning * ${clay ? "vec3(.108,.133,.165)" : "vec3(.045,.04,.032)"};
         diffuseColor.rgb *= 1. - stain * ${clay ? ".115" : ".49"} * (1.16 - .39*grain);
-        diffuseColor.rgb *= 1. - .072 * side * smoothstep(.38,.5,abs(vPanel.z));
+        diffuseColor.rgb *= 1. - .115 * side * smoothstep(.38,.5,abs(vPanel.z));
       `,
         )
         // Opaque mineral surfaces get their diffuse sky and ground bounce from
@@ -74,24 +79,34 @@ export function masonry(material: Standard, clay: boolean) {
           "#include <roughnessmap_fragment>",
           `
         #include <roughnessmap_fragment>
-        roughnessFactor = clamp(roughnessFactor + .105*kilning + .35*(${clay ? ".19" : ".89"}-grain) + stain*.06,.58,.98);
+        roughnessFactor = clamp(roughnessFactor + .14*kilning+.09*pore + .35*(${clay ? ".19" : ".89"}-grain) + stain*.06,.58,.98);
       `,
         );
   };
 }
 
 export function glazingShader(shader: Shader) {
+  const varying="varying float vCurtain;\n";
+  shader.vertexShader=varying+shader.vertexShader.replace("#include <begin_vertex>",`
+    #include <begin_vertex>
+    vec3 centre=modelMatrix[3].xyz;
+    #ifdef USE_INSTANCING
+      centre += instanceMatrix[3].xyz;
+    #endif
+    vCurtain=fract(dot(centre.xz,vec2(.371,.258))+.617*floor((centre.y+.3)/3.21));
+  `);
+  shader.fragmentShader=varying+shader.fragmentShader;
   // One opaque draw. Reuse Three's filtered environment lookup and Schlick
   // specular term, attenuating the dark interior at grazing angles.
   shader.fragmentShader = shader.fragmentShader.replace(
     "#include <opaque_fragment>",
     `
     float graze = pow(1. - clamp(dot(normal,normalize(vViewPosition)),0.,1.), 5.);
-    vec3 reflection = totalSpecular * vec3(1.72,1.85,1.94);
+    vec3 reflection = totalSpecular * vec3(1.68,1.74,1.77);
     // Sun glints on glass stay outside bloom even in the occupied bank.
     reflection *= min(1.,1.26/max(.001,dot(reflection,vec3(.2126,.7152,.0722))));
     outgoingLight = reflection
-      + (totalDiffuse * vec3(.46,.56,.65) + totalEmissiveRadiance) * (1. - .78*graze);
+      + (totalDiffuse * vec3(.55,.605,.625)*(.83+.33*vCurtain) + totalEmissiveRadiance*(.62+.65*vCurtain)) * (1. - .74*graze) + graze*vec3(.045,.065,.082);
     #include <opaque_fragment>
   `,
   );
@@ -113,8 +128,12 @@ export function roadShader(shader: Shader) {
       "#include <roughnessmap_fragment>",
       `
     #include <roughnessmap_fragment>
+    vec2 tracks=abs(fract(vRoad/8.)-.5);
+    float tyre=1.-smoothstep(.008,.055,abs(min(tracks.x,tracks.y)-.14));
+    float grit=texture2D(map,vMapUv*3.5).r;
+    diffuseColor.rgb=(diffuseColor.rgb*1.18+vec3(.013,.012,.010))*(1.-.073*tyre+grit*.73);
     float wetness = texture2D(map, vMapUv*.173).g;
-    roughnessFactor = clamp(.135 + 4.5*wetness + 1.4*sampledDiffuseColor.g,.16,.51);
+    roughnessFactor = clamp(.38+3.4*wetness+grit,.4,.78);
   `,
     )
     .replace(
@@ -166,7 +185,7 @@ export function meadowShader(detail: T.Texture) {
       #include <map_fragment>
       vec3 blade = texture2D(blades, vMapUv*13.2).rgb;
       float patches = texture2D(map, mat2(.35,.17,-.17,.35) * vMapUv).g;
-      diffuseColor.rgb *= vec3(.77,.78,.74) + patches*1.43;
+      diffuseColor.rgb *= vec3(.79,.76,.69)+patches*1.37+vec3(.036,.049,.022)*sin(13.2*vMapUv.x+2.8*vMapUv.y);
       diffuseColor.rgb *= mix(vec3(1.), clamp(blade*vec3(5.6,4.1,15.),.46,1.6),1.-smoothstep(20.,92.,length(vViewPosition)));
     `,
       );
@@ -194,6 +213,8 @@ export function foliage(material: T.MeshLambertMaterial, clock: T.IUniform<numbe
       mvPosition.xyz+=mat3(viewMatrix)*offset;
       gl_Position=projectionMatrix*mvPosition;
       vLeaf=vec2(weight,fract(sin(phase)*23.14));
+      ${palm ? "" : `if(abs(instanceMatrix[2].y)>.6 && distance(cameraPosition.xz,centre)>149.+36.*vLeaf.y)
+        gl_Position=vec4(2.,2.,2.,1.);`}
       ${
         palm
           ? ""

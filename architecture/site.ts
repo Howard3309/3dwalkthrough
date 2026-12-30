@@ -334,6 +334,12 @@ function gardens(b: Batch, m: Surfaces) {
         0xffffff,
         near,
       );
+    // Oblique crown layers retain the tree silhouettes on steep orbits.
+    for(let j=0;j<(near?4:2);j++){
+      const a=angle+j*1.57;
+      b.add("Tree line",g.plane,mat,[x+h*.115*Math.sin(a),h*(.59+.054*j),z+.15*h*Math.cos(a)],
+        [h*.73,h*.72,1],[-1.02,a,.16*j],j%2?0xdfedb7:0xfff4cf,near);
+    }
     if (near)
       b.add(
         "Root shadows",
@@ -398,6 +404,12 @@ export function buildSite(g: ShapeLibrary, m: Surfaces) {
   gate.name = "North gateway";
   b.root.add(gate);
   gardens(b, m);
+  // Low foliage outside the approach and clear of the gate.
+  for(const side of signs)for(let i=0;i<80;i++){
+    const z=south+1+(front(side*X)-south-2)*i/80;
+    b.add("Kerb grasses",g.plane,m.trees[i%3],[side*(X+.36),.3,z],
+      [.76,.62+.14*Math.sin(i*2),1],[-.48,i*.61,0],i%2?0xefffac:0xfce489,false);
+  }
   streetContext(b, m);
   const site = b.finish();
   site.updateMatrixWorld(true);

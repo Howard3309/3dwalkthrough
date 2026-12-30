@@ -1,0 +1,9 @@
+Warning: File written by newer Blender binary (405.92), expect loss of data!
+incoming/terrace_B_low_planting.blend 2017 meshes 15 matched cameras
+incoming/terrace-evening/Terrace-Evening.blend 2043 meshes 15 matched cameras
+Verified 8 new guest groups, 2 packed textures and 15 camera transforms. Original mesh counts, slots, visibility and placement match.
+Blender 4.3.2
+Read blend: "/workspace/scratch/29c56b7fdfb6/step16/incoming/terrace_B_low_planting.blend"
+Read blend: "/workspace/scratch/29c56b7fdfb6/step16/incoming/terrace-evening/Terrace-Evening.blend"
+
+Blender quit

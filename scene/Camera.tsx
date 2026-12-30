@@ -1,3 +1,4 @@
+import {blendPose,progress} from "./cinema";
 import { renderFit } from "./renderFit";
 import { isCut, scenePose } from "./dollhouse";
 import { useFrame, useThree } from "@react-three/fiber";
@@ -26,6 +27,13 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
   const controls = useRef<Controls>(null!);
   const { invalidate, size, gl, get } = useThree();
   const camera = useThree((s) => s.camera) as T.PerspectiveCamera;
+  const approach=useRef<{from:Pose;start:number;ms:number;lens:T.Matrix4}|null>(null);
+  const intro=useRef(false);
+  function hideIntro(){
+    intro.current=false;
+    const el=document.getElementById("skip-reveal");
+    if(el)el.hidden=true;
+  }
   const photoControls = useRef(false);
   const roomOffset = useRef(false);
   const shift = useMemo(() => new T.Vector3(), []);
@@ -69,6 +77,7 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
   useEffect(() => {
     const c = controls.current;
     const start = () => {
+      hideIntro(); approach.current=null;
       fly.current = null;
       moving.current = true;
     };
@@ -106,7 +115,9 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
       r: c.getDistance(),
       y: c.target.y,
     });
-    function transition(destination: Pose) {
+    function transition(destination: Pose,ms=0) {
+      hideIntro();
+      approach.current=ms&&!reduced()?{from:{...pose(),x:c.target.x,z:c.target.z},lens:camera.projectionMatrix.clone(),start:performance.now(),ms}:null;
       first.current = !fly.current;
       fly.current = destination;
       moving.current = true;
@@ -120,6 +131,22 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
           selectedPose(selected, camera.aspect, c.getAzimuthalAngle()),
       );
     }
+    const skip=document.getElementById("skip-reveal");
+    const finishIntro=()=>{if(intro.current)transition({...initial})};
+    if(selected===null&&!new URLSearchParams(location.search).has("inspect")&&!reduced()&&skip)try{
+      if(!sessionStorage.getItem("reveal17")){
+        sessionStorage.setItem("reveal17","1");
+        camera.position.setFromSphericalCoords(Math.min(maxDistance,initial.r*1.06),initial.p-.11,initial.a-.36).add(c.target);
+        c.update();
+        transition({...initial},2050);
+        intro.current=true;
+        skip.hidden=false;
+      }
+    }catch{/* Private browsing can disable storage. */}
+    const cancel=(e:Event)=>{if(intro.current&&e.target!==skip){start();end();}};
+    window.addEventListener("keydown",cancel,true);
+    window.addEventListener("pointerdown",cancel,true);
+    skip?.addEventListener("click",finishIntro);
     const unsubscribe = useViewer.subscribe((next, last) => {
       const { action, route } = next,
         selectedFloor = currentLevel(next);
@@ -130,16 +157,17 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
         invalidate();
       if (selectedFloor !== currentLevel(last) || next.selectedFlat !== last.selectedFlat) {
         if (selectedFloor === null) {
-          transition(before.current ?? { ...initial });
+          transition(before.current ?? { ...initial },1050);
           before.current = null;
         } else {
           if (currentLevel(last) === null) before.current = pose();
           transition(
             scenePose(selectedFloor, next.selectedFlat, camera.aspect) ??
-              selectedPose(selectedFloor, camera.aspect, c.getAzimuthalAngle()),
+              selectedPose(selectedFloor, camera.aspect, c.getAzimuthalAngle()), next.selectedFlat?880:1120,
           );
         }
       }
+      if(next.photo!==last.photo&&photoOverview(next)&&next.selectedFloor===last.selectedFloor&&!next.selectedFlat&&!last.selectedFlat)approach.current=null;
       if (next.photo !== last.photo || photoOverview(next) !== photoOverview(last)) invalidate();
       if (!action || last.action === action) return;
       const now = { x: c.target.x, z: c.target.z, ...(fly.current ?? pose()) };
@@ -148,7 +176,7 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
           if (selectedFloor === null) return;
           transition(
             scenePose(selectedFloor, next.selectedFlat, camera.aspect) ??
-              selectedPose(selectedFloor, camera.aspect, c.getAzimuthalAngle()),
+              selectedPose(selectedFloor, camera.aspect, c.getAzimuthalAngle()), next.selectedFlat?880:1120,
           );
           return;
         case "closer":
@@ -186,6 +214,10 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
       c.removeEventListener("start", start);
       c.removeEventListener("end", end);
       c.removeEventListener("change", change);
+      window.removeEventListener("keydown",cancel,true);
+      window.removeEventListener("pointerdown",cancel,true);
+      skip?.removeEventListener("click",finishIntro);
+      hideIntro();
       unsubscribe();
       clearTimeout(restore.current);
     };
@@ -210,9 +242,12 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
       c.minPolarAngle = 0;
       c.maxPolarAngle = Math.PI / 2;
       c.minDistance = minDistance;
-      c.target.set(0, pose.y, 0);
-      camera.position.setFromSphericalCoords(pose.r, pose.p, pose.a).add(c.target);
+      const f=approach.current;
+      const at=f?blendPose(f.from,pose,progress(f)):pose;
+      c.target.set(at.x??0,at.y,at.z??0);
+      camera.position.setFromSphericalCoords(at.r,at.p,at.a).add(c.target);
       c.update();
+      if(f&&progress(f)<1){ moving.current=true;invalidate();return; }
       if (needle.current) needle.current.style.transform = "rotate(" + pose.a + "rad)";
       if (fly.current || flight.current) scheduleRestore.current();
       flight.current = null;
@@ -290,6 +325,16 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
     const tween = fly.current;
     if (tween) {
       moving.current = true;
+      const f=approach.current;
+      if(f){
+        const t=progress(f), at=blendPose(f.from,tween,t);
+        c.target.set(at.x??0,at.y,at.z??0);
+        camera.position.setFromSphericalCoords(at.r,at.p,at.a).add(c.target);
+        c.update();
+        if(t>=1){hideIntro();fly.current=null;scheduleRestore.current()}
+        invalidate();
+        return;
+      }
       tween.r = Math.max(tween.r, c.minDistance);
       const d = c.getDistance(),
         a = c.getAzimuthalAngle(),
@@ -332,6 +377,13 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
       roomOffset.current=true;
       return;
     }
+    if(liveRoof(state)&&size.height<=584){
+      const w=size.width,h=size.height;
+      camera.zoom=Math.max(.62,1-135/h);
+      camera.setViewOffset(w,h,0,50,w,h);
+      roomOffset.current=true;
+      return;
+    }
     if(roomOffset.current){
       camera.clearViewOffset();
       roomOffset.current=false;
@@ -351,6 +403,20 @@ export function Camera({ moving, mobile }: { moving: RefObject<boolean>; mobile:
       camera.updateProjectionMatrix();
     }
   }, -0.4);
+  // Match clip-space scale at the focus plane before interpolating
+  // between the architectural lens and the orbit perspective.
+  useFrame(()=>{
+    const f=approach.current;
+    if(!f||!controls.current)return;
+    if(!photoOverview(useViewer.getState())) camera.updateProjectionMatrix();
+    const t=progress(f);
+    if(t>=1){approach.current=null;return}
+    const a=f.lens.elements,b=camera.projectionMatrix.elements,r=controls.current.getDistance();
+    const scale=(b[15]-b[11]*r)/(a[15]-a[11]*r);
+    for(let i=0;i<16;i++) b[i]=T.MathUtils.lerp(a[i]*scale,b[i],t);
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    invalidate();
+  },-.35);
   // Sample after OrbitControls has reported the change for this frame.
   // Ignore the first delta after sleep, then respond quickly to overload.
   useFrame((_, dt) => {

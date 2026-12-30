@@ -1,3 +1,4 @@
+import { reduced } from "@/lib/motion";
 import { roof, finCrown } from "@/data/project";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
@@ -119,15 +120,15 @@ export function Environment({ materials, shadowSize }: { materials: Surfaces; sh
   }, [night, invalidate]);
   useFrame((_, dt) => {
     const dest = night ? 1 : 0;
-    const a = Math.sign(dest - t.current) * Math.min(Math.abs(dest - t.current), Math.min(0.25, dt) * 1.64);
+    const a = Math.sign(dest - t.current) * Math.min(Math.abs(dest - t.current), reduced()?1:Math.min(0.15,dt)*.8);
     const v = (t.current += a),
       k = v * v * (3 - 2 * v);
     if (v !== dest) invalidate();
     if (!sun.current || !fill.current || !sky.current || applied.current === k) return;
     applied.current = k;
     sun.current.color.copy(honey).lerp(moon, k);
-    sun.current.intensity = 2.81 - 2.43 * k;
-    fill.current.intensity = 1.08 - 0.66 * k;
+    sun.current.intensity = 2.63 - 2.31 * k;
+    fill.current.intensity = 1.14 - 0.72 * k;
     fill.current.color.copy(skyLight).lerp(nightSky, k);
     fill.current.groundColor.copy(bounce).lerp(nightBounce, k);
     // The lower hemisphere provides soft warm bounce below the balconies.
@@ -142,7 +143,7 @@ export function Environment({ materials, shadowSize }: { materials: Surfaces; sh
       <hemisphereLight ref={fill} />
       <directionalLight
         ref={sun}
-        position={[62, 49, 81]}
+        position={[62, 44, 81]}
         target={target}
         castShadow
         shadow-mapSize={[shadowSize, shadowSize]}

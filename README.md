@@ -1,4 +1,35 @@
-# Serilingampally · Step 15 · Terrace B
+# Serilingampally · Step 17
+
+Open the supplied offline HTML in a current desktop browser. For the live tower and interior models, enable WebGL 2. Drag to orbit. Use the wheel or pinch to zoom and two fingers to pan. Select a level, a flat or amenity, then a room. Use the expand control on a photograph for an unobstructed view. Esc or Back returns one step. Full plan keeps the drawings accessible. Skip intro cancels the first arrival move.
+
+## Run from source
+
+Use Node 24 with npm and the supplied lockfile. Start with `npm ci`. Run `npm run typecheck`, `npm test`, `npm run build` and `npm start` for the production server. `npm run preview:offline` writes preview/Serilingampally.html. The delivered HTML is a renamed copy. Neither build needs a new runtime service.
+
+Set BROWSER_PATH to a Chromium executable. The Playwright checks assume a fresh page and a generated preview. For convenience, the project ZIP includes the Step 17 test records. The separate QA ZIP contains the screenshots and full evidence. Run from the source root.
+
+```bash
+mkdir -p qa/step17/browser qa/step17/phases
+node tests/step17-journey.mjs
+node tests/step17-keys.mjs
+node tests/step17-retry.mjs
+node tests/step17-step15-night.mjs
+FALLBACK=1 node tests/step17-step15.mjs
+node tests/step17-step12-fallback.mjs
+node tests/step17-sizes.mjs
+node tests/step17-smoke.mjs 7
+node tests/step17-compare.mjs after http://127.0.0.1:3000/
+```
+
+To retest the offline comparison viewer, copy the QA archive’s qa/step17/ folder into the matching project folder and run `node tests/step17-review.mjs` before regenerating captures. This records the camera comparison in poses.json.
+
+The production capture script requires a running production server. The phase smoke script accepts a phase number from 0 through 9. It runs on the current build. To repeat the separate cold browser trial, start independent Step 16 and Step 17 production servers and pass their root URLs with trailing slashes to tests/step17-startup.mjs in that order.
+
+The compiled occlusion maps are checked in. Run `node scripts/contact.mjs` only if the source geometry changes. `python scripts/verify17.py` uses the existing PyMuPDF drawing workflow. `python scripts/integrity17.py /path/to/Serilingampally-Step16-Night.zip` compares release assets against the original. The previous ZIP is unnecessary for a normal run or build. See the Step 17 sections in CHANGELOG.md, ASSUMPTIONS.md and PERFORMANCE.md before the historical records below.
+
+---
+
+# Serilingampally · Step 16 · Terrace at night
 
 An interactive full-screen floor selector for Uma Shankar Galla’s proposed apartment building in Serilingampally, Hyderabad. Architecture by SGA, Sidharth Gupta Architects.
 
@@ -6,7 +37,7 @@ An interactive full-screen floor selector for Uma Shankar Galla’s proposed apa
 
 ## Open the viewer
 
-For local use, extract this project, run `npm ci` and `npm run dev`, then visit [the viewer](http://localhost:3000/). For the single-file copy, open `Serilingampally-Step15-Terrace.html` directly in a desktop browser. Run `npm run preview:offline` to recreate it as `preview/Serilingampally.html`.
+For local use, extract this project, run `npm ci` and `npm run dev`, then visit [the viewer](http://localhost:3000/). For the single-file copy, open `Serilingampally-Step16-Night.html` directly in a desktop browser. Run `npm run preview:offline` to recreate it as `preview/Serilingampally.html`.
 
 ## Ground and basement check
 
@@ -98,7 +129,7 @@ The packer reads `GLTFPACK` if the executable is outside PATH. The supplied proj
 
 Choose **Terrace** in the floor rail, or open [the roof](http://localhost:3000/?level=terrace). The tower and terrace selection use the same 3D model with the pool wing facing north. Drag to orbit through 360°, scroll or pinch to zoom and point to an amenity or its marker to see its name. Select it for the matching view. Esc brings you back to the same level.
 
-**View 15 photos** starts with camera C01. **Full plan** shows a separate orthographic drawing rendered from the Blender model. The strip includes the plan and all 15 original morning images. The left and right arrows move between them. Day and Night change the lighting of the building and plan. Both use the same morning photos. The first nine markers have keyboard shortcuts 1 through 9.
+**View 15 photos** starts with camera C01. **Full plan** shows a separate orthographic drawing rendered from the Blender model. The strip includes the plan and 15 photos. Use the left and right arrows to move between views. **Day** uses the original morning photos. **Night** opens the same cameras after dark. The sun or moon button in the gallery switches the entire set, including thumbnails, while keeping the current view and zoom. Returning to the roof keeps the selected lighting. The first nine markers have keyboard shortcuts 1 through 9.
 
 | Marker | Amenity | Opening view |
 | --- | --- | --- |
@@ -116,7 +147,11 @@ Choose **Terrace** in the floor rail, or open [the roof](http://localhost:3000/?
 
 The strip includes additional gym views C06, C08 and C14, garden view C11 and the infinity edge at C15. The existing one-based URL convention reserves shot 1 for the plan. For example, [C05](http://localhost:3000/?level=terrace&view=gallery&shot=6) is shot 6. The photo counter excludes the plan.
 
-On devices without WebGL 2, the exterior uses 24 captured orientations per lighting and screen format. The selected roof uses a registered cutaway plan with the same gallery and amenity locations. See [Step 15 QA](qa/step15/README.md).
+On devices without WebGL 2, the exterior uses 24 captured orientations per lighting and screen format. The selected roof uses a registered cutaway plan with the same gallery and amenity locations. See [Step 16 verification](qa/step16/README.md).
+
+### Night photography
+
+The [evening shoot notes](scripts/evening/README.md) cover the editable Blender scene, the camera checks and the night render workflow. New evening guests and temporary lighting appear in the photographs. The amenity markers and the live 3D model retain their existing geometry.
 
 ### Rebuild the terrace assets
 
@@ -137,6 +172,7 @@ node scripts/check-offline-flats.mjs
 BROWSER_PATH=/path/to/chromium node tests/step15.mjs
 FALLBACK=1 BROWSER_PATH=/path/to/chromium node tests/step15.mjs
 BROWSER_PATH=/path/to/chromium node tests/step15-night.mjs
+BROWSER_PATH=/path/to/chromium node tests/terrace-lighting.mjs
 ```
 
 The packer accepts `GLTFPACK` as an executable path. The two view captures replace the software orbit cache. Rebuild the viewer after both finish. As before, a custom whole-building override must include its own matching rooftop.

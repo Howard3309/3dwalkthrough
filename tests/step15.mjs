@@ -28,7 +28,7 @@ page.on("request", (r) => {
 });
 const capture = async (name) => {
   await page.waitForTimeout(550);
-  await page.screenshot({ path: "qa/step15/" + name + ".jpg", quality: 91 });
+  await page.screenshot({ path: "qa/step16/" + name + ".jpg", quality: 91 });
   console.log("Captured", name);
 };
 const pinNames = [
@@ -47,8 +47,9 @@ const pinNames = [
 const indices = [1, 2, 3, 4, 5, 7, 9, 10, 12, 13, 1];
 const pin = (i) => page.locator(fallback ? "#terrace-" + (i + 1) : "#spatial-roof-" + pinNames[i]);
 async function photo(i, mode = "day") {
+  const series = mode === "day" ? "morning" : "night";
   const asset = i
-    ? "/terrace/morning/B_C" + String(i).padStart(2, "0") + "_morning.webp"
+    ? "/terrace/" + series + "/B_C" + String(i).padStart(2, "0") + "_" + series + ".webp"
     : "/terrace/" + mode + "/north-up.webp";
   await page.waitForFunction(
     ({ asset, i }) => {
@@ -65,6 +66,37 @@ async function photo(i, mode = "day") {
     .locator(".photo-surface img")
     .last()
     .evaluate((el) => el.decode());
+  const expectedThumb = asset.replace(".webp", "-tn.webp");
+  await page.locator(".photo-strip [aria-current=true] img").evaluate((img) => img.decode());
+  const info = await page.evaluate(
+    ({ expectedThumb, mode }) => {
+      const selected = document.querySelector(".photo-strip [aria-current=true] img");
+      const strip = document.querySelector(".photo-strip");
+      return [
+        selected.src === window.towerAssets[expectedThumb],
+        selected.complete && selected.naturalWidth > 0,
+        document.querySelector(".photo-meta span").textContent,
+        document.querySelector(".terrace-light").getAttribute("aria-label"),
+        strip.children.length,
+        Array.from(strip.querySelectorAll("img")).every((el, idx) => {
+          const lighting = mode === "night" ? "night" : "morning";
+          const src = idx
+            ? "/terrace/" + lighting + "/B_C" + String(idx).padStart(2, "0") + "_" + lighting + "-tn.webp"
+            : "/terrace/" + mode + "/north-up-tn.webp";
+          return el.src === window.towerAssets[src];
+        }),
+      ];
+    },
+    { expectedThumb, mode },
+  );
+  assert.deepEqual(info, [
+    true,
+    true,
+    i ? String(i).padStart(2, "0") + " / 15" : "Plan",
+    "Switch terrace to " + (mode === "night" ? "day" : "night"),
+    16,
+    true,
+  ]);
   console.log("Decoded", asset);
 }
 async function closeGallery() {
@@ -117,12 +149,16 @@ try {
   await pins();
   if (!fallback) {
     const gym = pin(4);
-    await page.mouse.move(610,375);
+    await page.mouse.move(610, 375);
     await gym.hover();
-    console.log("Gym hover",await page.locator(".spatial-card small").textContent());
-    await page.waitForFunction(()=>document.querySelector(".spatial-card small")?.textContent==="Glass gym",null,{timeout:30000});
+    console.log("Gym hover", await page.locator(".spatial-card small").textContent());
+    await page.waitForFunction(
+      () => document.querySelector(".spatial-card small")?.textContent === "Glass gym",
+      null,
+      { timeout: 30000 },
+    );
     await capture("gym-hover");
-    await page.mouse.move(305,150);
+    await page.mouse.move(305, 150);
     const angle = () =>
       page.evaluate(() => Math.atan2(window.tower.camera.position.x, window.tower.camera.position.z));
     let last = await angle(),
@@ -149,13 +185,13 @@ try {
     console.log("Measured turn", (total * 180) / Math.PI);
     assert.ok(total > 2 * Math.PI);
     await pin(4).hover();
-    console.log("Gym after orbit",await page.locator(".spatial-card small").textContent());
+    console.log("Gym after orbit", await page.locator(".spatial-card small").textContent());
     await page.waitForFunction(
       () => document.querySelector(".spatial-card small")?.textContent === "Glass gym",
     );
     await capture("gym-orbit-hover");
   }
-  for (const i of (fallback ? pinNames.map((_, i) => i) : [4,1,9])) {
+  for (const i of fallback ? pinNames.map((_, i) => i) : [4, 1, 9]) {
     await pin(i).click({ timeout: 95000 });
     await photo(indices[i]);
     if (!fallback && i === 4) await capture("glass-gym");
@@ -176,8 +212,32 @@ try {
   await page.locator(".terrace-light").click();
   await photo(0, "night");
   await page.keyboard.press("ArrowRight");
-  await photo(1);
+  await photo(1, "night");
+  const switcher = page.locator(".terrace-light");
+  for (let i = 2; i <= 15; i++) {
+    await page.keyboard.press("ArrowRight");
+    await photo(i, "night");
+    if ([2, 9, 14, 15].includes(i)) await capture((fallback ? "fallback-" : "") + "night-C" + i);
+    if (i === 9) {
+      const before = page.url();
+      await page.getByLabel("Zoom into photo").click();
+      await switcher.click();
+      await photo(i);
+      assert.equal(page.url(), before);
+      assert.equal(await page.getByLabel("Reset photo zoom").textContent(), "140%");
+      await switcher.click();
+      await photo(i, "night");
+      assert.equal(page.url(), before);
+      assert.equal(await page.getByLabel("Reset photo zoom").textContent(), "140%");
+    }
+  }
   await closeGallery();
+  assert.equal(await page.locator("main").getAttribute("data-night"), "true");
+  for (const i of fallback ? pinNames.map((_, i) => i) : [1, 7, 9]) {
+    await pin(i).click();
+    await photo(indices[i], "night");
+    await closeGallery();
+  }
   await page.waitForTimeout(1300);
   await capture(fallback ? "fallback-night" : "night");
   if (!fallback) {
@@ -186,7 +246,7 @@ try {
     await capture("mobile");
     await pins();
     await pin(5).click();
-    await photo(7);
+    await photo(7, "night");
     await capture("mobile-yoga");
   }
   assert.deepEqual(errors, []);
@@ -197,7 +257,7 @@ try {
     await page.evaluate(() => [location.search, document.body.innerText.slice(0, 420)]).catch(() => []),
   );
   await page
-    .screenshot({ path: "qa/step15/failure-" + (fallback ? "fallback" : "live") + ".jpg", timeout: 25000 })
+    .screenshot({ path: "qa/step16/failure-" + (fallback ? "fallback" : "live") + ".jpg", timeout: 25000 })
     .catch(() => {});
   process.exitCode = 1;
 } finally {

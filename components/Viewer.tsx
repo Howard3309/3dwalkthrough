@@ -14,6 +14,8 @@ import {
   Pointer,
   ZoomIn,
 } from "lucide-react";
+import {familyFor,useDecks,requestDeck} from "@/scene/deckCache";
+import {useProgress} from "@react-three/drei";
 import { Button } from "./ui/button";
 import { OrbitFallback } from "@/scene/OrbitFallback";
 import { project, MODEL_URL } from "@/data/project";
@@ -31,6 +33,15 @@ import { Levels, SelectionUI } from "./Levels";
 import { terraceSpots } from "@/data/terrace";
 import { Terrace } from "./Terrace";
 import { AngledImage } from "./AngledImage";
+
+function Arrival({live}:{live:boolean}){
+  const {loaded,total}=useProgress();
+  return <div className="loading arrival" role="status">
+    <Signature/>
+    <progress aria-label="Assets loaded" value={live&&total?loaded:undefined} max={total||1}/>
+    <span>{live&&total?loaded===total?"Preparing the scene":loaded+" of "+total+" assets":"Opening the residence"}</span>
+  </div>;
+}
 
 function Signature() {
   return (
@@ -201,6 +212,10 @@ export default function Viewer() {
     return !!gl;
   });
   useEffect(()=>{useViewer.setState({live3d:live});return connectHistory();},[live]);
+  const family=live?familyFor(level):null;
+  const status=useDecks(s=>family?s.status[family]:undefined);
+  useEffect(()=>{if(family)void requestDeck(family)},[family]);
+  const pending=family&&status!=="ready";
   const [stats] = useState(() => new URLSearchParams(location.search).has("stats"));
   useEffect(() => {
     const keys = (e: KeyboardEvent) => {
@@ -276,7 +291,7 @@ export default function Viewer() {
         data-live-flat={spatial}
         data-plans={planFirst}
         data-night={night}
-        data-ready={ready}
+        data-ready={ready&&!pending}
         data-level={level ?? "all"}
       >
         <div className="tower-ui" inert={detail}>
@@ -285,16 +300,16 @@ export default function Viewer() {
               {live ? <World onReady={loaded} /> : <OrbitFallback onReady={loaded} />}
             </RenderBoundary>
           </div>
+          {pending&&family&&<div data-model-loading role="status">
+            {status==="error"?<>The model could not load.<button onClick={()=>requestDeck(family)}>Retry</button></>:
+            <>{family==="flats"?"Preparing residences":family==="garage"?"Preparing parking":"Preparing common areas"}</>}
+          </div>}
           <div id="photo-status" />
           {level === "terrace" && (roofLive ? <Spatial terrace/> : <Terrace />)}
           {spatial && <Spatial/>}
-          {!ready && (
-            <div className="loading" role="status">
-              <i />
-              Loading 3D view
-            </div>
-          )}
+          {!ready && <Arrival live={live}/>}
           <div className="shade" />
+          <button hidden id="skip-reveal" className="frosted">Skip intro</button>
           <Header />
           <Levels />
           {typeof level === "number" && !planFirst && (
