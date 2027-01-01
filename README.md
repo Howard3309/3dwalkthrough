@@ -1,4 +1,6 @@
-# Serilingampally · Step 17
+# Serilingampally · Step 18 Lighting
+
+See [STEP18-LIGHTING.md](STEP18-LIGHTING.md) for coverage, commands, test results and assumptions. The current QA folder is qa/step18/release.
 
 Open the supplied offline HTML in a current desktop browser. For the live tower and interior models, enable WebGL 2. Drag to orbit. Use the wheel or pinch to zoom and two fingers to pan. Select a level, a flat or amenity, then a room. Use the expand control on a photograph for an unobstructed view. Esc or Back returns one step. Full plan keeps the drawings accessible. Skip intro cancels the first arrival move.
 
@@ -6,7 +8,7 @@ Open the supplied offline HTML in a current desktop browser. For the live tower 
 
 Use Node 24 with npm and the supplied lockfile. Start with `npm ci`. Run `npm run typecheck`, `npm test`, `npm run build` and `npm start` for the production server. `npm run preview:offline` writes preview/Serilingampally.html. The delivered HTML is a renamed copy. Neither build needs a new runtime service.
 
-Set BROWSER_PATH to a Chromium executable. The Playwright checks assume a fresh page and a generated preview. For convenience, the project ZIP includes the Step 17 test records. The separate QA ZIP contains the screenshots and full evidence. Run from the source root.
+Set BROWSER_PATH to a Chromium executable. The Playwright checks assume a fresh page and a generated preview. For convenience, the project ZIP includes the Step 17 test records. The current ZIP includes the Step 18 captures and test results. Run from the source root.
 
 ```bash
 mkdir -p qa/step17/browser qa/step17/phases

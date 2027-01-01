@@ -1,0 +1,115 @@
+import {chromium} from "playwright-core"
+import assert from "node:assert/strict"
+import {mkdirSync} from "node:fs"
+import {pathToFileURL} from "node:url"
+import {resolve} from "node:path"
+const dir='qa/step18/release/software'
+mkdirSync(dir,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.BROWSER_PATH||'/tmp/chromium',args:['--disable-webgl','--disable-dev-shm-usage','--no-sandbox']})
+const p=await browser.newPage({viewport:{width:1280,height:800},offline:true,reducedMotion:'reduce',hasTouch:true})
+const issues=[]
+p.setDefaultTimeout(45000)
+p.on('pageerror',e=>issues.push(e.message))
+p.on('request',r=>{if(/^https?:/.test(r.url()))issues.push(r.url())})
+const switchTo=async name=>p.locator('.mode[aria-label="'+name+'"]').click()
+const snap=async name=>{
+  await p.waitForTimeout(550)
+  await p.screenshot({path:dir+'/'+name+'.jpg',quality:94})
+  console.log(name,await p.locator('main').getAttribute('data-level'),await p.locator('main').getAttribute('data-night'))
+}
+async function layer(id){
+  await p.waitForSelector('[data-light="'+id+'"]')
+  const element=p.locator('[data-light="'+id+'"]').first()
+  const size=await element.evaluate(async e=>{
+    const image=new Image()
+    image.src=getComputedStyle(e).backgroundImage.slice(5,-2)
+    await image.decode()
+    return [image.naturalWidth,getComputedStyle(e).pointerEvents]
+  })
+  assert(size[0]>0 && size[1]==='none')
+}
+const level=async name=>{
+  const button=p.locator('.level-rail [aria-label="'+name+'"]')
+  if(await button.isVisible())return button.click()
+  await p.locator('.sheet-trigger').tap()
+  await p.locator('dialog[open] [aria-label="'+name+'"]').tap()
+}
+const phone={width:390,height:844}, desktop={width:1280,height:800}
+try{
+ await p.goto(pathToFileURL(resolve('preview/Serilingampally.html')).href+'?level=7',{waitUntil:'domcontentloaded'})
+ await p.waitForSelector('main[data-ready=true]')
+ await p.waitForSelector('#angle-A1 img[data-decoded]')
+ await switchTo('Night')
+ for(const id of ['angle','angle-A2','angle-A3','angle-A4']) await layer(id)
+ assert.equal(await p.locator('.angled-flats .section-light').count(),4)
+ await snap('flat')
+ await p.setViewportSize(phone)
+ await snap('flat-mobile')
+ for(const key of ['1','2','3','4']){
+   await p.keyboard.press(key)
+   await layer(key==='1'?'plan':'plan-A'+key)
+   await p.waitForSelector('#plan-A'+key+' img[data-loaded=true]')
+   await snap('plan-mobile-A'+key)
+   await p.keyboard.press('Escape')
+   await p.waitForSelector('.plan-paper',{state:'detached'})
+ }
+ await p.setViewportSize(desktop)
+ await p.waitForTimeout(450)
+ await p.locator('.back-plans').click()
+ for(const id of ['mini','mini-A2','mini-A3','mini-A4','passage'])await layer(id)
+ await snap('plans')
+ await p.setViewportSize(phone)
+ for(const id of ['mini','mini-A2','mini-A3','mini-A4','passage'])await layer(id)
+ await snap('plans-mobile')
+ await p.setViewportSize(desktop)
+ await p.locator('.model-toggle').click()
+ await level('Ground')
+ await layer('common')
+ await p.waitForSelector('#angle-ground img[data-decoded]')
+ await snap('ground')
+ await p.setViewportSize(phone)
+ await snap('ground-mobile')
+ await p.setViewportSize(desktop)
+ await p.waitForTimeout(450)
+ await p.locator('.back-plans').click()
+ await layer('stilt')
+ await snap('stilt')
+ await p.locator('.open-overhead').click()
+ await p.waitForSelector('.photo-surface [data-light=stilt]')
+ await snap('full-site')
+ await p.keyboard.press('ArrowRight')
+ await p.waitForSelector('.photo-surface [data-light=common]')
+ await snap('angle-gallery')
+ const strip = p.locator('.photo-strip button')
+ for (const [at, expected] of [[2, 'common'],[-3, 'study3'],[-2, 'study4'],[-1, 'study5']]) {
+   await strip.nth(at).click()
+   await p.waitForSelector('.photo-surface [data-light="'+expected+'"]')
+   await p.waitForSelector('.photo-surface img[data-loaded=true]')
+   await snap('gallery-'+expected)
+ }
+ await strip.nth(3).click()
+ await p.waitForSelector('.photo-surface img[data-loaded=true]')
+ await p.waitForSelector('.photo-surface .section-light',{state:'detached'})
+ await snap('room-photo')
+ await p.keyboard.press('Escape')
+ await p.waitForSelector('.photo-viewer',{state:'detached'})
+ if(await p.locator('.model-toggle').isVisible())await p.locator('.model-toggle').click()
+ await level('Basement 01')
+ await snap('parking')
+ await p.setViewportSize(phone)
+ await snap('parking-mobile')
+ await switchTo('Day')
+ await snap('parking-mobile-day')
+ await p.setViewportSize(desktop)
+ await p.waitForTimeout(450)
+ await level('Basement 02')
+ await switchTo('Night')
+ await snap('b02')
+ await p.setViewportSize(phone)
+ await snap('b02-mobile')
+ await switchTo('Day')
+ await snap('b02-mobile-day')
+ assert.equal(await p.locator('.section-light').count(),0)
+ assert.deepEqual(issues,[])
+ console.log('PASS offline, phone and desktop, both basements, Full plan & gallery')
+}finally{console.log('Errors',issues);await browser.close()}

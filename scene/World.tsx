@@ -68,7 +68,7 @@ function Scene({ onReady, settings }: { onReady: () => void; settings: Settings 
   // Load under the tower's initial Suspense boundary, independent of selection.
   const terrace = useGLTF(asset(terraceAsset), false, true);
   const contact=useLoader(T.TextureLoader,contactUrl("roof"));
-  const models=useDecks(s=>s.models);
+  const decks=useDecks(s=>s.models);
   const maps = useLoader(T.TextureLoader, urls);
   const { materials, root, party } = useMemo(() => {
     const shapes = new ShapeLibrary(),
@@ -96,6 +96,7 @@ function Scene({ onReady, settings }: { onReady: () => void; settings: Settings 
     rooftop?.parent?.add(party);
     return { materials,root,party };
   }, [maps, terrace.scene, contact]);
+  const models = useMemo(() => ({ ...decks, dusk: materials.dusk }), [decks, materials.dusk]);
   const sync = useMemo(
     () => (quality === "low" && !MODEL_URL ? lowBatches(root) : undefined),
     [root, quality],

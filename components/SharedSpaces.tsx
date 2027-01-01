@@ -1,3 +1,4 @@
+import { PlanLighting } from "./PlanLighting";
 import { AngledImage } from "./AngledImage";
 import { groundPhotoPoints } from "@/data/angledGround";
 
@@ -268,6 +269,7 @@ function Directory({ live, furnished }: { live: boolean; furnished: boolean }) {
               src={furnishedGround.src}
               alt="Furnished ground floor, courtyards and driveways"
             />
+            <PlanLighting layer="stilt" />
             {overlay}
             <button
               type="button"

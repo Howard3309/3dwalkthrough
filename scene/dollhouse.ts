@@ -85,7 +85,7 @@ export function hitShared(x: number, z: number, level: Level | null) {
     })?.id;
   }
 }
-export function createDollhouse(root?: T.Object3D) {
+export function createDollhouse(root?: T.Object3D, dusk?: T.IUniform<number>) {
   const group = new T.Group();
   group.name = "Selected cutaway";
   group.renderOrder = 3500;
@@ -217,7 +217,7 @@ export function createDollhouse(root?: T.Object3D) {
       // Parking retains its original entry animation. No interior fade or
       // photo weighting is applied to the residential section.
       if (kind === "parking") u.fade.value = reveal.value;
-      u.night.value = state.night ? 1 : 0;
+      u.night.value = dusk?.value ?? (state.night ? 1 : 0);
       if (pack.group.name === "Passage") u.alpha.value[0] = step(dims, "passage", flat ? 0.15 : 1, 1);
       for (const [j, id] of pack.ids.entries()) {
         u.lifts.value[j + 1] = step(lifts, id, hover === id ? 0.6 : 0, 0);

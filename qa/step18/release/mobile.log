@@ -1,0 +1,11 @@
+floor11 [ 11, true, 230 ]
+orbit [ 11, true, 230 ]
+A1 [ 11, true, 231 ]
+A2 [ 11, true, 228 ]
+A3 [ 11, true, 223 ]
+A4 [ 11, true, 231 ]
+banquet [ 'ground', true, 224 ]
+ramp [ 'basement', true, 178 ]
+lift-0 [ 'basement-2', true, 177 ]
+PASS mobile-size live 3D, orbit, night and hover
+[]

@@ -1,3 +1,4 @@
+import {shadeGarage} from "./softwareLight";
 import * as T from "three";
 import type { Packets } from "@/architecture/kit";
 
@@ -10,6 +11,7 @@ export function drawSections(
   active: Packets[],
   base: number,
   ghost = false,
+  light?: ImageData,
 ) {
   const c = ctx.canvas;
   const buffer = scratch.get(c) ?? document.createElement("canvas");
@@ -27,6 +29,7 @@ export function drawSections(
     depth = new Float32Array(w * h).fill(1);
   const matrix = new T.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
   const points = Array.from({ length: 12 }, () => new T.Vector3());
+  let passage = false;
   let opacity = 255,
     color = 0;
   function triangle(a: T.Vector3, b: T.Vector3, d: T.Vector3, s: number) {
@@ -81,6 +84,11 @@ export function drawSections(
           point.y = ((1 - point.y) * h) / 2;
         }
       }
+      if (pack.group.name === "Passage" && u.night.value) {
+        // Use the same local metre spacing on the CPU. The long floor is
+        // a single primitive, so grade it per fragment in the depth pass.
+        passage = true;
+      }
       const light = u.night.value ? 0.72 : 1;
       for (let i = 0; i < n; i++) {
         const b = (i + 1) % n;
@@ -91,6 +99,22 @@ export function drawSections(
       }
     }
   }
+  if (passage) {
+    const e = matrix.clone().invert().elements;
+    for (let i=0; i<depth.length; i++) {
+      if (depth[i]>=1) continue;
+      const x=2*(i%w)/w-1, y=1-2*Math.floor(i/w)/h, z=depth[i];
+      const inv=1/(e[3]*x+e[7]*y+e[11]*z+e[15]);
+      const px=(e[0]*x+e[4]*y+e[8]*z+e[12])*inv;
+      const pz=(e[2]*x+e[6]*y+e[10]*z+e[14])*inv;
+      const pool=1-T.MathUtils.smoothstep(Math.hypot(px,pz-3*Math.round(pz/3)),.12,1.95);
+      const spill=.115+.27*pool+.17*T.MathUtils.smoothstep(Math.abs(px),1.18,1.52);
+      pixels[i*4]*=1+spill;
+      pixels[i*4+1]*=1+.645*spill;
+      pixels[i*4+2]*=1+.36*spill;
+    }
+  }
+  if (light) shadeGarage(image,depth,matrix,light);
   off.putImageData(image, 0, 0);
   ctx.drawImage(buffer, 0, 0, c.width, c.height);
 }

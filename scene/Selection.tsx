@@ -36,11 +36,11 @@ export function Selection({ root, imported = false, models }: { root: T.Object3D
       overlays.add(volumes.group);
       return [{ motion, number: motion.level, volumes, fade: new Spring(0) }];
     });
-    const model = createDollhouse(root);
+    const model = createDollhouse(root,models?.dusk);
     overlays.add(model.group);
     const spatial = createSpatial(models);
     overlays.add(spatial.group);
-    const parking = createParking(models?.parking,models?.maps);
+    const parking = createParking(models?.parking,models?.maps,models?.dusk);
     overlays.add(parking.group);
     return { model, parking, spatial, lastShadow:0,section: structure.cut, motions, layers, overlays, first: true, animating: false };
   }, [root,models,structure]);

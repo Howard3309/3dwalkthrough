@@ -1,0 +1,26 @@
+flat 7 true
+flat-mobile 7 true
+plan-mobile-A1 7 true
+plan-mobile-A2 7 true
+plan-mobile-A3 7 true
+plan-mobile-A4 7 true
+plans 7 true
+plans-mobile 7 true
+ground ground true
+ground-mobile ground true
+stilt ground true
+full-site ground true
+angle-gallery ground true
+gallery-common ground true
+gallery-study3 ground true
+gallery-study4 ground true
+gallery-study5 ground true
+room-photo ground true
+parking basement true
+parking-mobile basement true
+parking-mobile-day basement false
+b02 basement-2 true
+b02-mobile basement-2 true
+b02-mobile-day basement-2 false
+PASS offline, phone and desktop, both basements, Full plan & gallery
+Errors []

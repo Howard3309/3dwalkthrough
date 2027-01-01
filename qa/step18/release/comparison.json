@@ -1,0 +1,178 @@
+{
+  "A1-night": {
+    "calls": 195,
+    "triangles": 963107,
+    "textures": [
+      31,
+      31
+    ],
+    "meanAbsoluteChange": 1.0334,
+    "meanChange": 0.4598,
+    "percentNearWhite": 0
+  },
+  "A1-day": {
+    "calls": 195,
+    "triangles": 963107,
+    "textures": [
+      31,
+      31
+    ],
+    "meanAbsoluteChange": 0.5515,
+    "meanChange": 0.0125,
+    "percentNearWhite": 0
+  },
+  "A2-night": {
+    "calls": 204,
+    "triangles": 1143718,
+    "textures": [
+      31,
+      31
+    ],
+    "meanAbsoluteChange": 32.9399,
+    "meanChange": 32.5685,
+    "percentNearWhite": 0
+  },
+  "A2-day": {
+    "calls": 204,
+    "triangles": 1143718,
+    "textures": [
+      31,
+      31
+    ],
+    "meanAbsoluteChange": 0.8785,
+    "meanChange": 0.0866,
+    "percentNearWhite": 0
+  },
+  "A3-night": {
+    "calls": 200,
+    "triangles": 1111998,
+    "textures": [
+      31,
+      31
+    ],
+    "meanAbsoluteChange": 34.7498,
+    "meanChange": 34.459,
+    "percentNearWhite": 0
+  },
+  "A3-day": {
+    "calls": 200,
+    "triangles": 1111998,
+    "textures": [
+      31,
+      31
+    ],
+    "meanAbsoluteChange": 1.0669,
+    "meanChange": 0.1251,
+    "percentNearWhite": 0
+  },
+  "A4-night": {
+    "calls": 195,
+    "triangles": 984747,
+    "textures": [
+      31,
+      31
+    ],
+    "meanAbsoluteChange": 32.4772,
+    "meanChange": 32.1951,
+    "percentNearWhite": 0
+  },
+  "A4-day": {
+    "calls": 195,
+    "triangles": 984747,
+    "textures": [
+      31,
+      31
+    ],
+    "meanAbsoluteChange": 0.83,
+    "meanChange": 0.0918,
+    "percentNearWhite": 0
+  },
+  "Ground-night": {
+    "calls": 188,
+    "triangles": 353730,
+    "textures": [
+      32,
+      32
+    ],
+    "meanAbsoluteChange": 46.1422,
+    "meanChange": 46.0928,
+    "percentNearWhite": 0
+  },
+  "Ground-day": {
+    "calls": 188,
+    "triangles": 353730,
+    "textures": [
+      32,
+      32
+    ],
+    "meanAbsoluteChange": 0.9944,
+    "meanChange": 0.1818,
+    "percentNearWhite": 0
+  },
+  "reception-night": {
+    "calls": 164,
+    "triangles": 341006,
+    "textures": [
+      32,
+      32
+    ],
+    "meanAbsoluteChange": 44.8685,
+    "meanChange": 44.7563,
+    "percentNearWhite": 0
+  },
+  "reception-day": {
+    "calls": 164,
+    "triangles": 341006,
+    "textures": [
+      32,
+      32
+    ],
+    "meanAbsoluteChange": 0.6969,
+    "meanChange": 0.1895,
+    "percentNearWhite": 0
+  },
+  "B01-night": {
+    "calls": 156,
+    "triangles": 618041,
+    "textures": [
+      34,
+      33
+    ],
+    "meanAbsoluteChange": 0,
+    "meanChange": 0,
+    "percentNearWhite": 0
+  },
+  "B01-day": {
+    "calls": 156,
+    "triangles": 618041,
+    "textures": [
+      34,
+      33
+    ],
+    "meanAbsoluteChange": 0,
+    "meanChange": 0,
+    "percentNearWhite": 0.022569
+  },
+  "B02-night": {
+    "calls": 149,
+    "triangles": 681801,
+    "textures": [
+      33,
+      33
+    ],
+    "meanAbsoluteChange": 54.3389,
+    "meanChange": 54.2616,
+    "percentNearWhite": 0
+  },
+  "B02-day": {
+    "calls": 149,
+    "triangles": 681801,
+    "textures": [
+      33,
+      33
+    ],
+    "meanAbsoluteChange": 0.7229,
+    "meanChange": 0.2268,
+    "percentNearWhite": 0.031732
+  }
+}

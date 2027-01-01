@@ -1,3 +1,4 @@
+import { PlanLighting } from "./PlanLighting";
 import { useRef, useEffect, useState, type CSSProperties, type PointerEvent } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { ArrowLeft, ChevronRight, ChevronUp, Images, MoveRight, ImageOff } from "lucide-react";
@@ -155,6 +156,7 @@ export function Showcase({ route }: { route: Route & Detail }) {
                     <p>Flat {id}</p>
                   </div>
                 )}
+                {plan && <PlanLighting layer="plan" flat={id} />}
                 {shots.map((s, i) => {
                   const p = points[s.id];
                   return (

@@ -25,10 +25,12 @@ export async function requestDeck(family:Family){
  try{
   const gltf=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),textures=new TextureLoader();
   const load=async(path:string)=>(await gltf.loadAsync(asset("/"+path+".glb"))).scene;
+  // Both parking decks share surveyed UVs and identical contact maps.
+  const parkingMap = family==="garage" ? textures.loadAsync(contactUrl("basement")) : undefined;
   const entries=await Promise.all(zones[family].map(async id=>{
     const path=id.toLowerCase()+"-live/";
     const [map,cut,room]=await Promise.all([
-      textures.loadAsync(contactUrl(id)),
+      parkingMap ?? textures.loadAsync(contactUrl(id)),
       load(id==="ground"?"common-live/model":id==="basement"?"parking-live/b01":id==="basement-2"?"parking-live/b02":path+"model"),
       id==="A1"||id==="A2"||id==="A4"?load(path+"interior"):undefined]);
     return {id,map,cut,room}

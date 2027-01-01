@@ -23,6 +23,8 @@ if (flatModels.length)
   ])
     assets[url] = "data:application/octet-stream;base64," + readFileSync("public" + url).toString("base64");
 for (const file of readdirSync("public/maps")) {
+  // Light maps already carry the original contact data in red.
+  if (file.startsWith("contact-") && file !== "contact-roof.webp") continue;
   const type = file.endsWith(".hdr") ? "application/octet-stream" : "image/" + file.split(".").pop();
   assets["/maps/" + file] =
     "data:" + type + ";base64," + readFileSync("public/maps/" + file).toString("base64");

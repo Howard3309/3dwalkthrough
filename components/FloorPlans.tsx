@@ -1,3 +1,4 @@
+import { PlanLighting } from "./PlanLighting";
 import { ArrowLeft, ArrowUpRight, Box, ZoomIn, ZoomOut } from "lucide-react";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { asset } from "@/lib/asset";
@@ -49,6 +50,7 @@ export function FloorSurface({ level }: { level: number }) {
         alt="10-foot common corridor, passenger lift, service lift and both staircases"
         draggable={false}
       />
+      <PlanLighting layer="passage" />
       {flatsForFloor(level).map(({ id, area, facing }) => {
         const [x, y, w, h] = layout.flats[id].rect;
         const plan = (
@@ -58,6 +60,7 @@ export function FloorSurface({ level }: { level: number }) {
               alt={"Furnished plan of flat " + id}
               draggable={false}
             />
+            <PlanLighting layer="mini" flat={id} />
           </div>
         );
         return (

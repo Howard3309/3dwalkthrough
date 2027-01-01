@@ -1,20 +1,22 @@
 import * as T from "three";
+import {hasBake,bouncedLight,lightFamily} from "./sectionLight";
 import boxes from "@/data/contact.json";
 import {asset} from "@/lib/asset";
 export type Zone=keyof typeof boxes;
 export type ContactMaps=Partial<Record<Zone,T.Texture>>;
-export const contactUrl=(id:Zone)=>asset("/maps/contact-"+id+".webp");
+export const contactUrl=(id:Zone)=>asset("/maps/"+(hasBake(id) ? "light-" : "contact-")+(id==="basement-2"?"basement":id)+".webp");
 
 // Quantised scenes share a colour atlas. Work in local metres so veins,
 // contact bakes and brushed highlights travel with the lifted floor.
-export function detailSurface(m:T.MeshStandardMaterial,id:Zone,texture?:T.Texture,local=new T.Matrix4()){
+export function detailSurface(m:T.MeshStandardMaterial,id:Zone,texture?:T.Texture,local=new T.Matrix4(),dusk?:T.IUniform<number>){
  if(m.name.endsWith("Glass")||m.name==="Balustrades"){
    m.roughness=.165;m.metalness=.09;m.envMapIntensity=.93;return;
  }
  if(!texture)return;
+ const lit=hasBake(id) && !!dusk;
  const roof=id==="roof",car=id.startsWith("basement");
  const prior=m.onBeforeCompile,key=m.customProgramCacheKey();
- m.customProgramCacheKey=()=>key+"-local-finish-"+(car?"garage":roof?"deck":"stone");
+ m.customProgramCacheKey=()=>key+"-local-finish-"+(car?"garage":roof?"deck":"stone")+(lit?"-lighting-"+lightFamily(id):"");
  m.onBeforeCompile=function(shader,renderer){
    prior.call(this,shader,renderer);
    shader.uniforms.aoLocal={value:local};
@@ -28,7 +30,8 @@ export function detailSurface(m:T.MeshStandardMaterial,id:Zone,texture?:T.Textur
      #include <normal_fragment_maps>
      vec2 loc=vInterior.xz;
      vec2 contactUv=(loc-footprintBox.xy)/footprintBox.z;
-     float ambient=texture2D(coverage,vec2(contactUv.x,1.-contactUv.y)).r;
+     vec3 lightMap18=texture2D(coverage,vec2(contactUv.x,1.-contactUv.y)).rgb;
+     float ambient=lightMap18.r;
      vec2 surface=loc+vInterior.yy*vec2(.65,.83);
      vec3 rgbBefore=diffuseColor.rgb;
      float upFace=smoothstep(.8,.99,abs((vec4(normalize(normal),0.)*viewMatrix).y));
@@ -55,5 +58,10 @@ export function detailSurface(m:T.MeshStandardMaterial,id:Zone,texture?:T.Textur
        if(vInterior.y>.35 && pale>.3)roughnessFactor=mix(.79,.25,pale);
      `}
    `);
+   if (lit) {
+     shader.uniforms.sectionDusk=dusk;
+     shader.fragmentShader="uniform float sectionDusk;\n"+shader.fragmentShader
+       .replace("#include <emissivemap_fragment>",bouncedLight(id));
+   }
  };
 }

@@ -15,7 +15,7 @@ const footprints = new Map<string, number[]>([
 
 // Bake the GLB's quantisation transforms exactly once. Separate unrendered
 // proxies retain collection-level ray hits. The visible deck takes one draw.
-function deck(source: T.Object3D, id: Basement,maps?:ContactMaps) {
+function deck(source: T.Object3D, id: Basement,maps?:ContactMaps,dusk?:T.IUniform<number>) {
   source.updateMatrixWorld(true);
   const parts: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>[] = [];
   source.traverse((o) => {
@@ -78,7 +78,7 @@ function deck(source: T.Object3D, id: Basement,maps?:ContactMaps) {
     side: T.DoubleSide,
     depthWrite: true,
   });
-  detailSurface(surface,id,maps?.[id]);
+  detailSurface(surface,id,maps?.[id],undefined,dusk);
   surface.forceSinglePass = true;
   const mesh = new T.Mesh(geo, surface);
   mesh.name = id === "basement" ? "Basement 01 · Blender" : "Basement 02 · Blender";
@@ -137,7 +137,7 @@ function deck(source: T.Object3D, id: Basement,maps?:ContactMaps) {
   };
 }
 
-export function createParking(sources?: Sources,maps?:ContactMaps) {
+export function createParking(sources?: Sources,maps?:ContactMaps,dusk?:T.IUniform<number>) {
   const group = new T.Group();
   group.name = "Parking sections";
   group.renderOrder = 3501;
@@ -167,7 +167,7 @@ export function createParking(sources?: Sources,maps?:ContactMaps) {
   let ghost: T.Mesh | undefined;
   function ensure(id: Basement) {
     if (levels.has(id) || !sources) return;
-    const level = deck(sources[id],id,maps);
+    const level = deck(sources[id],id,maps,dusk);
     levels.set(id, level);
     group.add(level.mesh);
     if (id === "basement") {

@@ -91,6 +91,13 @@ void main(){
  }
  if(kind>7.5&&kind<8.5) light*=.87+.24*hash(q*36.);
  c*=light*mix(1.,.60,night);
+ #ifdef PASSAGE_LIGHT
+   // Evenly spaced downlight pools along the existing shared corridor.
+   vec2 pitch=vec2(p.x,mod(p.z+1.5,3.)-1.5);
+   float pool=1.-smoothstep(.12,1.95,length(pitch));
+   float edge=smoothstep(1.18,1.52,abs(p.x));
+   c+=(paint.rgb+.024)*vec3(1.,.645,.36)*(.115+.27*pool+.17*edge)*mix(.008,1.,night);
+ #endif
  if(kind>8.5)c+=vec3(.5,.29,.08)*(.4+night);
  if(kind>6.5&&kind<7.5)c+=raised*vec3(1.5,.78,.29);
  if(kind>9.5)c=paint.rgb;
@@ -110,6 +117,7 @@ export function buildPackets(kit: Kit, name: string, ids: string[]) {
   };
   const mat = new T.ShaderMaterial({
     uniforms,
+    defines: name === "Passage" ? {PASSAGE_LIGHT: 1} : {},
     vertexShader: vertex,
     fragmentShader: fragment,
     transparent: true,

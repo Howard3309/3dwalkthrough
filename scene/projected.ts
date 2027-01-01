@@ -1,3 +1,4 @@
+import {garageIrradiance} from "./softwareLight";
 import { renderFit } from "./renderFit";
 import layout from "@/data/typical-layout.json";
 import { reduced } from "@/lib/motion";
@@ -44,6 +45,7 @@ export function projectedSection(canvas: HTMLCanvasElement, draw: () => void) {
     radius = new Spring(initial.r);
   const v = new T.Vector3(),
     centre = new T.Vector3();
+  const garage = garageIrradiance(draw);
   const b1Lift = new Spring(0);
   const orbit = new Spring(initial.a);
   let last = 0,
@@ -260,7 +262,8 @@ export function projectedSection(canvas: HTMLCanvasElement, draw: () => void) {
     running = models.update(camera, canvas.clientWidth, canvas.clientHeight, dt, base) || running;
     const raised = advance(b1Lift, selection === "basement-2" ? targetFor("basement", "basement-2").lift : 0);
     if (selection === "basement-2") drawSections(ctx, camera, models.active(), raised, true);
-    if (isCut(selection) && models.active().length) drawSections(ctx, camera, models.active(), base);
+    if (isCut(selection) && models.active().length) drawSections(ctx, camera, models.active(), base, false,
+      (selection === "basement" || selection === "basement-2") && night ? garage.get() : undefined);
     ctx.restore();
     last = running ? now : 0;
     if (running && !raf)
@@ -274,6 +277,7 @@ export function projectedSection(canvas: HTMLCanvasElement, draw: () => void) {
     render,
     dispose() {
       cancelAnimationFrame(raf);
+      garage.dispose();
       unbind();
       models.dispose();
       volumes.dispose();

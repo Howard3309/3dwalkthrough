@@ -1,0 +1,11 @@
+flat 7 true
+flat-mobile 7 true
+plan-mobile 7 true
+ground ground true
+ground-mobile ground true
+parking basement true
+parking-mobile basement true
+parking-mobile-day basement false
+b02-control basement-2 true
+PASS offline, phone and desktop, B02 control
+Errors []

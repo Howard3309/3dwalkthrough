@@ -1,0 +1,50 @@
+{
+  "A1-night": {
+    "meanAbsoluteChannelChange": 30.239096900720163,
+    "white": 0,
+    "matchedCamera": true,
+    "drawCalls": 195,
+    "triangles": 963107,
+    "textures": 31
+  },
+  "A1-day": {
+    "meanAbsoluteChannelChange": 0.8966808127572017,
+    "white": 0,
+    "matchedCamera": true,
+    "drawCalls": 195,
+    "triangles": 963107,
+    "textures": 31
+  },
+  "reception-night": {
+    "meanAbsoluteChannelChange": 16.778109889403293,
+    "white": 0,
+    "matchedCamera": true,
+    "drawCalls": 188,
+    "triangles": 353730,
+    "textures": 32
+  },
+  "reception-day": {
+    "meanAbsoluteChannelChange": 0.3608288323045267,
+    "white": 0,
+    "matchedCamera": true,
+    "drawCalls": 188,
+    "triangles": 353730,
+    "textures": 32
+  },
+  "B01-night": {
+    "meanAbsoluteChannelChange": 53.24957947530864,
+    "white": 0,
+    "matchedCamera": true,
+    "drawCalls": 156,
+    "triangles": 618041,
+    "textures": 33
+  },
+  "B01-day": {
+    "meanAbsoluteChannelChange": 0.7218177726337448,
+    "white": 234,
+    "matchedCamera": true,
+    "drawCalls": 156,
+    "triangles": 618041,
+    "textures": 33
+  }
+}

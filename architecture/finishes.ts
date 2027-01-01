@@ -122,7 +122,7 @@ export function roadShader(shader: Shader) {
     vRoad=(modelMatrix*instanceMatrix*vec4(position,1.)).xz;
   `,
     );
-  shader.fragmentShader = "varying vec2 vRoad;\n" + shader.fragmentShader;
+  shader.fragmentShader = "varying vec2 vRoad; uniform float stiltWash;\n" + shader.fragmentShader;
   shader.fragmentShader = shader.fragmentShader
     .replace(
       "#include <roughnessmap_fragment>",
@@ -139,6 +139,18 @@ export function roadShader(shader: Shader) {
     .replace(
       "#include <opaque_fragment>",
       `
+    // Low reflected pools on the four inside approaches only. The public
+    // streets and the rooftop retain the original evening lighting.
+    if (stiltWash>0. && abs(vRoad.x)<22.6 && vRoad.y<28.5 && vRoad.y> -28.3) {
+      vec2 side=abs(vRoad-vec2(0.,.65))-vec2(15.,21.55);
+      float r=max(side.x,side.y);
+      float alongEdge=side.x>side.y ? vRoad.y : vRoad.x;
+      float pool=abs(fract(alongEdge/5.7+.5)-.5)*5.7;
+      float spread=smoothstep(-.3,.6,r)*(1.-smoothstep(.5,5.4,r));
+      vec2 gate=vRoad-vec2(4.35,22.9);
+      float entry=1.-smoothstep(0.,4.6,length(gate));
+      outgoingLight+=stiltWash*vec3(1.,.645,.36)*(.048*entry+spread*(.012+.032*(1.-smoothstep(0.,2.7,pool))));
+    }
     // Stretched glints from the paired roadside lamps. Reflect the view ray
     // through the road plane up to the lamp height, without a mirror pass.
     vec2 ray = (vRoad-cameraPosition.xz)/max(.1,cameraPosition.y);

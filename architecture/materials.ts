@@ -149,7 +149,12 @@ export function surfaces(textures: T.Texture[]) {
     normalScale: new T.Vector2(0.21, 0.21),
     metalness: 0.09,
   });
-  asphalt.onBeforeCompile = roadShader;
+  const stiltWash = {value:0};
+  asphalt.onBeforeCompile = shader => {
+    roadShader(shader);
+    shader.uniforms ??= {};
+    shader.uniforms.stiltWash = stiltWash;
+  };
   const pavers = new T.MeshStandardMaterial({
     name: "Paving",
     map: map(4, 0.32),
@@ -335,7 +340,7 @@ export function surfaces(textures: T.Texture[]) {
   }
   setLight(0);
   return {
-    advanceWind,wind,dusk,
+    advanceWind,wind,dusk,stiltWash,
     markings,
     hedge,
     bark,

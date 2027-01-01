@@ -31,7 +31,7 @@ export function spatialHit(ray: T.Ray, base: number, zones: SpatialZone[]) {
   }
   return best;
 }
-export type SpatialModels = Record<LiveId, { cut: T.Object3D; room: T.Object3D }> & {maps?:ContactMaps;ground?: T.Object3D; parking?:Record<"basement"|"basement-2",T.Object3D>};
+export type SpatialModels = Record<LiveId, { cut: T.Object3D; room: T.Object3D }> & {dusk?:T.IUniform<number>;maps?:ContactMaps;ground?: T.Object3D; parking?:Record<"basement"|"basement-2",T.Object3D>};
 
 export function createSpatial(models?: SpatialModels) {
   const group = new T.Group(),
@@ -39,7 +39,7 @@ export function createSpatial(models?: SpatialModels) {
     overlay = new T.Group();
   group.name = "Spatial selections";
   flats.renderOrder = 3501;
-  const common = createCommon(models?.ground,models?.maps);
+  const common = createCommon(models?.ground,models?.maps,models?.dusk);
   group.add(flats, overlay, common.group);
   const packets = liveFlatIds.map((id) => {
     const flat = new T.Group(),
@@ -58,7 +58,7 @@ export function createSpatial(models?: SpatialModels) {
         n.renderOrder = 3501;
         if (n instanceof T.Mesh) {
           const m = (n.material = n.material.clone() as T.MeshStandardMaterial);
-          detailSurface(m,id,models?.maps?.[id],n.matrixWorld.clone());
+          detailSurface(m,id,models?.maps?.[id],n.matrixWorld.clone(),models?.dusk);
           m.transparent = true;
           m.depthWrite = m.opacity >= 0.99;
           m.forceSinglePass = true;

@@ -17,7 +17,7 @@ export const commonFootprints = zones.map(({ id, polygon }) => ({
         ? 0.024
         : 0.3048,
 }));
-export function createCommon(source?: T.Object3D,maps?:ContactMaps) {
+export function createCommon(source?: T.Object3D,maps?:ContactMaps,dusk?:T.IUniform<number>) {
   const group = new T.Group();
   group.name = "Common areas · Blender";
   group.visible = false;
@@ -68,7 +68,7 @@ export function createCommon(source?: T.Object3D,maps?:ContactMaps) {
     mat.forceSinglePass = true;
     mat.depthWrite = mat.opacity >= 0.99;
     copy.renderOrder = mat.depthWrite ? 0 : 2;
-    detailSurface(mat,"ground",maps?.ground,n.matrixWorld.clone());
+    detailSurface(mat,"ground",maps?.ground,n.matrixWorld.clone(),dusk);
     materials.push(mat);
     if (part) {
       part.finishes.push(mat);

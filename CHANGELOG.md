@@ -1,3 +1,7 @@
+# Step 18 · Architectural lighting
+
+Extended the approved pilot across all 44 flats, residential passages, all Ground areas and both parking levels. Registered night layers now follow plans and site views. Fixed Full plan lighting on touch screens. The terrace remains unchanged. See [STEP18-LIGHTING.md](STEP18-LIGHTING.md) and [the release file inventory](qa/step18/release/inventory.txt).
+
 # Step 17 · Cinematic presentation
 
 The starting point is Serilingampally-Step16-Night.zip, SHA-256 7ba7e0011d547a13b6fd9663eb2e02cf1c10aeec311609d707a10b03c20774ce. The original remains a separate recovery point. No new npm packages, hosted services, sales features or guided tour were introduced. The full file inventory is in qa/step17/changes.md.
@@ -1197,3 +1201,7 @@ Byte comparison with the 132 files in the original `Serilingampally-Step1.2.zip`
 - Added responsive room controls, room-to-photo numbering, live links, gallery returns and software fallback support. Both new pairs of web assets are embedded in the offline build.
 - Updated route expectations in `tests/step7.test.ts` and `tests/showcase.test.ts`. Expanded `tests/spatial.test.ts` to verify all levels, assets, room links, picking and software fallback. Adjusted `tests/roof-tour.mjs` to expect only one photo in WebGL residential overviews. Added offline browser checks under `tests/step11*.mjs`.
 - [File inventory](qa/step11/changes.md) and [QA notes](qa/step11/README.md)
+
+## Step 18 · Lighting pilot for approval
+
+A1, Ground reception and Basement 01 use registered lighting driven by the rooftop night transition. Added map generation, software rendering support and regression checks. See STEP18-PILOT.md for coverage, changes and test results.

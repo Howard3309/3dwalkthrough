@@ -808,7 +808,7 @@ main:not([data-level="all"]) .fps {
     gap: 5px;
     padding: 7px 9px;
   }
-  .unit-marker span,
+  .unit-marker span:not(.section-light),
   .level-caption {
     display: none;
   }
@@ -3438,4 +3438,23 @@ main[data-night=true] :is(.arrival,.unavailable){background:#10211f}
 @media(orientation:landscape) and (max-height:584px){
   main[data-level=terrace] .spatial-card{inset:auto auto 90px 12px;width:min(21vw,168px)}
   main[data-level=terrace] .spatial-card small{font-size:11px}
+}
+
+/* Maps are registered to the original art. Leave every input and label above them. */
+.angle-art, .flat-tile .flat-mini, .ground-picture, .plan-paper, .photo-surface > div, .overhead-floor {
+  isolation: isolate;
+}
+.section-light {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-size: 100% 100%;
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+  user-select: none;
+}
+.photo-surface .section-light {
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
 }

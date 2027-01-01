@@ -123,6 +123,7 @@ export function Environment({ materials, shadowSize }: { materials: Surfaces; sh
     const a = Math.sign(dest - t.current) * Math.min(Math.abs(dest - t.current), reduced()?1:Math.min(0.15,dt)*.8);
     const v = (t.current += a),
       k = v * v * (3 - 2 * v);
+    materials.stiltWash.value = useViewer.getState().selectedFloor === "ground" ? k : 0;
     if (v !== dest) invalidate();
     if (!sun.current || !fill.current || !sky.current || applied.current === k) return;
     applied.current = k;

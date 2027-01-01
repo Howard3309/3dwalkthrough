@@ -1,3 +1,4 @@
+import { SiteLighting } from "./PlanLighting";
 import { terraceViews } from "@/data/terrace";
 import { levelLabel, type Basement } from "@/data/levels";
 import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
@@ -206,6 +207,7 @@ export function PhotoViewer({
                 ) : (
                   <ResponsiveImage onError={()=>setFailure(current.src)} src={current.src} alt={current.title} zoom={zoom.scale} />
                 )}
+                {level === "ground" && <SiteLighting shot={current.id} />}
               </div>
             </motion.div>
           </AnimatePresence>

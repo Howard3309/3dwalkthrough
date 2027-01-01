@@ -1,0 +1,3 @@
+before { time: 5692, element: 'H1', css: null, size: 4437 } 25005.600000000006 231 [ 231, 230, 231, 231, 231 ]
+after { time: 5408, element: 'H1', css: null, size: 4437 } 24190.900000000023 231 [ 231, 230, 231, 231, 231 ]
+Matched-pose resting and orbit draw call bounds passed.

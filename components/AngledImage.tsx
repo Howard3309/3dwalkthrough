@@ -1,3 +1,4 @@
+import { PlanLighting } from "./PlanLighting";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { asset } from "@/lib/asset";
@@ -52,6 +53,7 @@ export function AngledImage({ id }: { id: FlatId | "ground" }) {
           }}
           onError={() => fail(true)}
         />
+        {shown && (id === "ground" ? <PlanLighting layer="common" /> : <PlanLighting layer="angle" flat={id} />)}
       </picture>
       {tray &&
         (failed || shown !== source) &&
